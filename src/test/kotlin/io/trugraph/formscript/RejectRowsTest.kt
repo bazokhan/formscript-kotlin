@@ -46,10 +46,9 @@ class RejectRowsTest {
 
     private companion object {
         /**
-         * The codes this runtime cannot decide yet: the symbol table (`E-REF-01`), the
-         * cycle detector (`E-CYCLE-01`), the cost analyser (`E-COST-01`) and the output
-         * resolver (`E-OUT-01`).
+         * The codes this runtime cannot decide yet: the cost analyser (`E-COST-01`)
+         * and the output resolver (`E-OUT-01`).
          */
-        val UNDECIDED = listOf("E-COST-01", "E-CYCLE-01", "E-OUT-01", "E-REF-01")
+        val UNDECIDED = listOf("E-COST-01", "E-OUT-01")
     }
 }

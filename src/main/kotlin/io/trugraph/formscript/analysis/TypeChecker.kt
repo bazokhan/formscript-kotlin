@@ -17,13 +17,13 @@ data class Diagnostic(val code: String, val message: String, val severity: Strin
 /**
  * The static type checker of §5 and §6.2.
  *
- * It answers two questions: what type does an expression have, and does an expression
- * use an operator on operand types it is not defined for. The names it cannot resolve
- * are `any` (Spec-5.21); the reference to an undeclared field is the symbol table's
- * business, not this checker's.
+ * It answers three questions: what type does an expression have, does an expression
+ * use an operator on operand types it is not defined for, and does a name refer to
+ * something that exists. A name the scope cannot resolve is `any` (Spec-5.21); the
+ * reference to an undeclared field is reported as `E-REF-01`.
  */
 class TypeChecker(
-    private val resolve: (List<String>) -> StaticType? = { null },
+    private val scope: Scope? = null,
 ) {
 
     val diagnostics = mutableListOf<Diagnostic>()
@@ -31,14 +31,20 @@ class TypeChecker(
     /** The static type of an expression. */
     fun typeOf(expression: Expression): StaticType = when (expression) {
         is LiteralExpression -> literalType(expression.literal)
-        is io.trugraph.formscript.ast.ReferenceExpression -> resolve(expression.path) ?: StaticType.ANY
+        is io.trugraph.formscript.ast.ReferenceExpression -> resolveType(expression.path) ?: StaticType.ANY
         is io.trugraph.formscript.ast.RuntimeExpression -> StaticType.ANY
         is io.trugraph.formscript.ast.SelfExpression -> StaticType.ANY
         is io.trugraph.formscript.ast.CallExpression ->
             Builtins.find(expression.callee)?.result ?: StaticType.ANY
-        is io.trugraph.formscript.ast.SelectorExpression -> StaticType.ANY
+        is io.trugraph.formscript.ast.SelectorExpression -> {
+            val target = typeOf(expression.target)
+            target.members[expression.name] ?: StaticType.ANY
+        }
         is io.trugraph.formscript.ast.WildcardExpression -> StaticType.ARRAY
-        is io.trugraph.formscript.ast.IndexExpression -> StaticType.ANY
+        is io.trugraph.formscript.ast.IndexExpression -> {
+            val target = typeOf(expression.target)
+            if (target.name == StaticType.ARRAY.name) target.element ?: StaticType.ANY else StaticType.ANY
+        }
         is io.trugraph.formscript.ast.UnaryExpression -> when (expression.operator) {
             "!", "not" -> StaticType.BOOLEAN
             else -> typeOf(expression.operand)
@@ -73,6 +79,13 @@ class TypeChecker(
         is Literal.Size -> StaticType.ANY
     }
 
+    /** The type a reference names, when the scope knows it. */
+    private fun resolveType(path: List<String>): StaticType? {
+        val current = scope ?: return null
+        val declaration = resolvePath(current, path) ?: return null
+        return typeOfReference(declaration.type)
+    }
+
     private fun binaryType(expression: io.trugraph.formscript.ast.BinaryExpression): StaticType {
         val left = typeOf(expression.left)
         val right = typeOf(expression.right)
@@ -95,56 +108,78 @@ class TypeChecker(
     }
 
     /** Checks an expression and everything inside it. */
-    fun check(expression: Expression) {
+    fun check(expression: Expression, bindings: Map<String, Scope?> = emptyMap()) {
+        checkReference(expression, bindings)
         when (expression) {
             is io.trugraph.formscript.ast.BinaryExpression -> {
-                check(expression.left)
-                check(expression.right)
+                check(expression.left, bindings)
+                check(expression.right, bindings)
                 checkBinary(expression)
             }
             is io.trugraph.formscript.ast.LogicalExpression -> {
-                check(expression.left)
-                check(expression.right)
+                check(expression.left, bindings)
+                check(expression.right, bindings)
             }
-            is io.trugraph.formscript.ast.UnaryExpression -> check(expression.operand)
-            is io.trugraph.formscript.ast.SelectorExpression -> check(expression.target)
-            is io.trugraph.formscript.ast.WildcardExpression -> check(expression.target)
+            is io.trugraph.formscript.ast.UnaryExpression -> check(expression.operand, bindings)
+            is io.trugraph.formscript.ast.SelectorExpression -> check(expression.target, bindings)
+            is io.trugraph.formscript.ast.WildcardExpression -> check(expression.target, bindings)
             is io.trugraph.formscript.ast.IndexExpression -> {
-                check(expression.target)
-                check(expression.index)
+                check(expression.target, bindings)
+                check(expression.index, bindings)
             }
-            is io.trugraph.formscript.ast.AbsenceTestExpression -> check(expression.subject)
+            is io.trugraph.formscript.ast.AbsenceTestExpression -> check(expression.subject, bindings)
             is io.trugraph.formscript.ast.BetweenExpression -> {
-                check(expression.subject)
-                check(expression.lower)
-                check(expression.upper)
+                check(expression.subject, bindings)
+                check(expression.lower, bindings)
+                check(expression.upper, bindings)
             }
             is io.trugraph.formscript.ast.MatchesExpression -> {
-                check(expression.subject)
-                check(expression.pattern)
+                check(expression.subject, bindings)
+                check(expression.pattern, bindings)
             }
             is io.trugraph.formscript.ast.TernaryExpression -> {
-                check(expression.condition)
-                check(expression.then)
-                check(expression.otherwise)
+                check(expression.condition, bindings)
+                check(expression.then, bindings)
+                check(expression.otherwise, bindings)
             }
             is io.trugraph.formscript.ast.ConditionalExpression -> {
-                check(expression.condition)
-                check(expression.then)
-                check(expression.otherwise)
+                check(expression.condition, bindings)
+                check(expression.then, bindings)
+                check(expression.otherwise, bindings)
             }
-            is io.trugraph.formscript.ast.ArrayExpression -> expression.items.forEach { check(it) }
-            is io.trugraph.formscript.ast.ObjectExpression -> expression.entries.forEach { check(it.value) }
+            is io.trugraph.formscript.ast.ArrayExpression -> expression.items.forEach { check(it, bindings) }
+            is io.trugraph.formscript.ast.ObjectExpression ->
+                expression.entries.forEach { check(it.value, bindings) }
             is io.trugraph.formscript.ast.CallExpression -> {
-                expression.args.forEach { check(it) }
+                expression.args.forEach { check(it, bindings) }
                 checkCall(expression)
             }
             is io.trugraph.formscript.ast.ComprehensionExpression -> {
-                check(expression.source)
-                check(expression.body)
-                expression.accumulator?.let { check(it) }
+                check(expression.source, bindings)
+                val inner = bindings + (expression.variable to elementScope(expression.source))
+                check(expression.body, inner)
+                expression.accumulator?.let { check(it, inner) }
             }
+            is IsLiteralExpression -> check(expression.subject, bindings)
             else -> Unit
+        }
+    }
+
+    /** The scope of the elements a comprehension iterates, when it is known. */
+    private fun elementScope(source: Expression): Scope? {
+        val path = referencePath(source) ?: return null
+        val declaration = resolvePath(scope ?: return null, path) ?: return null
+        return declaration.scope
+    }
+
+    /** A name must refer to something that exists. */
+    private fun checkReference(expression: Expression, bindings: Map<String, Scope?>) {
+        val path = referencePath(expression) ?: return
+        val head = path.firstOrNull() ?: return
+        if (bindings.containsKey(head)) return
+        val current = scope ?: return
+        if (resolvePath(current, path) == null) {
+            report("E-REF-01", "unknown reference '${path.joinToString(".")}'")
         }
     }
 
@@ -213,7 +248,8 @@ class TypeChecker(
     private fun checkCall(expression: io.trugraph.formscript.ast.CallExpression) {
         val spec = Builtins.find(expression.callee)
         if (spec == null) {
-            report("E-TYPE-06", "unknown function '${expression.callee}'")
+            val known = scope != null && resolvePath(scope, listOf(expression.callee)) != null
+            if (!known) report("E-TYPE-06", "unknown function '${expression.callee}'")
             return
         }
         if (!spec.accepts(expression.args.size)) {

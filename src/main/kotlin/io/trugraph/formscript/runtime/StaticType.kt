@@ -21,7 +21,12 @@ enum class TypeName {
 }
 
 /** A static type. `any` is the type of everything the checker cannot pin down. */
-data class StaticType(val name: TypeName, val element: StaticType? = null) {
+data class StaticType(
+    val name: TypeName,
+    val element: StaticType? = null,
+    /** The members of an object type. */
+    val members: Map<String, StaticType> = emptyMap(),
+) {
     /** Whether the type is pinned down; `any` is not (Spec-5.21). */
     val isKnown: Boolean get() = name != TypeName.ANY
 

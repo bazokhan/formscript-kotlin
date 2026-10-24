@@ -2,72 +2,169 @@ package io.trugraph.formscript.analysis
 
 import io.trugraph.formscript.ast.ArrayType
 import io.trugraph.formscript.ast.Attribute
+import io.trugraph.formscript.ast.Block
 import io.trugraph.formscript.ast.BlockDefinition
 import io.trugraph.formscript.ast.BlockKind
-import io.trugraph.formscript.ast.Constraint
-import io.trugraph.formscript.ast.Document
 import io.trugraph.formscript.ast.ComputedOption
+import io.trugraph.formscript.ast.Document
 import io.trugraph.formscript.ast.Expression
 import io.trugraph.formscript.ast.LiteralExpression
 import io.trugraph.formscript.ast.MatchStatement
 import io.trugraph.formscript.ast.ObjectType
 import io.trugraph.formscript.ast.OptionsAttribute
 import io.trugraph.formscript.ast.ReferenceExpression
+import io.trugraph.formscript.ast.RelationStatement
 import io.trugraph.formscript.ast.ScalarType
+import io.trugraph.formscript.ast.SingleStatement
 import io.trugraph.formscript.ast.SourceStatement
-import io.trugraph.formscript.ast.Statement
-import io.trugraph.formscript.ast.TextStatement
 import io.trugraph.formscript.ast.TypedAttribute
-import io.trugraph.formscript.ast.TypeReference
 import io.trugraph.formscript.ast.ValidateStatement
 import io.trugraph.formscript.ast.ValueConstraint
 import io.trugraph.formscript.lexer.Literal
 import io.trugraph.formscript.runtime.StaticType
-import io.trugraph.formscript.runtime.TypeName
 import io.trugraph.formscript.runtime.isAssignable
 import java.math.BigDecimal
 
 /**
- * The semantic analysis of a document: the type checker over every expression, and
- * the check that a field's `value` matches the type the field declares (Spec-5.17).
+ * The semantic analysis of a document: the type checker over every expression, the
+ * check that a field's `value` matches the type the field declares (Spec-5.17), the
+ * property rules of §7 and §8, and the bounds of Spec-10.22.
  *
- * The symbol table — the check that a name refers to something that exists — is not
- * here yet; it is the next part of the runtime.
+ * The symbol table is here too: a name must refer to something that exists
+ * (`E-REF-01`), and the computed values must not form a cycle (`E-CYCLE-01`).
  */
-class DocumentAnalyzer(
-    private val resolve: (List<String>) -> StaticType? = { null },
-) {
+class DocumentAnalyzer {
 
     val diagnostics = mutableListOf<Diagnostic>()
 
     fun analyze(document: Document): List<Diagnostic> {
-        val checker = TypeChecker(resolve)
-        checkStatements(document.form.body.statements, checker)
-        diagnostics += checker.diagnostics
-        checkDeclaredTypes(document.form.body.statements)
-        checkProperties(document)
+        val scopes = buildScopes(document)
+        val derived = linkedMapOf<String, List<String>>()
+        val sources = document.form.body.statements.filterIsInstance<SourceStatement>()
+            .associateBy { it.name }
+        visitBlock(document.form.body, scopes.root, emptyList(), scopes, derived, sources)
+
+        val cycle = findCycle(derived)
+        if (cycle != null) {
+            diagnostics += Diagnostic("E-CYCLE-01", "computed cycle: ${cycle.joinToString(" → ")}")
+        }
         return diagnostics
+    }
+
+    // ---------------------------------------------------------------- the walk
+
+    private fun visitBlock(
+        block: Block,
+        scope: Scope,
+        prefix: List<String>,
+        scopes: ScopeResult,
+        derived: MutableMap<String, List<String>>,
+        sources: Map<String, SourceStatement>,
+    ) {
+        for (statement in block.statements) {
+            when (statement) {
+                is Attribute -> checkExpression(statement.value, scope)
+                is TypedAttribute -> Unit
+                is OptionsAttribute -> for (entry in statement.options.entries) {
+                    if (entry is ComputedOption) checkExpression(entry.label, scope)
+                }
+                is BlockDefinition -> visitBlockDefinition(
+                    statement, scope, prefix, scopes, derived, sources,
+                )
+                is MatchStatement -> {
+                    checkExpression(statement.subject, scope)
+                    for (arm in statement.arms) {
+                        val body = arm.body
+                        if (body is SingleStatement) {
+                            visitBlock(
+                                Block(listOf(body.statement)), scope, prefix, scopes, derived, sources,
+                            )
+                        } else if (body is io.trugraph.formscript.ast.BlockBody) {
+                            visitBlock(
+                                body.block, scope, prefix, scopes, derived, sources,
+                            )
+                        }
+                    }
+                }
+                is ValidateStatement -> for (validation in statement.constraints) {
+                    val constraint = validation.constraint
+                    if (constraint is ValueConstraint) {
+                        checkExpression(constraint.value, scope)
+                        constraint.guard?.let { checkExpression(it, scope) }
+                    }
+                }
+                is RelationStatement -> for (equation in statement.equations) {
+                    checkExpression(equation.value, scope)
+                }
+                is io.trugraph.formscript.ast.ActionStatement -> {
+                    val bodyScope = scopes.bodyScopes[statement] ?: scope
+                    visitBlock(
+                        statement.body, bodyScope, prefix + statement.name, scopes, derived, sources,
+                    )
+                }
+                is SourceStatement -> {
+                    val bodyScope = scopes.bodyScopes[statement] ?: scope
+                    visitBlock(
+                        statement.body, bodyScope, prefix + statement.name, scopes, derived, sources,
+                    )
+                }
+                else -> Unit
+            }
+        }
+    }
+
+    private fun visitBlockDefinition(
+        block: BlockDefinition,
+        scope: Scope,
+        prefix: List<String>,
+        scopes: ScopeResult,
+        derived: MutableMap<String, List<String>>,
+        sources: Map<String, SourceStatement>,
+    ) {
+        val bodyScope = scopes.bodyScopes[block] ?: scope
+        val path = prefix + block.name
+
+        if (block.kind == BlockKind.FIELD || block.kind == BlockKind.CHOICE) {
+            checkField(block, bodyScope, sources)
+            checkBounds(block)
+            checkPatterns(block)
+            val value = attributeValue(block, "value")
+            if (value != null) {
+                derived["${path.joinToString(".")}.value"] =
+                    readPaths(value, scope).map { "$it.value" }
+            }
+        }
+        if (block.kind == BlockKind.REPEAT) checkRepeat(block)
+
+        val childPrefix = if (isDataBearing(declarationKindOf(block.kind))) path else prefix
+        visitBlock(block.body, bodyScope, childPrefix, scopes, derived, sources)
+    }
+
+    private fun declarationKindOf(kind: BlockKind): DeclarationKind = when (kind) {
+        BlockKind.FIELD -> DeclarationKind.FIELD
+        BlockKind.GROUP -> DeclarationKind.GROUP
+        BlockKind.REPEAT -> DeclarationKind.REPEAT
+        BlockKind.SECTION -> DeclarationKind.SECTION
+        BlockKind.CHOICE -> DeclarationKind.CHOICE
+        BlockKind.STATE -> DeclarationKind.STATE
+        BlockKind.PAGE -> DeclarationKind.PAGE
+    }
+
+    /** Checks an expression, and everything inside it, in a scope. */
+    private fun checkExpression(expression: Expression, scope: Scope) {
+        val checker = TypeChecker(scope)
+        checker.check(expression)
+        diagnostics += checker.diagnostics
     }
 
     // ---------------------------------------------------------------- properties
 
     /** The property rules of §7 and §8 that a field must satisfy. */
-    private fun checkProperties(document: Document) {
-        val sources = document.form.body.statements.filterIsInstance<SourceStatement>()
-            .associateBy { it.name }
-        checkFieldProperties(document.form.body.statements, sources)
-    }
-
-    private fun checkFieldProperties(statements: List<Statement>, sources: Map<String, SourceStatement>) {
-        for (statement in statements) {
-            if (statement !is BlockDefinition) continue
-            if (statement.kind == BlockKind.FIELD) checkField(statement, sources)
-            if (statement.kind == BlockKind.REPEAT) checkRepeat(statement)
-            checkFieldProperties(statement.body.statements, sources)
-        }
-    }
-
-    private fun checkField(field: BlockDefinition, sources: Map<String, SourceStatement>) {
+    private fun checkField(
+        field: BlockDefinition,
+        scope: Scope,
+        sources: Map<String, SourceStatement>,
+    ) {
         val attributes = field.body.statements.filterIsInstance<Attribute>()
         val names = attributes.map { it.name }
         val typed = field.body.statements.filterIsInstance<TypedAttribute>()
@@ -92,8 +189,38 @@ class DocumentAnalyzer(
         }
         val optionsFrom = attributes.firstOrNull { it.name == "optionsFrom" }
         if (optionsFrom != null) checkOptionsFrom(field.name, optionsFrom, sources)
-        checkBounds(field)
-        checkPatterns(field)
+
+        checkDeclaredType(field, scope)
+    }
+
+    /** Spec-4.26: the source must declare an array of objects. */
+    private fun checkOptionsFrom(fieldName: String, attribute: Attribute, sources: Map<String, SourceStatement>) {
+        val name = (attribute.value as? ReferenceExpression)?.path?.lastOrNull() ?: return
+        val source = sources[name] ?: return
+        val declared = source.body.statements.filterIsInstance<TypedAttribute>().firstOrNull()?.type
+        val element = (declared as? ArrayType)?.element
+        if (element !is ObjectType) {
+            diagnostics += Diagnostic(
+                "E-TYPE-02",
+                "the source `$name` of `$fieldName` must declare an array of objects",
+            )
+        }
+    }
+
+    private fun isBooleanLiteral(expression: Expression): Boolean =
+        expression is LiteralExpression && expression.literal is Literal.Flag
+
+    /** A field's `value` must have the type the field declares (Spec-5.17). */
+    private fun checkDeclaredType(field: BlockDefinition, scope: Scope) {
+        val declared = typeOfReference(declaredTypeReference(field)) ?: return
+        val value = valueExpression(field) ?: return
+        val actual = TypeChecker(scope).typeOf(value)
+        if (!actual.isKnown) return
+        if (isAssignable(actual, declared)) return
+        diagnostics += Diagnostic(
+            "E-TYPE-02",
+            "the value is '${actual.name.name.lowercase()}' but the field declares '${declared.name.name.lowercase()}'",
+        )
     }
 
     /** Spec-10.22: a repeat whose `min` is above its `max`. */
@@ -203,133 +330,12 @@ class DocumentAnalyzer(
     private fun attributeValue(block: BlockDefinition, name: String): Expression? =
         block.body.statements.filterIsInstance<Attribute>().firstOrNull { it.name == name }?.value
 
-    /** The number an expression denotes, when it is a static number. */
-    private fun staticNumber(expression: Expression?): BigDecimal? = when (expression) {
-        is LiteralExpression -> when (val literal = expression.literal) {
-            is Literal.Whole -> literal.value.toBigDecimal()
-            is Literal.Fraction -> literal.value
-            else -> null
-        }
-        is io.trugraph.formscript.ast.UnaryExpression ->
-            if (expression.operator == "-") staticNumber(expression.operand)?.negate() else null
-        else -> null
-    }
-
-    private fun plain(value: BigDecimal): String = value.stripTrailingZeros().toPlainString()
-
-    /** Spec-4.26: the source must declare an array of objects. */
-    private fun checkOptionsFrom(fieldName: String, attribute: Attribute, sources: Map<String, SourceStatement>) {
-        val name = (attribute.value as? ReferenceExpression)?.path?.lastOrNull() ?: return
-        val source = sources[name] ?: return
-        val declared = source.body.statements.filterIsInstance<TypedAttribute>().firstOrNull()?.type
-        val element = (declared as? ArrayType)?.element
-        if (element !is ObjectType) {
-            diagnostics += Diagnostic(
-                "E-TYPE-02",
-                "the source `$name` of `$fieldName` must declare an array of objects",
-            )
-        }
-    }
-
-    private fun isBooleanLiteral(expression: Expression): Boolean =
-        expression is LiteralExpression && expression.literal is Literal.Flag
-
-    private fun checkStatements(statements: List<Statement>, checker: TypeChecker) {
-        for (statement in statements) {
-            when (statement) {
-                is Attribute -> checker.check(statement.value)
-                is BlockDefinition -> checkStatements(statement.body.statements, checker)
-                is ValidateStatement -> for (validation in statement.constraints) {
-                    checkConstraint(validation.constraint, checker)
-                }
-                is MatchStatement -> {
-                    checker.check(statement.subject)
-                    for (arm in statement.arms) {
-                        val body = arm.body
-                        if (body is io.trugraph.formscript.ast.SingleStatement) {
-                            checkStatements(listOf(body.statement), checker)
-                        } else if (body is io.trugraph.formscript.ast.BlockBody) {
-                            checkStatements(body.block.statements, checker)
-                        }
-                    }
-                }
-                is OptionsAttribute -> for (entry in statement.options.entries) {
-                    if (entry is ComputedOption) checker.check(entry.label)
-                }
-                is TextStatement -> Unit
-                else -> Unit
-            }
-        }
-    }
-
-    private fun checkConstraint(constraint: Constraint, checker: TypeChecker) {
-        when (constraint) {
-            is ValueConstraint -> {
-                checker.check(constraint.value)
-                constraint.guard?.let { checker.check(it) }
-            }
-            else -> Unit
-        }
-    }
-
-    /** A field's `value` must have the type the field declares (Spec-5.17). */
-    private fun checkDeclaredTypes(statements: List<Statement>) {
-        for (statement in statements) {
-            when (statement) {
-                is BlockDefinition -> {
-                    if (statement.kind == BlockKind.FIELD) {
-                        val declared = declaredType(statement)
-                        val value = valueExpression(statement)
-                        if (declared != null && value != null) {
-                            val checker = TypeChecker(resolve)
-                            val actual = checker.typeOf(value)
-                            if (actual.isKnown && !isAssignable(actual, declared)) {
-                                diagnostics += Diagnostic(
-                                    "E-TYPE-02",
-                                    "the value is '${actual.name.name.lowercase()}' but the field declares '${declared.name.name.lowercase()}'",
-                                )
-                            }
-                        }
-                    }
-                    checkDeclaredTypes(statement.body.statements)
-                }
-                else -> Unit
-            }
-        }
-    }
-
-    private fun declaredType(statement: BlockDefinition): StaticType? {
-        val reference = declaredTypeReference(statement) ?: return null
-        return typeOf(reference)
-    }
-
-    private fun declaredTypeReference(statement: BlockDefinition): TypeReference? =
-        statement.body.statements.filterIsInstance<io.trugraph.formscript.ast.TypedAttribute>()
-            .firstOrNull()?.type
+    private fun declaredTypeReference(statement: BlockDefinition) =
+        statement.body.statements.filterIsInstance<TypedAttribute>().firstOrNull()?.type
 
     private fun valueExpression(statement: BlockDefinition) =
         statement.body.statements.filterIsInstance<Attribute>()
             .firstOrNull { it.name == "value" }?.value
 
-    private fun typeOf(reference: TypeReference): StaticType? = when (reference) {
-        is io.trugraph.formscript.ast.AnyType -> StaticType.ANY
-        is io.trugraph.formscript.ast.ScalarType -> when (reference.name) {
-            "string" -> StaticType.STRING
-            "number" -> StaticType.NUMBER
-            "integer" -> StaticType.INTEGER
-            "boolean" -> StaticType.BOOLEAN
-            "date" -> StaticType.DATE
-            "datetime" -> StaticType.DATETIME
-            "duration" -> StaticType.DURATION
-            "file" -> StaticType.ANY
-            "signature" -> StaticType.ANY
-            "location" -> StaticType.ANY
-            "geo" -> StaticType.ANY
-            else -> null
-        }
-        is io.trugraph.formscript.ast.EnumType -> StaticType(TypeName.ENUM)
-        is io.trugraph.formscript.ast.FileType -> StaticType(TypeName.FILE)
-        is io.trugraph.formscript.ast.ObjectType -> StaticType.OBJECT
-        is io.trugraph.formscript.ast.ArrayType -> StaticType.ARRAY
-    }
+    private fun plain(value: BigDecimal): String = value.stripTrailingZeros().toPlainString()
 }
