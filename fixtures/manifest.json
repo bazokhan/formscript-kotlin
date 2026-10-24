@@ -9,6 +9,11 @@
       "sha256": "78495b5b9da2ee8c0fa626ab942ac07e1bd0428ffb30b8f5ce3db60c9e472f11"
     },
     {
+      "path": "fixtures/corpus-forms.json",
+      "bytes": 1940663,
+      "sha256": "b2ce3e775b2fdf25237936cd2810c582fb53ed06f7b0bdf82ca5245364aa444e"
+    },
+    {
       "path": "fixtures/corpus.json",
       "bytes": 189607,
       "sha256": "e87a5afe30dc4db23d60ca43cde1469972c0017974d26660ed335fe7db9522cd"

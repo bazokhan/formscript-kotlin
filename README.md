@@ -94,6 +94,18 @@ No reject row is outstanding: every row of §18.2 is decided with the exact code
 specification states. `RejectRowsTest` still keeps the list of the codes this runtime
 cannot decide, so a row that slips through is a failure rather than a silence.
 
+## The corpus
+
+The corpus is the differential instrument. `fixtures/corpus-forms.json` holds every
+converted form of the corpus — the real questionnaires, as FormScript — with the
+errors the first implementation reports for them. This runtime parses each of them and
+runs its own analyzer over it, and the two have to reach the same verdict.
+
+Right now they do: all 232 converted forms parse, and all 232 reach the same verdict
+the first implementation reaches. That is a statement about the analyzer over real
+forms, not about the engine: the transaction engine of §9 is not implemented here yet,
+so the *values* of a converted form are not yet compared.
+
 Two deviations from the specification are known and deliberate:
 
 - The regular-expression engine is Java's `java.util.regex`, which backtracks.

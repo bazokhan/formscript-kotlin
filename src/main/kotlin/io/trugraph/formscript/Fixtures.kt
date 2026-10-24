@@ -57,11 +57,25 @@ data class CorpusDocument(
     val output: Map<String, Json>,
 )
 
+/** An error the first implementation reports for a converted form. */
+data class CorpusError(val code: String, val severity: String)
+
+/** A converted form of the corpus, with the errors the first implementation reports. */
+data class CorpusFormDocument(
+    val corpus: String,
+    val id: String,
+    val title: String,
+    val sha256: String,
+    val source: String,
+    val errors: List<CorpusError>,
+)
+
 data class FixtureSet(
     val directory: Path,
     val manifest: Manifest,
     val conformance: ConformanceRows,
     val corpus: List<CorpusDocument>,
+    val corpusForms: List<CorpusFormDocument>,
     val specFile: Path?,
 )
 
@@ -102,6 +116,7 @@ object Fixtures {
             manifest = manifest,
             conformance = readConformance(directory.resolve("conformance.json")),
             corpus = readCorpus(directory.resolve("corpus.json")),
+            corpusForms = readCorpusForms(directory.resolve("corpus-forms.json")),
             specFile = specFile(),
         )
     }
@@ -174,6 +189,22 @@ object Fixtures {
                 path = document.str("path"),
                 sha256 = document.str("sha256"),
                 output = (document.fieldOrNull("output") as? Json.Obj)?.entries ?: emptyMap(),
+            )
+        }
+    }
+
+    private fun readCorpusForms(path: Path): List<CorpusFormDocument> {
+        val json = JsonReader.parse(Files.readString(path)) as Json.Obj
+        return json.arr("documents").map { document ->
+            CorpusFormDocument(
+                corpus = document.str("corpus"),
+                id = document.str("id"),
+                title = document.str("title"),
+                sha256 = document.str("sha256"),
+                source = document.str("source"),
+                errors = document.arr("errors").map { error ->
+                    CorpusError(error.str("code"), error.str("severity"))
+                },
             )
         }
     }
