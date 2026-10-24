@@ -103,7 +103,7 @@ class Lexer(private val source: String) {
             val text = source.substring(startPos, end)
             repeat(end - startPos) { advance() }
             val type = if (isDatetime) TokenType.DATETIME else TokenType.DATE
-            return Token(type, text, startLine, startColumn, startPos, pos, Literal.Moment(text))
+            return Token(type, text, startLine, startColumn, startPos, pos, Literal.Moment(text, isDatetime))
         }
 
         val digits = StringBuilder()

@@ -74,18 +74,35 @@ pinned.
 |---|---|
 | §3 Lexical structure | done |
 | §4 Grammar | done |
-| §5 Type system, §8 property table | next: the symbol table and the type checker |
-| §6 Evaluation | not yet |
+| §5 Type system, §8 property table | the type checker, the property table and the bound checks are in; the symbol table is not |
+| §6 Evaluation | the operators, the absence rules, the comprehensions and the string, numeric, collection and presence builtins are in; the calendar, presentation and form-state builtins are not |
 | §9 Transaction engine | not yet |
 
-This implementation claims no conformance level yet. It is a front end that reads the
-specification's own words and refuses what the specification says it must refuse.
+This implementation claims no conformance level yet. The TypeScript implementation
+remains the one that is measured against the specification's rows.
 
-The suite runs the specification's rows: the parse rows of §18.1, the reject rows of
-§18.2 that the front end is the component to decide, and the flagship document. The
-reject rows that need the symbol table, the type checker or the cost analyser are
-listed by name in `RejectRowsTest`, so what is still missing is written down rather
-than hidden.
+The suite runs the specification's own rows:
+
+| Rows | Result |
+|---|---|
+| §18.1 the parse rows | 50 of 50 parse |
+| §18.2 the reject rows | 19 of 24 are decided with the exact code |
+| §18.3 the evaluation rows | 32 of 32 hold |
+| §18.4 the must-compile rows | 5 of 5 parse and pass analysis without an error |
+
+The five reject rows this runtime cannot yet decide are listed by name in
+`RejectRowsTest`: `E-REF-01` and `E-CYCLE-01` need the symbol table and the dependency
+graph, `E-COST-01` needs the cost analyser, and `E-OUT-01` needs the output resolver.
+What is still missing is written down rather than hidden.
+
+Two deviations from the specification are known and deliberate:
+
+- The regular-expression engine is Java's `java.util.regex`, which backtracks.
+  `PatternDialect` checks the dialect of Spec-6.40 — no backreferences, no lookaround —
+  so the patterns this runtime accepts are the ones the specification admits, but the
+  linear-time guarantee of Spec-6.39 is not yet met.
+- The `pattern` constraint and the `matches` builtin share that one engine, as
+  Spec-6.39 requires, rather than each having their own.
 
 ## Building
 

@@ -1,0 +1,407 @@
+package io.trugraph.formscript.analysis
+
+import io.trugraph.formscript.ast.ArrayExpression
+import io.trugraph.formscript.ast.AbsenceTestExpression
+import io.trugraph.formscript.ast.BinaryExpression
+import io.trugraph.formscript.ast.BetweenExpression
+import io.trugraph.formscript.ast.CallExpression
+import io.trugraph.formscript.ast.ComprehensionExpression
+import io.trugraph.formscript.ast.ConditionalExpression
+import io.trugraph.formscript.ast.Expression
+import io.trugraph.formscript.ast.IndexExpression
+import io.trugraph.formscript.ast.IsLiteralExpression
+import io.trugraph.formscript.ast.LiteralExpression
+import io.trugraph.formscript.ast.LogicalExpression
+import io.trugraph.formscript.ast.MatchesExpression
+import io.trugraph.formscript.ast.ObjectExpression
+import io.trugraph.formscript.ast.ReferenceExpression
+import io.trugraph.formscript.ast.RuntimeExpression
+import io.trugraph.formscript.ast.SelfExpression
+import io.trugraph.formscript.ast.SelectorExpression
+import io.trugraph.formscript.ast.TernaryExpression
+import io.trugraph.formscript.ast.UnaryExpression
+import io.trugraph.formscript.ast.WildcardExpression
+import io.trugraph.formscript.lexer.Literal
+import io.trugraph.formscript.runtime.Value
+import io.trugraph.formscript.runtime.dominantAbsence
+import io.trugraph.formscript.runtime.isAbsent
+import io.trugraph.formscript.runtime.isEmptyValue
+import io.trugraph.formscript.runtime.isError
+import io.trugraph.formscript.runtime.isWhole
+import io.trugraph.formscript.runtime.numericValue
+import java.math.BigDecimal
+import java.math.BigInteger
+import java.math.MathContext
+import java.math.RoundingMode
+
+/**
+ * The evaluator of §6: an expression in, a value out.
+ *
+ * The rules that shape it: expressions are total, so a failure yields the error value
+ * rather than raising (Spec-6.2); a strict operation propagates absence (Spec-6.8);
+ * and `and`, `or`, `!`, `? :` and `??` are the operators that do not (Spec-6.10,
+ * Spec-6.11, Spec-6.12).
+ */
+class Evaluator(
+    private val resolve: (List<String>) -> Value = { Value.Unknown },
+    private val position: () -> Int? = { null },
+) {
+
+    fun evaluate(expression: Expression): Value = when (expression) {
+        is LiteralExpression -> literalValue(expression.literal)
+        is ReferenceExpression -> resolve(expression.path)
+        is RuntimeExpression -> Value.Unknown
+        is SelfExpression -> Value.Unknown
+        is CallExpression -> call(expression.callee, expression.args)
+        is SelectorExpression -> selector(expression.target, expression.name)
+        is WildcardExpression -> wildcard(expression.target)
+        is IndexExpression -> index(expression.target, expression.index)
+        is UnaryExpression -> unary(expression)
+        is BinaryExpression -> binary(expression)
+        is LogicalExpression -> logical(expression.operator, expression.left, expression.right)
+        is AbsenceTestExpression -> absenceTest(expression.subject, expression.test)
+        is BetweenExpression -> between(expression)
+        is MatchesExpression -> matches(expression)
+        is TernaryExpression -> ternary(expression.condition, expression.then, expression.otherwise)
+        is ConditionalExpression -> ternary(expression.condition, expression.then, expression.otherwise)
+        is ArrayExpression -> Value.Items(expression.items.map { evaluate(it) })
+        is ObjectExpression -> Value.Record(expression.entries.associate { it.name to evaluate(it.value) })
+        is ComprehensionExpression -> comprehension(expression)
+        is IsLiteralExpression -> literalValue(expression.literal)
+    }
+
+    // ---------------------------------------------------------------- literals
+
+    private fun literalValue(literal: Literal): Value = when (literal) {
+        is Literal.Text -> Value.Text(literal.value)
+        is Literal.Whole -> Value.Whole(literal.value)
+        is Literal.Fraction -> Value.Fraction(literal.value)
+        is Literal.Flag -> Value.Flag(literal.value)
+        is Literal.NullValue -> Value.Unknown
+        is Literal.InapplicableValue -> Value.Inapplicable
+        is Literal.Span -> Value.Span(literal.text)
+        is Literal.Moment -> Value.Moment(literal.text)
+        is Literal.Size -> Value.Failure
+    }
+
+    // ---------------------------------------------------------------- access
+
+    private fun selector(target: Expression, name: String): Value {
+        val value = evaluate(target)
+        val absence = dominantAbsence(listOf(value))
+        if (absence != null) return absence
+        return when (value) {
+            is Value.Record -> value.entries[name] ?: Value.Unknown
+            is Value.Items -> Value.Items(value.items.map { selectorOf(it, name) })
+            else -> Value.Unknown
+        }
+    }
+
+    private fun selectorOf(value: Value, name: String): Value =
+        if (value is Value.Record) value.entries[name] ?: Value.Unknown else Value.Unknown
+
+    private fun wildcard(target: Expression): Value {
+        val value = evaluate(target)
+        val absence = dominantAbsence(listOf(value))
+        if (absence != null) return absence
+        return when (value) {
+            is Value.Record -> Value.Items(value.entries.values.toList())
+            is Value.Items -> value
+            else -> Value.Unknown
+        }
+    }
+
+    private fun index(target: Expression, indexExpression: Expression): Value {
+        val value = evaluate(target)
+        val positionValue = evaluate(indexExpression)
+        val absence = dominantAbsence(listOf(value, positionValue))
+        if (absence != null) return absence
+        val items = when (value) {
+            is Value.Items -> value.items
+            else -> return Value.Unknown
+        }
+        val at = when (positionValue) {
+            is Value.Whole -> positionValue.value
+            is Value.Fraction -> positionValue.value.toBigInteger()
+            else -> return Value.Unknown
+        }
+        if (at < BigInteger.ZERO || at >= BigInteger.valueOf(items.size.toLong())) return Value.Unknown
+        return items[at.toInt()]
+    }
+
+    // ---------------------------------------------------------------- operators
+
+    private fun unary(expression: UnaryExpression): Value {
+        val operand = evaluate(expression.operand)
+        return when (expression.operator) {
+            "!", "not" -> when (operand) {
+                is Value.Flag -> Value.Flag(!operand.value)
+                Value.Unknown, Value.Inapplicable, Value.Failure -> operand
+                else -> Value.Failure
+            }
+            "-" -> {
+                val absence = dominantAbsence(listOf(operand))
+                if (absence != null) return absence
+                when (operand) {
+                    is Value.Whole -> Value.Whole(operand.value.negate())
+                    is Value.Fraction -> Value.Fraction(operand.value.negate())
+                    else -> Value.Failure
+                }
+            }
+            else -> Value.Failure
+        }
+    }
+
+    private fun binary(expression: BinaryExpression): Value {
+        val left = evaluate(expression.left)
+        val right = evaluate(expression.right)
+
+        if (expression.operator == "??") return coalesce(left, right)
+
+        val absence = dominantAbsence(listOf(left, right))
+        if (absence != null) return absence
+
+        return when (expression.operator) {
+            "+" -> add(left, right)
+            "-" -> arithmetic(left, right) { a, b -> a.subtract(b) }
+            "*" -> arithmetic(left, right) { a, b -> a.multiply(b) }
+            "/" -> divide(left, right)
+            "%" -> remainder(left, right)
+            "==" -> Value.Flag(strictEquals(left, right))
+            "!=" -> Value.Flag(!strictEquals(left, right))
+            "<", "<=", ">", ">=" -> compare(expression.operator, left, right)
+            "in" -> membership(left, right)
+            else -> Value.Failure
+        }
+    }
+
+    private fun add(left: Value, right: Value): Value = when {
+        left is Value.Text && right is Value.Text -> Value.Text(left.value + right.value)
+        left is Value.Whole && right is Value.Whole -> Value.Whole(left.value + right.value)
+        else -> {
+            val a = numericValue(left) ?: return Value.Failure
+            val b = numericValue(right) ?: return Value.Failure
+            Value.Fraction(a.add(b, CONTEXT))
+        }
+    }
+
+    private fun arithmetic(left: Value, right: Value, operation: (BigDecimal, BigDecimal) -> BigDecimal): Value {
+        if (left is Value.Whole && right is Value.Whole) {
+            val result = operation(left.value.toBigDecimal(), right.value.toBigDecimal())
+            return Value.Whole(result.toBigIntegerExact())
+        }
+        val a = numericValue(left) ?: return Value.Failure
+        val b = numericValue(right) ?: return Value.Failure
+        return Value.Fraction(operation(a, b))
+    }
+
+    private fun divide(left: Value, right: Value): Value {
+        val a = numericValue(left) ?: return Value.Failure
+        val b = numericValue(right) ?: return Value.Failure
+        if (b.compareTo(BigDecimal.ZERO) == 0) return Value.Failure
+        return Value.Fraction(a.divide(b, CONTEXT))
+    }
+
+    /** The truncated remainder: `a - b * trunc(a / b)` (Spec-5.30). */
+    private fun remainder(left: Value, right: Value): Value {
+        val a = numericValue(left) ?: return Value.Failure
+        val b = numericValue(right) ?: return Value.Failure
+        if (b.compareTo(BigDecimal.ZERO) == 0) return Value.Failure
+        val truncated = a.divide(b, 0, RoundingMode.DOWN)
+        val remainder = a.subtract(b.multiply(truncated))
+        return if (isWhole(left) && isWhole(right)) {
+            Value.Whole(remainder.toBigIntegerExact())
+        } else {
+            Value.Fraction(remainder)
+        }
+    }
+
+    /** A strict ordered comparison: an absent operand makes the comparison absent. */
+    private fun compare(operator: String, left: Value, right: Value): Value {
+        val absence = dominantAbsence(listOf(left, right))
+        if (absence != null) return absence
+        if (left is Value.Text && right is Value.Text) {
+            val order = left.value.compareTo(right.value)
+            return Value.Flag(orderMatches(operator, order))
+        }
+        val a = numericValue(left) ?: return Value.Failure
+        val b = numericValue(right) ?: return Value.Failure
+        val order = a.compareTo(b)
+        return Value.Flag(orderMatches(operator, order))
+    }
+
+    private fun orderMatches(operator: String, order: Int): Boolean = when (operator) {
+        "<" -> order < 0
+        "<=" -> order <= 0
+        ">" -> order > 0
+        ">=" -> order >= 0
+        else -> false
+    }
+
+    /** Structural equality (Spec-6.5). */
+    private fun strictEquals(left: Value, right: Value): Boolean = when {
+        left is Value.Whole && right is Value.Fraction ->
+            left.value.toBigDecimal().compareTo(right.value) == 0
+        left is Value.Fraction && right is Value.Whole ->
+            left.value.compareTo(right.value.toBigDecimal()) == 0
+        left is Value.Whole && right is Value.Whole -> left.value == right.value
+        left is Value.Fraction && right is Value.Fraction -> left.value.compareTo(right.value) == 0
+        left is Value.Text && right is Value.Text -> left.value == right.value
+        left is Value.Flag && right is Value.Flag -> left.value == right.value
+        left is Value.Items && right is Value.Items ->
+            left.items.size == right.items.size && left.items.indices.all { strictEquals(left.items[it], right.items[it]) }
+        left is Value.Record && right is Value.Record ->
+            left.entries.keys == right.entries.keys &&
+                left.entries.all { (key, value) -> strictEquals(value, right.entries.getValue(key)) }
+        else -> false
+    }
+
+    private fun membership(left: Value, right: Value): Value {
+        val items = (right as? Value.Items)?.items ?: return Value.Failure
+        if (items.isEmpty()) return Value.Flag(false)
+        var result: Value = Value.Flag(false)
+        for (item in items) {
+            result = logical("or", result, Value.Flag(strictEquals(left, item)))
+            if (result is Value.Flag && result.value) return result
+        }
+        return result
+    }
+
+    /** Kleene's three-valued logic (Spec-6.12). */
+    private fun logical(operator: String, leftExpression: Expression, rightExpression: Expression): Value =
+        logical(operator, evaluate(leftExpression), evaluate(rightExpression))
+
+    private fun logical(operator: String, left: Value, right: Value): Value {
+        val decisive = if (operator == "and") {
+            listOf(Value.Flag(false), Value.Flag(true))
+        } else {
+            listOf(Value.Flag(true), Value.Flag(false))
+        }
+        for (candidate in decisive) {
+            if (left == candidate || right == candidate) return candidate
+        }
+        val absence = dominantAbsence(listOf(left, right))
+        if (absence != null) return absence
+        return if (operator == "and") Value.Flag(true) else Value.Flag(false)
+    }
+
+    /** `a ?? b` (Spec-6.11). */
+    private fun coalesce(left: Value, right: Value): Value {
+        if (isError(left)) return Value.Failure
+        if (isAbsent(left) || isEmptyValue(left)) return right
+        return left
+    }
+
+    private fun ternary(conditionExpression: Expression, thenExpression: Expression, elseExpression: Expression): Value {
+        val condition = evaluate(conditionExpression)
+        return when (condition) {
+            is Value.Flag -> if (condition.value) evaluate(thenExpression) else evaluate(elseExpression)
+            else -> condition
+        }
+    }
+
+    private fun absenceTest(subjectExpression: Expression, test: String): Value {
+        val subject = evaluate(subjectExpression)
+        if (isError(subject)) return Value.Failure
+        return when (test) {
+            "known" -> Value.Flag(!isAbsent(subject))
+            "unknown" -> Value.Flag(subject === Value.Unknown)
+            "absent" -> Value.Flag(isAbsent(subject))
+            "inapplicable" -> Value.Flag(subject === Value.Inapplicable)
+            "empty" -> Value.Flag(isEmptyValue(subject))
+            else -> Value.Failure
+        }
+    }
+
+    private fun between(expression: BetweenExpression): Value {
+        val subject = evaluate(expression.subject)
+        val lower = evaluate(expression.lower)
+        val upper = evaluate(expression.upper)
+        val above = compare(">=", subject, lower)
+        val below = compare("<=", subject, upper)
+        return logical("and", above, below)
+    }
+
+    private fun matches(expression: MatchesExpression): Value {
+        val subject = evaluate(expression.subject)
+        val pattern = evaluate(expression.pattern)
+        val absence = dominantAbsence(listOf(subject, pattern))
+        if (absence != null) return absence
+        val text = (subject as? Value.Text)?.value ?: return Value.Failure
+        val regex = (pattern as? Value.Text)?.value ?: return Value.Failure
+        return try {
+            Value.Flag(PatternDialect.compile(regex).matcher(text).find())
+        } catch (error: IllegalArgumentException) {
+            Value.Failure
+        }
+    }
+
+    // ---------------------------------------------------------------- comprehensions
+
+    private fun comprehension(expression: ComprehensionExpression): Value {
+        val source = evaluate(expression.source)
+        val absence = dominantAbsence(listOf(source))
+        if (absence != null) return absence
+        val items = (source as? Value.Items)?.items ?: return Value.Failure
+
+        return when (expression.head) {
+            "map" -> Value.Items(items.map { evaluateScoped(expression, it, it) })
+            "filter" -> Value.Items(items.filter { evaluateScoped(expression, it, it) == Value.Flag(true) })
+            "count" -> Value.Whole(BigInteger.valueOf(items.count { evaluateScoped(expression, it, it) == Value.Flag(true) }.toLong()))
+            "any" -> items.fold<Value, Value>(Value.Flag(false)) { acc, item ->
+                logical("or", acc, evaluateScoped(expression, item, item))
+            }
+            "all" -> items.fold<Value, Value>(Value.Flag(true)) { acc, item ->
+                logical("and", acc, evaluateScoped(expression, item, item))
+            }
+            "sum" -> {
+                var total: Value = Value.Whole(BigInteger.ZERO)
+                for (item in items) {
+                    val body = evaluateScoped(expression, item, item)
+                    val missing = dominantAbsence(listOf(body))
+                    if (missing != null) return missing
+                    total = add(total, body)
+                }
+                total
+            }
+            "reduce" -> {
+                var accumulator = expression.accumulator?.let { evaluate(it) } ?: Value.Whole(BigInteger.ZERO)
+                for (item in items) {
+                    accumulator = evaluateScoped(expression, item, accumulator)
+                }
+                accumulator
+            }
+            else -> Value.Failure
+        }
+    }
+
+    /** Evaluates a comprehension body with the bound name and `$this` in scope. */
+    private fun evaluateScoped(expression: ComprehensionExpression, element: Value, bound: Value): Value =
+        evaluateIn(expression.body) { path ->
+            if (path.size == 1 && path[0] == expression.variable) bound
+            else if (path == listOf("this")) element
+            else resolve(path)
+        }
+
+    private fun evaluateIn(expression: Expression, scope: (List<String>) -> Value): Value = when (expression) {
+        is ReferenceExpression -> scope(expression.path)
+        is RuntimeExpression -> scope(expression.path)
+        else -> evaluate(expression)
+    }
+
+    // ---------------------------------------------------------------- builtins
+
+    private fun call(name: String, arguments: List<Expression>): Value {
+        if (name == "position") {
+            val at = position()
+            return if (at == null) Value.Failure else Value.Whole(BigInteger.valueOf(at.toLong()))
+        }
+        val values = arguments.map { evaluate(it) }
+        return BuiltinsImplementation.call(name, values)
+    }
+
+    companion object {
+        /** The arithmetic of the profile: 34 digits, round-half-even (Spec-5.28). */
+        val CONTEXT: MathContext = MathContext(34, RoundingMode.HALF_EVEN)
+    }
+}

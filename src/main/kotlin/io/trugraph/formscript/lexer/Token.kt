@@ -70,7 +70,7 @@ sealed interface Literal {
     data class Span(val text: String) : Literal
 
     /** A date or datetime literal, kept in its source form. */
-    data class Moment(val text: String) : Literal
+    data class Moment(val text: String, val datetime: Boolean) : Literal
 
     /** A size literal such as `5MB`. */
     data class Size(val value: BigDecimal, val unit: String) : Literal
