@@ -6,5 +6,4 @@ out/
 *.log
 
 # Fetched from the pinned revision of the specification; never committed here.
-fixtures/
 FormScript-Language-Specification.md

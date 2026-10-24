@@ -1,0 +1,660 @@
+{
+  "description": "The rows of §18 of the FormScript specification, read out of the specification itself. A second implementation is judged against these rows, not against the first implementation.",
+  "specRevision": 11,
+  "mustParse": [
+    {
+      "source": "form minimal version = \"1.0\" { }"
+    },
+    {
+      "source": "form a version = \"1.0\", title = \"A\", locale = \"en-GB\" { }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = string } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = enum(\"a\" = \"A\") } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = array(0..200) of string(1..200) } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = object { n: number } } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = array of string } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = number, validate { min = 1; max = 10 } } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { match $x.status { \"ok\" -> { } default -> { } } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { match $x.status { \"ok\" -> notify = \"hi\" } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { text { \"k\": \"v\" \"k2\": { \"fr\": \"V\" } } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { text { \"k\": { \"default\": \"V\" \"fr\": \"V\" } } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { # comment\n                         // comment\n                         /* block\n                            comment */ }"
+    },
+    {
+      "source": "form a version = \"1.0\" { include \"./common.forms\" }"
+    },
+    {
+      "source": "form a version = \"1.0\" { include \"./common.forms\" as common }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = object, value = list.* } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = number, value = 1 + 2 * 3 - 4 / 5 % 6 } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = string, value = a ?? b ?? \"fallback\" } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = array, value = map(i in list, i * 2) } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = number, value = 1_000_000 } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = number, value = 1.5e-9 } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = string, value = \"unicode \\u{1F600}\" } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = array, value = [1, 2, 3,] } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = object, value = { a: 1, \"b\": 2 } } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = string, value = list[0].name } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = string, value = self } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = datetime, value = $now } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = string, value = $env.foo.bar } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { repeat r { min = 1, max = 10, field a { type = string } } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { page \"p\" { section s { field x { type = string } } } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { state d { currentPage = \"p\" } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { output { a: string, b: string } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { action a { method = \"POST\", url = $env.api } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { source s { url = $env.api, cache = \"1h\" } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { choice c { type = enum(\"a\" = \"A\"), default = \"a\" } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = duration, value = 30d } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = duration, value = 6mo } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = string, value = \"quote \\\" backslash \\\\ tab \\t\" } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = boolean, value = not y } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = boolean, value = not (a and b) } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = string, optionsFrom = s } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { source s { url = $env.api } field x { type = string, optionsFrom = s } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = duration, value = PT30M } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = number, value = a-1 } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field page { type = string } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field type { type = string } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { repeat r { field x { type = string } } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field a { type = number, field b { type = string } } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { field x { type = string, hidden = true } }"
+    },
+    {
+      "source": "form a version = \"1.0\" { choice c { type = enum(\"a\" = \"A\"), readonly = true } }"
+    }
+  ],
+  "mustReject": [
+    {
+      "input": "form a { }",
+      "code": "E-SYN-01",
+      "note": "(no version)"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { } }",
+      "code": "E-PROP-07",
+      "note": "(no type)"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = strng } }",
+      "code": "E-SYN-04"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = number, value = 1; default = 2 } }",
+      "code": "E-CONFLICT-01"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = number, value = \"a\" } }",
+      "code": "E-TYPE-02"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = number, value = \"a\" + 1 } }",
+      "code": "E-TYPE-01"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = number, value = 1 && 2 } }",
+      "code": "E-LEX-03"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = number, value = 1 || 2 } }",
+      "code": "E-LEX-03"
+    },
+    {
+      "input": "form a version = \"1.0\" { field a { type = number, value = b } field b { type = number, value = a } }",
+      "code": "E-CYCLE-01"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = string, value = undefined_ref } }",
+      "code": "E-REF-01"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = number, validate { min = 10; max = 5 } } }",
+      "code": "E-BOUND-01"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = string, validate { pattern = \"[\" } } }",
+      "code": "E-BOUND-04"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = string, value = \"unterminated } }",
+      "code": "E-LEX-01"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = number, value = nosuchfn(1) } }",
+      "code": "E-TYPE-06"
+    },
+    {
+      "input": "form a version = \"1.0\" { repeat r { min = 5, max = 2 } }",
+      "code": "E-BOUND-05"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = string, hidden = \"yes\" } }",
+      "code": "E-PROP-08",
+      "note": "(`hidden` is not a boolean literal)"
+    },
+    {
+      "input": "form a version = \"1.0\" { field big { type = array } field x { type = array, value = map(i in big, i) } }",
+      "code": "E-COST-01",
+      "note": "(`big` unbounded)"
+    },
+    {
+      "input": "form a version = \"1.0\" { field big { type = array of string } field x { type = integer, value = count(i in big, i) } }",
+      "code": "E-COST-01",
+      "note": "(`big` unbounded)"
+    },
+    {
+      "input": "form a version = \"1.0\" { field __x { type = string } }",
+      "code": "E-SYN-06"
+    },
+    {
+      "input": "form a version = \"1.0\" { text { \"k\": \"v\" \"k\": \"w\" } }",
+      "code": "E-SYN-08"
+    },
+    {
+      "input": "form a version = \"1.0\" { output { nosuchfield: string } }",
+      "code": "E-OUT-01"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = string, value = \"bad \\q escape\" } }",
+      "code": "E-LEX-02"
+    },
+    {
+      "input": "form a version = \"1.0\" { field x { type = string, options = [\"a\" = \"A\"], optionsFrom = s } }",
+      "code": "E-CONFLICT-06"
+    },
+    {
+      "input": "form a version = \"1.0\" { source s { url = $env.api } field x { type = number, optionsFrom = s } }",
+      "code": "E-TYPE-02"
+    }
+  ],
+  "evaluation": [
+    {
+      "expression": "null == null",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "compile-error",
+        "code": "E-TYPE-07"
+      }
+    },
+    {
+      "expression": "x is known",
+      "bindings": [
+        {
+          "name": "x",
+          "value": "null"
+        }
+      ],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "false",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "x is unknown",
+      "bindings": [
+        {
+          "name": "x",
+          "value": "null"
+        }
+      ],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "true",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "x is absent",
+      "bindings": [
+        {
+          "name": "x",
+          "value": "inapplicable"
+        }
+      ],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "true",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "x is known",
+      "bindings": [
+        {
+          "name": "x",
+          "value": "inapplicable"
+        }
+      ],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "false",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "null ?? \"d\"",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "\"d\"",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "\"\" ?? \"d\"",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "\"d\"",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "0 ?? \"d\"",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "0",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "false ?? \"d\"",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "false",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "1/0",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "error-value"
+      }
+    },
+    {
+      "expression": "1/0 + 1",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "error-value"
+      }
+    },
+    {
+      "expression": "null + 1",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "null",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "null < 5",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "null",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "null != null",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "compile-error",
+        "code": "E-TYPE-07"
+      }
+    },
+    {
+      "expression": "\"abc\" matches \"^a\"",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "true",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "sum(i in [], i.x)",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "0",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "count(filter(i in [], i))",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "0",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "any(i in [], true)",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "false",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "map(i in [], i)",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "[]",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "\"a\" + 1",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "compile-error",
+        "code": "E-TYPE-01"
+      }
+    },
+    {
+      "expression": "1 + 1",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "2",
+        "resultType": "integer"
+      }
+    },
+    {
+      "expression": "1 + 1.0",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "2.0",
+        "resultType": "number"
+      }
+    },
+    {
+      "expression": "\"5\" + 1",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "compile-error",
+        "code": "E-TYPE-01"
+      }
+    },
+    {
+      "expression": "list[0]",
+      "bindings": [],
+      "emptyCollection": true,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "null",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "x is between 18 and 75",
+      "bindings": [
+        {
+          "name": "x",
+          "value": "null"
+        }
+      ],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "null",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "x is between 18 and 75",
+      "bindings": [
+        {
+          "name": "x",
+          "value": "30"
+        }
+      ],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "true",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "x is between 18 and 75",
+      "bindings": [
+        {
+          "name": "x",
+          "value": "18"
+        }
+      ],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "true",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "x is between 18 and 75",
+      "bindings": [
+        {
+          "name": "x",
+          "value": "80"
+        }
+      ],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "value",
+        "literal": "false",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "a-1",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "note",
+        "text": "subtraction — identifiers cannot contain hyphens (§3.6)"
+      }
+    },
+    {
+      "expression": "position()",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": 1,
+      "expected": {
+        "kind": "value",
+        "literal": "1",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "position()",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": 3,
+      "expected": {
+        "kind": "value",
+        "literal": "3",
+        "resultType": null
+      }
+    },
+    {
+      "expression": "position()",
+      "bindings": [],
+      "emptyCollection": false,
+      "position": null,
+      "expected": {
+        "kind": "error-value"
+      }
+    }
+  ],
+  "mustCompile": [
+    {
+      "source": "form a version = \"1.0\" {\n  field country { type = string }\n  field postcode {\n    type = string(2..10)\n    when = country in [\"GB\", \"IE\"]\n    validate { required when country in [\"GB\", \"IE\"] }\n  }\n}"
+    },
+    {
+      "source": "form b version = \"1.0\" {\n  field amount { type = number(0..1000) }\n  field monthly {\n    type = number\n    value = pmt(amount / 100 / 12, 24, amount)\n  }\n  field affordable {\n    type = boolean\n    value = monthly is known and monthly * 12 <= amount * 0.35\n  }\n}"
+    },
+    {
+      "source": "form c version = \"1.0\" {\n  field birthdate { type = date(\"YYYY-MM-DD\") }\n  field adult {\n    type = boolean\n    validate { custom = age(self) is between 18 and 75 ? true : \"too young\" }\n  }\n}"
+    },
+    {
+      "source": "form d version = \"1.0\" {\n  source rates { url = $env.api + \"/rates\", type = object { annual_rate: number } }\n  field rate { type = number, value = rates.annual_rate }\n  field g { type = number, value = rate is known ? rate * 100 : null }\n}"
+    },
+    {
+      "source": "form e version = \"1.0\" {\n  field weight {\n    type  = number\n    label = \"Weight\"\n    field measured_on { type = date }\n    field method {\n      type = enum(\"scale\" = \"Scale\", \"estimate\" = \"Estimate\")\n    }\n  }\n  field reported_weight {\n    type   = number\n    value  = weight\n    hidden = true\n  }\n  choice origin {\n    type     = enum(\"scale\" = \"Scale\", \"estimate\" = \"Estimate\")\n    readonly = true\n  }\n  repeat readings {\n    field reading { type = number }\n  }\n  output {\n    weight: number\n    weight.measured_on: date\n    reported_weight: number\n  }\n}"
+    }
+  ],
+  "flagship": "form loan_application version = \"1.0\", title = \"Loan application\" {\n\n  text {\n    \"form.title\":            \"Loan application\"\n    \"form.subtitle\":         \"Takes about 5 minutes\"\n    \"form.reviews\":          \"{count, plural, =0 {No reviews yet} one {# review} other {# reviews}}\"\n    \"form.submit\":           \"Submit application\"\n\n    \"applicant.page\":        \"Applicant\"\n    \"applicant.section\":     \"About you\"\n    \"applicant.first_name\":  \"First name\"\n    \"applicant.last_name\":   \"Last name\"\n    \"applicant.dob\":         \"Date of birth\"\n    \"applicant.dob_hint\":    \"Format: YYYY-MM-DD\"\n    \"applicant.dob_required\": \"We need your date of birth to check eligibility\"\n\n    \"address.section\":       \"Where do you live?\"\n    \"address.country\":       \"Country\"\n    \"address.postcode\":      \"Postcode\"\n\n    \"income.page\":           \"Income\"\n    \"income.employment\":     \"Employment status\"\n    \"income.employer\":       \"Employer\"\n    \"income.annual\":         \"Annual income\"\n    \"income.payslip\":        \"Payslip\"\n    \"income.payslip_hint\":   \"PDF, JPEG or PNG, up to 5 MB\"\n    \"income.extra\":          \"Employment details\"\n    \"income.job_title\":      \"Job title\"\n    \"income.years\":          \"Years in this role\"\n\n    \"loan.page\":             \"The loan\"\n    \"loan.amount\":           \"Loan amount\"\n    \"loan.term\":             \"Repayment term\"\n    \"loan.rate\":             \"Annual rate\"\n    \"loan.monthly\":          \"Monthly payment\"\n    \"loan.affordable\":       \"I can afford this repayment\"\n    \"loan.guarantor_needed\": \"A guarantor is required\"\n    \"loan.guarantor\":        \"Guarantor\"\n    \"loan.guarantor_name\":   \"Guarantor's full name\"\n    \"loan.guarantor_consent\": \"The guarantor has agreed\"\n    \"loan.previous\":         \"Previous loans\"\n    \"loan.lender\":           \"Lender\"\n    \"loan.balance\":          \"Outstanding balance\"\n    \"loan.overdue\":          \"Currently overdue\"\n    \"loan.total_debt\":       \"Total existing debt\"\n    \"loan.max_advance\":      \"Maximum advance for you\"\n    \"loan.within_limit\":     \"Requested amount is within your limit\"\n\n    \"review.page\":           \"Review\"\n    \"review.terms\":          \"I confirm the information above is accurate\"\n    \"review.contact\":        \"You may contact me about this application\"\n  }\n\n  source rate_card {\n    url    = $env.api + \"/rates\"\n    method = \"GET\"\n    cache  = \"1h\"\n    params = { product: \"personal\", term_months: term }\n    type   = object { annual_rate: number }\n  }\n\n  action submit_application {\n    method  = \"POST\"\n    url     = $env.api + \"/applications\"\n    when    = $form.valid\n    body    = $form.output\n    timeout = 15000\n    retry   = 2\n  }\n\n  state draft {\n    currentPage = \"applicant\"\n    filled      = filledFields()\n  }\n\n  page \"applicant\" {\n    label = t(\"applicant.page\")\n    section identity {\n      label = t(\"applicant.section\")\n      field first_name {\n        type = string\n        label = t(\"applicant.first_name\")\n        validate { required; minLength = 1 }\n      }\n      field last_name {\n        type = string\n        label = t(\"applicant.last_name\")\n        validate { required; minLength = 1 }\n      }\n      field birthdate {\n        type = date(\"YYYY-MM-DD\")\n        label = t(\"applicant.dob\")\n        hint  = t(\"applicant.dob_hint\")\n        validate {\n          required\n          custom = age(self) is between 18 and 75\n                    ? true\n                    : t(\"applicant.dob_required\")\n        }\n      }\n    }\n\n    section address {\n      label = t(\"address.section\")\n      field country {\n        type    = string\n        label   = t(\"address.country\")\n        options = [ \"GB\" = \"United Kingdom\", \"IE\" = \"Ireland\", \"FR\" = \"France\" ]\n        validate { required }\n      }\n      field postcode {\n        type    = string(2..10)\n        label   = t(\"address.postcode\")\n        when    = country in [\"GB\", \"IE\"]\n        validate {\n          required when country in [\"GB\", \"IE\"]\n          pattern  = \"^[A-Z0-9][A-Z0-9 ]{1,8}[A-Z0-9]$\"\n        }\n      }\n    }\n  }\n\n  page \"income\" {\n    label = t(\"income.page\")\n\n    field employment {\n      type    = enum(\"employed\" = \"Employed\",\n                     \"self\"    = \"Self-employed\",\n                     \"unemployed\" = \"Unemployed\",\n                     \"retired\" = \"Retired\")\n      label   = t(\"income.employment\")\n      default = \"employed\"\n      validate { required }\n    }\n\n    field employer {\n      type  = string\n      label = t(\"income.employer\")\n      when  = employment in [\"employed\", \"self\"]\n      validate {\n        required when employment in [\"employed\", \"self\"]\n        maxLength = 120\n      }\n    }\n\n    field annual_income {\n      type  = number(0..10_000_000)\n      unit  = \"GBP\"\n      label = t(\"income.annual\")\n      when  = employment in [\"employed\", \"self\"]\n      validate {\n        required when employment in [\"employed\", \"self\"]\n        min = 6000\n        warn max = 250_000\n      }\n    }\n\n    field payslip {\n      type    = file(\"pdf,jpeg,png\", 5MB)\n      label   = t(\"income.payslip\")\n      hint    = t(\"income.payslip_hint\")\n      when    = employment in [\"employed\", \"self\"]\n      validate { required when employment in [\"employed\", \"self\"] }\n    }\n\n    group employment_extra {\n      label = t(\"income.extra\")\n      when  = employment == \"employed\"\n\n      field job_title {\n        type  = string\n        label = t(\"income.job_title\")\n        validate { required; maxLength = 80 }\n      }\n\n      field years_in_role {\n        type  = number(0..60)\n        label = t(\"income.years\")\n        validate {\n          required\n          min = 0\n          max = 60\n        }\n      }\n    }\n  }\n\n  page \"loan\" {\n    label = t(\"loan.page\")\n\n    field amount {\n      type    = number(500..250_000)\n      unit    = \"GBP\"\n      label   = t(\"loan.amount\")\n      default = 10000\n      validate { required; min = 500; max = 250_000 }\n    }\n\n    field term {\n      type    = integer(1..40)\n      unit    = \"months\"\n      label   = t(\"loan.term\")\n      default = 24\n      validate { required; min = 1; max = 40 }\n    }\n\n    field rate {\n      type  = number(0..60)\n      unit  = \"%\"\n      label = t(\"loan.rate\")\n      value = rate_card.annual_rate\n    }\n\n    field monthly_payment {\n      type  = number\n      unit  = \"GBP\"\n      label = t(\"loan.monthly\")\n      value = rate is known ? pmt(rate / 100 / 12, term, amount) : null\n    }\n\n    field affordable {\n      type  = boolean\n      label = t(\"loan.affordable\")\n      value = monthly_payment is known and annual_income is known\n             ? monthly_payment * 12 <= annual_income * 0.35\n             : null\n    }\n\n    field guarantor_required {\n      type  = boolean\n      label = t(\"loan.guarantor_needed\")\n      value = annual_income is known ? annual_income < 25_000 : null\n    }\n\n    group guarantor {\n      label = t(\"loan.guarantor\")\n      when  = guarantor_required\n      field guarantor_name {\n        type  = string\n        label = t(\"loan.guarantor_name\")\n        validate { required when guarantor_required }\n      }\n      field guarantor_consent {\n        type  = boolean\n        label = t(\"loan.guarantor_consent\")\n        validate { accepted when guarantor_required }\n      }\n    }\n\n    repeat previous_loans {\n      label = t(\"loan.previous\")\n      min   = 0\n      max   = 10\n      field lender {\n        type  = string\n        label = t(\"loan.lender\")\n        validate { required }\n      }\n      field balance {\n        type  = number(0..1_000_000)\n        label = t(\"loan.balance\")\n        validate { required; min = 0 }\n      }\n      field overdue {\n        type  = boolean\n        label = t(\"loan.overdue\")\n      }\n    }\n\n    field total_existing_debt {\n      type  = number\n      label = t(\"loan.total_debt\")\n      value = sum(item in previous_loans, item.balance)\n    }\n\n    field max_advance {\n      type  = number\n      label = t(\"loan.max_advance\")\n      value = (annual_income * 0.35) - total_existing_debt\n    }\n\n    field within_limit {\n      type  = boolean\n      label = t(\"loan.within_limit\")\n      value = max_advance is known and amount is known\n             ? amount <= max_advance\n             : null\n    }\n  }\n\n  page \"review\" {\n    label = t(\"review.page\")\n\n    field consent_terms {\n      type  = boolean\n      label = t(\"review.terms\")\n      validate { accepted }\n    }\n\n    field consent_contact {\n      type  = boolean\n      label = t(\"review.contact\")\n      validate { accepted }\n    }\n  }\n\n  output {\n    first_name:        string\n    last_name:         string\n    birthdate:         date\n    country:           string\n    postcode:          string\n    employment:        enum(\"employed\", \"self\", \"unemployed\", \"retired\")\n    employer:          string\n    annual_income:     number\n    amount:            number\n    term:              integer\n    rate:              number\n    monthly_payment:   number\n    guarantor.guarantor_name:    string\n    guarantor.guarantor_consent: boolean\n    total_existing_debt: number\n    previous_loans: array(0..10) of object {\n      lender:  string\n      balance: number\n      overdue: boolean\n    }\n  }\n}\n"
+}

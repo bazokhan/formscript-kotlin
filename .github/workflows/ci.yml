@@ -9,9 +9,6 @@ on:
 permissions:
   contents: read
 
-env:
-  FORMSCRIPT_COMMIT: f2fd3ddbb4bddd81a28cbf116fe11286d111e45d
-
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -26,15 +23,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.8.2'
-
-      - name: Fetch the pinned fixtures
-        run: |
-          mkdir -p fixtures
-          base="https://raw.githubusercontent.com/bazokhan/formscript/${FORMSCRIPT_COMMIT}"
-          curl -fsSL "$base/fixtures/manifest.json" -o fixtures/manifest.json
-          curl -fsSL "$base/fixtures/conformance.json" -o fixtures/conformance.json
-          curl -fsSL "$base/fixtures/corpus.json" -o fixtures/corpus.json
-          curl -fsSL "$base/FormScript-Language-Specification.md" -o FormScript-Language-Specification.md
 
       - name: Test
         run: ./gradlew --no-daemon test

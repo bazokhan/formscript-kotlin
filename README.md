@@ -37,23 +37,30 @@ this one:
 | `fixtures/corpus.json` | real-world forms, and the first implementation's output for them |
 | `fixtures/manifest.json` | the revision, the specification hash, and the hash of each file |
 
-Every file is checked against the SHA-256 the manifest carries, so a runtime cannot
-quietly run against a different revision than it claims.
+The copy here was taken at the pinned commit. It is verified, not trusted: the
+manifest's SHA-256 is pinned in `SpecPin.kt`, the manifest names the specification
+revision and the specification file's hash, and every fixture file is checked against
+the hash the manifest carries. Change one number and the suite fails.
 
-### Getting them
+The specification's repository is private, so the fixtures are copied here rather than
+fetched by the CI. To refresh them:
 
 ```bash
-mkdir -p fixtures
-base="https://raw.githubusercontent.com/bazokhan/formscript/f2fd3ddbb4bddd81a28cbf116fe11286d111e45d"
-curl -fsSL "$base/fixtures/manifest.json" -o fixtures/manifest.json
-curl -fsSL "$base/fixtures/conformance.json" -o fixtures/conformance.json
-curl -fsSL "$base/fixtures/corpus.json" -o fixtures/corpus.json
-curl -fsSL "$base/FormScript-Language-Specification.md" -o FormScript-Language-Specification.md
+commit=f2fd3ddbb4bddd81a28cbf116fe11286d111e45d
+for name in manifest.json conformance.json corpus.json; do
+  gh api "repos/bazokhan/formscript/contents/fixtures/$name?ref=$commit" --jq .content \
+    | base64 -d > "fixtures/$name"
+done
 ```
 
-The loader looks in `fixtures/` in the working directory and falls back to a sibling
-checkout at `../formscript/fixtures`. `-Dformscript.fixtures.dir=` and
-`-Dformscript.spec.file=` override both.
+Then update the pin in `SpecPin.kt` — the revision, the specification hash, the
+manifest hash and the commit — and the suite will say whether the copy still matches.
+The `formscript` remote is already configured, so `git fetch formscript <commit> &&
+git checkout FETCH_HEAD -- fixtures/` refreshes the same files.
+
+The specification file itself is not in this repository. Where a checkout of it is
+nearby, the suite checks that the file on disk really is the revision that was
+pinned.
 
 ## Running the tests
 
