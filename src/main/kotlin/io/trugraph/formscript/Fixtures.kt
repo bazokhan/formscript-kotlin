@@ -1,0 +1,183 @@
+package io.trugraph.formscript
+
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.Paths
+import java.security.MessageDigest
+
+data class ManifestFile(val path: String, val bytes: Long, val sha256: String)
+
+data class Manifest(
+    val specRevision: Int,
+    val specSha256: String,
+    val files: List<ManifestFile>,
+)
+
+data class RejectRow(val input: String, val code: String, val note: String?)
+
+data class Binding(val name: String, val value: String)
+
+sealed interface Expected {
+    val kind: String
+
+    data class Value(override val kind: String, val literal: String, val resultType: String?) : Expected
+
+    data class CompileError(override val kind: String, val code: String) : Expected
+
+    /** The error value of §6.1. */
+    data class ErrorValue(override val kind: String) : Expected
+
+    /** A row that makes a point about the language rather than about a value. */
+    data class Note(override val kind: String, val text: String) : Expected
+}
+
+data class EvaluationRow(
+    val expression: String,
+    val bindings: List<Binding>,
+    val emptyCollection: Boolean,
+    val position: Int?,
+    val expected: Expected,
+)
+
+data class ConformanceRows(
+    val specRevision: Int,
+    val mustParse: List<String>,
+    val mustReject: List<RejectRow>,
+    val evaluation: List<EvaluationRow>,
+    val mustCompile: List<String>,
+    val flagship: String,
+)
+
+data class CorpusDocument(
+    val corpus: String,
+    val id: String,
+    val title: String,
+    val path: String,
+    val sha256: String,
+    val output: Map<String, Json>,
+)
+
+data class FixtureSet(
+    val directory: Path,
+    val manifest: Manifest,
+    val conformance: ConformanceRows,
+    val corpus: List<CorpusDocument>,
+    val specFile: Path?,
+)
+
+/**
+ * The fixtures the runtime is judged by, read from the pinned revision of the
+ * specification's repository.
+ *
+ * Every file is checked against the SHA-256 the manifest carries, so a runtime can
+ * never quietly run against a different revision than it claims.
+ */
+object Fixtures {
+
+    fun directory(): Path {
+        System.getProperty("formscript.fixtures.dir")?.let { return Paths.get(it) }
+        System.getenv("FORMSCRIPT_FIXTURES_DIR")?.let { return Paths.get(it) }
+        val local = Paths.get("fixtures")
+        if (Files.isDirectory(local)) return local
+        val sibling = Paths.get("..", "formscript", "fixtures")
+        if (Files.isDirectory(sibling)) return sibling
+        return local
+    }
+
+    fun specFile(): Path? {
+        System.getProperty("formscript.spec.file")?.let { return Paths.get(it) }
+        System.getenv("FORMSCRIPT_SPEC_FILE")?.let { return Paths.get(it) }
+        val local = Paths.get("FormScript-Language-Specification.md")
+        if (Files.isRegularFile(local)) return local
+        val sibling = Paths.get("..", "formscript", "FormScript-Language-Specification.md")
+        return if (Files.isRegularFile(sibling)) sibling else null
+    }
+
+    fun load(): FixtureSet {
+        val directory = directory()
+        val manifest = readManifest(directory.resolve("manifest.json"))
+        verify(directory, manifest)
+        return FixtureSet(
+            directory = directory,
+            manifest = manifest,
+            conformance = readConformance(directory.resolve("conformance.json")),
+            corpus = readCorpus(directory.resolve("corpus.json")),
+            specFile = specFile(),
+        )
+    }
+
+    private fun readManifest(path: Path): Manifest {
+        val json = JsonReader.parse(Files.readString(path)) as Json.Obj
+        return Manifest(
+            specRevision = json.int("specRevision"),
+            specSha256 = json.str("specSha256"),
+            files = json.arr("files").map { file ->
+                ManifestFile(file.str("path"), file.int("bytes").toLong(), file.str("sha256"))
+            },
+        )
+    }
+
+    private fun verify(directory: Path, manifest: Manifest) {
+        for (file in manifest.files) {
+            val path = directory.resolve(file.path.substringAfterLast('/'))
+            val actual = path.takeIf { Files.isRegularFile(it) }
+                ?: error("the fixture `${file.path}` is missing from ${directory}")
+            val bytes = Files.readAllBytes(actual)
+            if (bytes.size.toLong() != file.bytes) {
+                error("the fixture `${file.path}` is ${bytes.size} bytes, but the manifest says ${file.bytes}")
+            }
+            val digest = sha256(bytes)
+            if (digest != file.sha256) {
+                error("the fixture `${file.path}` has the SHA-256 $digest, but the manifest says ${file.sha256}")
+            }
+        }
+    }
+
+    private fun readConformance(path: Path): ConformanceRows {
+        val json = JsonReader.parse(Files.readString(path)) as Json.Obj
+        return ConformanceRows(
+            specRevision = json.int("specRevision"),
+            mustParse = json.arr("mustParse").map { it.str("source") },
+            mustReject = json.arr("mustReject").map { row ->
+                RejectRow(row.str("input"), row.str("code"), row.strOrNull("note"))
+            },
+            evaluation = json.arr("evaluation").map { row ->
+                EvaluationRow(
+                    expression = row.str("expression"),
+                    bindings = row.arr("bindings").map { Binding(it.str("name"), it.str("value")) },
+                    emptyCollection = row.bool("emptyCollection"),
+                    position = row.intOrNull("position"),
+                    expected = when (val kind = row.field("expected").str("kind")) {
+                        "value" -> {
+                            val expected = row.field("expected")
+                            Expected.Value(kind, expected.str("literal"), expected.strOrNull("resultType"))
+                        }
+                        "compile-error" -> Expected.CompileError(kind, row.field("expected").str("code"))
+                        "error-value" -> Expected.ErrorValue(kind)
+                        "note" -> Expected.Note(kind, row.field("expected").str("text"))
+                        else -> error("the expected kind `$kind` is not one this runtime knows")
+                    },
+                )
+            },
+            mustCompile = json.arr("mustCompile").map { it.str("source") },
+            flagship = json.str("flagship"),
+        )
+    }
+
+    private fun readCorpus(path: Path): List<CorpusDocument> {
+        val json = JsonReader.parse(Files.readString(path)) as Json.Obj
+        return json.arr("documents").map { document ->
+            CorpusDocument(
+                corpus = document.str("corpus"),
+                id = document.str("id"),
+                title = document.str("title"),
+                path = document.str("path"),
+                sha256 = document.str("sha256"),
+                output = (document.fieldOrNull("output") as? Json.Obj)?.entries ?: emptyMap(),
+            )
+        }
+    }
+
+    fun sha256(bytes: ByteArray): String =
+        MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it.toInt() and 0xff) }
+}
