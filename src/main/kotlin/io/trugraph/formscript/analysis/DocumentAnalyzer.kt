@@ -12,6 +12,7 @@ import io.trugraph.formscript.ast.LiteralExpression
 import io.trugraph.formscript.ast.MatchStatement
 import io.trugraph.formscript.ast.ObjectType
 import io.trugraph.formscript.ast.OptionsAttribute
+import io.trugraph.formscript.ast.OutputStatement
 import io.trugraph.formscript.ast.ReferenceExpression
 import io.trugraph.formscript.ast.RelationStatement
 import io.trugraph.formscript.ast.ScalarType
@@ -28,7 +29,7 @@ import java.math.BigDecimal
 /**
  * The semantic analysis of a document: the type checker over every expression, the
  * check that a field's `value` matches the type the field declares (Spec-5.17), the
- * property rules of §7 and §8, and the bounds of Spec-10.22.
+ * property rules of §7 and §8, the bounds of Spec-10.22 and the cost model of §6.6.
  *
  * The symbol table is here too: a name must refer to something that exists
  * (`E-REF-01`), and the computed values must not form a cycle (`E-CYCLE-01`).
@@ -37,107 +38,117 @@ class DocumentAnalyzer {
 
     val diagnostics = mutableListOf<Diagnostic>()
 
-    fun analyze(document: Document): List<Diagnostic> {
-        val scopes = buildScopes(document)
-        val derived = linkedMapOf<String, List<String>>()
-        val sources = document.form.body.statements.filterIsInstance<SourceStatement>()
-            .associateBy { it.name }
-        visitBlock(document.form.body, scopes.root, emptyList(), scopes, derived, sources)
+    private var sources: Map<String, SourceStatement> = emptyMap()
 
-        val cycle = findCycle(derived)
+    private var documentCost = 0L
+
+    fun analyze(document: Document): List<Diagnostic> {
+        val walk = Walk(buildScopes(document))
+        sources = document.form.body.statements.filterIsInstance<SourceStatement>()
+            .associateBy { it.name }
+        walk.visitBlock(document.form.body, walk.scopes.root, emptyList(), "form")
+
+        val cycle = findCycle(walk.derived)
         if (cycle != null) {
             diagnostics += Diagnostic("E-CYCLE-01", "computed cycle: ${cycle.joinToString(" → ")}")
+        }
+        if (documentCost > MAX_DOCUMENT_COST) {
+            diagnostics += Diagnostic(
+                "E-COST-01",
+                "the document costs $documentCost, over the budget of $MAX_DOCUMENT_COST",
+            )
         }
         return diagnostics
     }
 
-    // ---------------------------------------------------------------- the walk
+    /** The state of one walk over a document. */
+    private inner class Walk(val scopes: ScopeResult) {
+        val derived = linkedMapOf<String, List<String>>()
 
-    private fun visitBlock(
-        block: Block,
-        scope: Scope,
-        prefix: List<String>,
-        scopes: ScopeResult,
-        derived: MutableMap<String, List<String>>,
-        sources: Map<String, SourceStatement>,
-    ) {
-        for (statement in block.statements) {
-            when (statement) {
-                is Attribute -> checkExpression(statement.value, scope)
-                is TypedAttribute -> Unit
-                is OptionsAttribute -> for (entry in statement.options.entries) {
-                    if (entry is ComputedOption) checkExpression(entry.label, scope)
-                }
-                is BlockDefinition -> visitBlockDefinition(
-                    statement, scope, prefix, scopes, derived, sources,
-                )
-                is MatchStatement -> {
-                    checkExpression(statement.subject, scope)
-                    for (arm in statement.arms) {
-                        val body = arm.body
-                        if (body is SingleStatement) {
-                            visitBlock(
-                                Block(listOf(body.statement)), scope, prefix, scopes, derived, sources,
-                            )
-                        } else if (body is io.trugraph.formscript.ast.BlockBody) {
-                            visitBlock(
-                                body.block, scope, prefix, scopes, derived, sources,
-                            )
+        fun visitBlock(
+            block: Block,
+            scope: Scope,
+            prefix: List<String>,
+            entity: String,
+        ) {
+            for (statement in block.statements) {
+                when (statement) {
+                    is Attribute -> checkExpression(statement.value, scope)
+                    is TypedAttribute -> Unit
+                    is OptionsAttribute -> for (entry in statement.options.entries) {
+                        if (entry is ComputedOption) checkExpression(entry.label, scope)
+                    }
+                    is BlockDefinition -> visitBlockDefinition(statement, scope, prefix, entity)
+                    is MatchStatement -> {
+                        checkExpression(statement.subject, scope)
+                        for (arm in statement.arms) {
+                            val body = arm.body
+                            if (body is SingleStatement) {
+                                visitBlock(Block(listOf(body.statement)), scope, prefix, entity)
+                            } else if (body is io.trugraph.formscript.ast.BlockBody) {
+                                visitBlock(body.block, scope, prefix, entity)
+                            }
                         }
                     }
-                }
-                is ValidateStatement -> for (validation in statement.constraints) {
-                    val constraint = validation.constraint
-                    if (constraint is ValueConstraint) {
-                        checkExpression(constraint.value, scope)
-                        constraint.guard?.let { checkExpression(it, scope) }
+                    is ValidateStatement -> for (validation in statement.constraints) {
+                        val constraint = validation.constraint
+                        if (constraint is ValueConstraint) {
+                            checkExpression(constraint.value, scope)
+                            constraint.guard?.let { checkExpression(it, scope) }
+                        }
                     }
+                    is RelationStatement -> for (equation in statement.equations) {
+                        checkExpression(equation.value, scope)
+                    }
+                    is OutputStatement -> checkOutput(statement, scope, entity)
+                    is io.trugraph.formscript.ast.ActionStatement -> {
+                        val bodyScope = scopes.bodyScopes[statement] ?: scope
+                        visitBlock(statement.body, bodyScope, prefix + statement.name, "action")
+                    }
+                    is SourceStatement -> {
+                        val bodyScope = scopes.bodyScopes[statement] ?: scope
+                        visitBlock(statement.body, bodyScope, prefix + statement.name, "source")
+                    }
+                    else -> Unit
                 }
-                is RelationStatement -> for (equation in statement.equations) {
-                    checkExpression(equation.value, scope)
-                }
-                is io.trugraph.formscript.ast.ActionStatement -> {
-                    val bodyScope = scopes.bodyScopes[statement] ?: scope
-                    visitBlock(
-                        statement.body, bodyScope, prefix + statement.name, scopes, derived, sources,
-                    )
-                }
-                is SourceStatement -> {
-                    val bodyScope = scopes.bodyScopes[statement] ?: scope
-                    visitBlock(
-                        statement.body, bodyScope, prefix + statement.name, scopes, derived, sources,
-                    )
-                }
-                else -> Unit
             }
+        }
+
+        private fun visitBlockDefinition(
+            block: BlockDefinition,
+            scope: Scope,
+            prefix: List<String>,
+            entity: String,
+        ) {
+            val bodyScope = scopes.bodyScopes[block] ?: scope
+            val path = prefix + block.name
+            val kind = entityName(block.kind)
+
+            if (block.kind == BlockKind.FIELD || block.kind == BlockKind.CHOICE) {
+                checkField(block, bodyScope)
+                checkBounds(block)
+                checkPatterns(block)
+                val value = attributeValue(block, "value")
+                if (value != null) {
+                    derived["${path.joinToString(".")}.value"] =
+                        readPaths(value, scope).map { "$it.value" }
+                }
+            }
+            if (block.kind == BlockKind.REPEAT) checkRepeat(block)
+
+            val childPrefix = if (isDataBearing(declarationKindOf(block.kind))) path else prefix
+            visitBlock(block.body, bodyScope, childPrefix, kind)
         }
     }
 
-    private fun visitBlockDefinition(
-        block: BlockDefinition,
-        scope: Scope,
-        prefix: List<String>,
-        scopes: ScopeResult,
-        derived: MutableMap<String, List<String>>,
-        sources: Map<String, SourceStatement>,
-    ) {
-        val bodyScope = scopes.bodyScopes[block] ?: scope
-        val path = prefix + block.name
-
-        if (block.kind == BlockKind.FIELD || block.kind == BlockKind.CHOICE) {
-            checkField(block, bodyScope, sources)
-            checkBounds(block)
-            checkPatterns(block)
-            val value = attributeValue(block, "value")
-            if (value != null) {
-                derived["${path.joinToString(".")}.value"] =
-                    readPaths(value, scope).map { "$it.value" }
-            }
-        }
-        if (block.kind == BlockKind.REPEAT) checkRepeat(block)
-
-        val childPrefix = if (isDataBearing(declarationKindOf(block.kind))) path else prefix
-        visitBlock(block.body, bodyScope, childPrefix, scopes, derived, sources)
+    private fun entityName(kind: BlockKind): String = when (kind) {
+        BlockKind.FIELD -> "field"
+        BlockKind.GROUP -> "group"
+        BlockKind.REPEAT -> "repeat"
+        BlockKind.SECTION -> "section"
+        BlockKind.CHOICE -> "choice"
+        BlockKind.STATE -> "state"
+        BlockKind.PAGE -> "page"
     }
 
     private fun declarationKindOf(kind: BlockKind): DeclarationKind = when (kind) {
@@ -155,16 +166,30 @@ class DocumentAnalyzer {
         val checker = TypeChecker(scope)
         checker.check(expression)
         diagnostics += checker.diagnostics
+
+        val breakdown = costOf(expression, scope)
+        when (breakdown) {
+            is CostBreakdown.Unbounded -> diagnostics += Diagnostic(
+                "E-COST-01",
+                "the expression iterates an unbounded collection: ${breakdown.reason}",
+            )
+            is CostBreakdown.Finite -> {
+                if (breakdown.cost > MAX_EXPRESSION_COST) {
+                    diagnostics += Diagnostic(
+                        "E-COST-01",
+                        "the expression costs ${breakdown.cost}, over the budget of $MAX_EXPRESSION_COST",
+                    )
+                } else {
+                    documentCost += breakdown.cost
+                }
+            }
+        }
     }
 
     // ---------------------------------------------------------------- properties
 
     /** The property rules of §7 and §8 that a field must satisfy. */
-    private fun checkField(
-        field: BlockDefinition,
-        scope: Scope,
-        sources: Map<String, SourceStatement>,
-    ) {
+    private fun checkField(field: BlockDefinition, scope: Scope) {
         val attributes = field.body.statements.filterIsInstance<Attribute>()
         val names = attributes.map { it.name }
         val typed = field.body.statements.filterIsInstance<TypedAttribute>()
@@ -188,13 +213,13 @@ class DocumentAnalyzer {
             diagnostics += Diagnostic("E-PROP-08", "the `hidden` of `${field.name}` is not a boolean literal")
         }
         val optionsFrom = attributes.firstOrNull { it.name == "optionsFrom" }
-        if (optionsFrom != null) checkOptionsFrom(field.name, optionsFrom, sources)
+        if (optionsFrom != null) checkOptionsFrom(field.name, optionsFrom)
 
         checkDeclaredType(field, scope)
     }
 
     /** Spec-4.26: the source must declare an array of objects. */
-    private fun checkOptionsFrom(fieldName: String, attribute: Attribute, sources: Map<String, SourceStatement>) {
+    private fun checkOptionsFrom(fieldName: String, attribute: Attribute) {
         val name = (attribute.value as? ReferenceExpression)?.path?.lastOrNull() ?: return
         val source = sources[name] ?: return
         val declared = source.body.statements.filterIsInstance<TypedAttribute>().firstOrNull()?.type
@@ -221,6 +246,44 @@ class DocumentAnalyzer {
             "E-TYPE-02",
             "the value is '${actual.name.name.lowercase()}' but the field declares '${declared.name.name.lowercase()}'",
         )
+    }
+
+    /** An output path must name a field the form declares. */
+    private fun checkOutput(statement: OutputStatement, scope: Scope, entity: String) {
+        if (entity != "form") {
+            diagnostics += Diagnostic(
+                "E-BLOCK-01",
+                "an 'output' block is not valid inside a '$entity'",
+            )
+            return
+        }
+        val seen = mutableSetOf<String>()
+        for (entry in statement.entries) {
+            val key = entry.path.joinToString(".")
+            if (!seen.add(key)) {
+                diagnostics += Diagnostic(
+                    "E-CONFLICT-03",
+                    "the output path '$key' appears more than once",
+                )
+            }
+            val declaration = resolvePath(scope, entry.path)
+            val kind = declaration?.kind
+            if (declaration == null || kind == null || kind !in OUTPUT_KINDS) {
+                diagnostics += Diagnostic(
+                    "E-OUT-01",
+                    "the output path '$key' does not resolve to a declared field",
+                )
+                continue
+            }
+            val declared = typeOfReference(declaration.type) ?: continue
+            val output = typeOfReference(entry.type) ?: continue
+            if (output.name != declared.name && !isAssignable(declared, output)) {
+                diagnostics += Diagnostic(
+                    "E-TYPE-02",
+                    "the output path '$key' is declared '${output.name.name.lowercase()}' but the field is '${declared.name.name.lowercase()}'",
+                )
+            }
+        }
     }
 
     /** Spec-10.22: a repeat whose `min` is above its `max`. */
@@ -338,4 +401,13 @@ class DocumentAnalyzer {
             .firstOrNull { it.name == "value" }?.value
 
     private fun plain(value: BigDecimal): String = value.stripTrailingZeros().toPlainString()
+
+    private companion object {
+        /** The kinds an output path may name. */
+        val OUTPUT_KINDS = setOf(
+            DeclarationKind.FIELD,
+            DeclarationKind.CHOICE,
+            DeclarationKind.REPEAT,
+        )
+    }
 }

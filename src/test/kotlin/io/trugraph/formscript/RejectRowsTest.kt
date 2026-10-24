@@ -46,9 +46,9 @@ class RejectRowsTest {
 
     private companion object {
         /**
-         * The codes this runtime cannot decide yet: the cost analyser (`E-COST-01`)
-         * and the output resolver (`E-OUT-01`).
+         * The codes this runtime cannot decide yet. It is empty: every reject row of
+         * §18.2 is now decided with the exact code.
          */
-        val UNDECIDED = listOf("E-COST-01", "E-OUT-01")
+        val UNDECIDED = emptyList<String>()
     }
 }

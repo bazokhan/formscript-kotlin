@@ -74,7 +74,7 @@ pinned.
 |---|---|
 | §3 Lexical structure | done |
 | §4 Grammar | done |
-| §5 Type system, §8 property table | the type checker, the symbol table, the property table and the bound checks are in |
+| §5 Type system, §8 property table | the type checker, the symbol table, the property table, the bound checks, the output resolver and the cost model are in |
 | §6 Evaluation | the operators, the absence rules, the comprehensions and the string, numeric, collection and presence builtins are in; the calendar, presentation and form-state builtins are not |
 | §9 Transaction engine | not yet |
 
@@ -86,13 +86,13 @@ The suite runs the specification's own rows:
 | Rows | Result |
 |---|---|
 | §18.1 the parse rows | 50 of 50 parse |
-| §18.2 the reject rows | 21 of 24 are decided with the exact code |
+| §18.2 the reject rows | 24 of 24 are decided with the exact code |
 | §18.3 the evaluation rows | 32 of 32 hold |
 | §18.4 the must-compile rows | 5 of 5 parse and pass analysis without an error |
 
-The three reject rows this runtime cannot yet decide are listed by name in
-`RejectRowsTest`: `E-COST-01` needs the cost analyser of §6.6, and `E-OUT-01` needs
-the output resolver. What is still missing is written down rather than hidden.
+No reject row is outstanding: every row of §18.2 is decided with the exact code the
+specification states. `RejectRowsTest` still keeps the list of the codes this runtime
+cannot decide, so a row that slips through is a failure rather than a silence.
 
 Two deviations from the specification are known and deliberate:
 
