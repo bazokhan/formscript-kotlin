@@ -22,8 +22,8 @@ sealed interface Value {
     /** A `duration`, kept in its source form until the calendar builtins arrive. */
     data class Span(val text: String) : Value
 
-    /** A `date` or `datetime`, kept in its source form until the calendar builtins arrive. */
-    data class Moment(val text: String) : Value
+    /** A `date` or `datetime`, kept in its source form. */
+    data class Moment(val text: String, val datetime: Boolean = false) : Value
 
     /** `null`: the question applies and has no answer (Spec-5.5). */
     data object Unknown : Value
@@ -101,6 +101,13 @@ fun valuesEqual(left: Value, right: Value): Boolean = when {
     left is Value.Fraction && right is Value.Fraction -> left.value.compareTo(right.value) == 0
     left is Value.Text && right is Value.Text -> left.value == right.value
     left is Value.Flag && right is Value.Flag -> left.value == right.value
+    left is Value.Moment && right is Value.Moment -> {
+        val leftInstant = instantOfMoment(left.text)
+        val rightInstant = instantOfMoment(right.text)
+        if (leftInstant == null || rightInstant == null) left.text == right.text
+        else leftInstant == rightInstant
+    }
+    left is Value.Span && right is Value.Span -> left.text == right.text
     left is Value.Items && right is Value.Items ->
         left.items.size == right.items.size && left.items.indices.all { valuesEqual(left.items[it], right.items[it]) }
     left is Value.Record && right is Value.Record ->

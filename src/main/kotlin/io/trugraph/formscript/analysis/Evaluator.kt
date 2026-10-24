@@ -45,6 +45,7 @@ import java.math.RoundingMode
 class Evaluator(
     private val resolve: (List<String>) -> Value = { Value.Unknown },
     private val position: () -> Int? = { null },
+    private val context: BuiltinContext = BuiltinContext(),
 ) {
 
     fun evaluate(expression: Expression): Value = when (expression) {
@@ -80,7 +81,7 @@ class Evaluator(
         is Literal.NullValue -> Value.Unknown
         is Literal.InapplicableValue -> Value.Inapplicable
         is Literal.Span -> Value.Span(literal.text)
-        is Literal.Moment -> Value.Moment(literal.text)
+        is Literal.Moment -> Value.Moment(literal.text, literal.datetime)
         is Literal.Size -> Value.Failure
     }
 
@@ -397,7 +398,7 @@ class Evaluator(
             return if (at == null) Value.Failure else Value.Whole(BigInteger.valueOf(at.toLong()))
         }
         val values = arguments.map { evaluate(it) }
-        return BuiltinsImplementation.call(name, values)
+        return BuiltinsImplementation.call(name, values, context)
     }
 
     companion object {

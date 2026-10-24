@@ -16,10 +16,10 @@ written down rather than inferred:
 
 | | |
 |---|---|
-| Specification revision | 11 |
-| Specification SHA-256 | `25b23bf8450effd9db15687781bad6b6453ef74ed8472d48c5e05711a9ed6e95` |
+| Specification revision | 12 |
+| Specification SHA-256 | `0ceb6c2401bbaf62ad0a5f151053cd31717476c8f9971e862653bcb4d705001a` |
 | Repository | `bazokhan/formscript` |
-| Commit | `f2fd3ddbb4bddd81a28cbf116fe11286d111e45d` |
+| Commit | `646c39b40bb0c91f229be59aade4f519c85c3b1f` |
 
 The pin lives in
 [`SpecPin.kt`](src/main/kotlin/io/trugraph/formscript/SpecPin.kt). The test suite checks
@@ -35,6 +35,7 @@ this one:
 |---|---|
 | `fixtures/conformance.json` | the rows of §18, read out of the specification itself |
 | `fixtures/corpus.json` | real-world forms, and the first implementation's output for them |
+| `fixtures/corpus-forms.json` | the converted forms of the corpus, and the errors the first implementation reports for them |
 | `fixtures/manifest.json` | the revision, the specification hash, and the hash of each file |
 
 The copy here was taken at the pinned commit. It is verified, not trusted: the
@@ -75,7 +76,7 @@ pinned.
 | §3 Lexical structure | done |
 | §4 Grammar | done |
 | §5 Type system, §8 property table | the type checker, the symbol table, the property table, the bound checks, the output resolver and the cost model are in |
-| §6 Evaluation | the operators, the absence rules, the comprehensions and the string, numeric, collection and presence builtins are in; the calendar, presentation and form-state builtins are not |
+| §6 Evaluation | the operators, the absence rules, the comprehensions and the string, numeric, collection, presence, calendar and presentation builtins are in; the form-state builtins are not |
 | §9 Transaction engine | not yet |
 
 This implementation claims no conformance level yet. The TypeScript implementation

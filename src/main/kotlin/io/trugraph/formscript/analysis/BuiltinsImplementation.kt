@@ -9,25 +9,37 @@ import java.math.BigDecimal
 import java.math.BigInteger
 import java.math.RoundingMode
 import java.text.Normalizer
+import java.time.Instant
+import java.time.ZoneOffset
 import java.util.Locale
+
+/**
+ * What the builtins that read the state of the transaction need.
+ *
+ * The clock is an explicit input (Spec-5.41): a runtime that answers `now()`
+ * differently from another runtime is answering a different question.
+ */
+data class BuiltinContext(
+    /** The timestamp of the current transaction. */
+    val now: () -> Instant = { Instant.EPOCH },
+    /** The text catalogue of the form, for `t` (Spec-6.36). */
+    val text: ((String, List<String>) -> String?)? = null,
+)
 
 /**
  * The builtins of §6.4 that this runtime implements.
  *
- * The ones that are not here are the calendar builtins, the presentation builtins and
- * the form-state builtins: they need a clock, a message catalogue or the engine's
- * field state, none of which this front end has yet. `NOT_IMPLEMENTED` names them, so
- * that what is missing is written down rather than hidden.
+ * The ones that are not here are the form-state builtins: they need the engine's
+ * field state, which this front end does not have yet. `NOT_IMPLEMENTED` names
+ * them, so that what is missing is written down rather than hidden.
  */
 object BuiltinsImplementation {
 
     val NOT_IMPLEMENTED = setOf(
-        "toDate", "graphemeLen", "now", "today", "dateAdd", "dateDiff", "year", "month", "day",
-        "weekday", "isBefore", "isAfter", "age", "filledFields", "isActive", "shadow", "isOverridden",
-        "t", "formatDate", "formatMoney",
+        "filledFields", "isActive", "shadow", "isOverridden",
     )
 
-    fun call(name: String, arguments: List<Value>): Value {
+    fun call(name: String, arguments: List<Value>, context: BuiltinContext = BuiltinContext()): Value {
         if (name in NOT_IMPLEMENTED) return Value.Failure
         return when (name) {
             "isEmpty" -> presence(arguments[0]) { isEmptyValue(it) }
@@ -40,8 +52,10 @@ object BuiltinsImplementation {
             "toString" -> toString(arguments[0])
             "toNumber" -> toNumber(arguments[0])
             "toBoolean" -> toBoolean(arguments[0])
+            "toDate" -> toDate(arguments[0])
 
             "len" -> string(arguments[0]) { Value.Whole(BigInteger.valueOf(it.codePointCount(0, it.length).toLong())) }
+            "graphemeLen" -> string(arguments[0]) { Value.Whole(BigInteger.valueOf(graphemeCount(it).toLong())) }
             "lower" -> string(arguments[0]) { Value.Text(it.lowercase(Locale.ROOT)) }
             "upper" -> string(arguments[0]) { Value.Text(it.uppercase(Locale.ROOT)) }
             "trim" -> string(arguments[0]) { Value.Text(it.trim { character -> character.isWhitespace() }) }
@@ -140,6 +154,22 @@ object BuiltinsImplementation {
                 if (isError(first) || isAbsent(first)) arguments[1] else first
             }
 
+            "now" -> Value.Moment(Calendar.textOf(context.now(), true), true)
+            "today" -> Value.Moment(Calendar.textOf(context.now(), false), false)
+            "dateAdd" -> dateAdd(arguments)
+            "dateDiff" -> dateDiff(arguments)
+            "year" -> moment(arguments[0]) { it.atZone(ZoneOffset.UTC).year.toLong() }
+            "month" -> moment(arguments[0]) { it.atZone(ZoneOffset.UTC).monthValue.toLong() }
+            "day" -> moment(arguments[0]) { it.atZone(ZoneOffset.UTC).dayOfMonth.toLong() }
+            "weekday" -> moment(arguments[0]) { (it.atZone(ZoneOffset.UTC).dayOfWeek.value % 7).toLong() }
+            "isBefore" -> twoMoments(arguments) { left, right -> Value.Flag(left.isBefore(right)) }
+            "isAfter" -> twoMoments(arguments) { left, right -> Value.Flag(left.isAfter(right)) }
+            "age" -> age(arguments[0], context)
+
+            "t" -> text(arguments, context)
+            "formatDate" -> formatDate(arguments)
+            "formatMoney" -> formatMoney(arguments)
+
             else -> Value.Failure
         }
     }
@@ -191,6 +221,123 @@ object BuiltinsImplementation {
         value === Value.Inapplicable -> Value.Inapplicable
         value === Value.Unknown -> Value.Unknown
         else -> null
+    }
+
+    // ---------------------------------------------------------------- calendar
+
+    /** A date or datetime, as an instant in UTC. */
+    private fun moment(value: Value, operation: (Instant) -> Long): Value {
+        val absence = absenceOf(value)
+        if (absence != null) return absence
+        val instant = Calendar.instantOf(value) ?: return Value.Failure
+        return Value.Whole(BigInteger.valueOf(operation(instant)))
+    }
+
+    private fun twoMoments(arguments: List<Value>, operation: (Instant, Instant) -> Value): Value {
+        val left = Calendar.instantOf(arguments[0]) ?: return Value.Failure
+        val right = Calendar.instantOf(arguments[1]) ?: return Value.Failure
+        return operation(left, right)
+    }
+
+    private fun toDate(value: Value): Value {
+        val absence = absenceOf(value)
+        if (absence != null) return absence
+        val instant = Calendar.instantOf(value) ?: return Value.Failure
+        val datetime = value is Value.Moment && value.datetime
+        return Value.Moment(Calendar.textOf(instant, datetime), datetime)
+    }
+
+    /** Spec-5.38: months and years are added first, the day is clamped. */
+    private fun dateAdd(arguments: List<Value>): Value {
+        val base = Calendar.instantOf(arguments[0]) ?: return Value.Failure
+        val amount = numericValue(arguments[1]) ?: return Value.Failure
+        val unit = (arguments[2] as? Value.Text)?.value ?: return Value.Failure
+        val moved = Calendar.add(base, amount.toLong(), unit) ?: return Value.Failure
+        val datetime = (arguments[0] as? Value.Moment)?.datetime == true
+        return Value.Moment(Calendar.textOf(moved, datetime), datetime)
+    }
+
+    private fun dateDiff(arguments: List<Value>): Value {
+        val from = Calendar.instantOf(arguments[0]) ?: return Value.Failure
+        val to = Calendar.instantOf(arguments[1]) ?: return Value.Failure
+        val unit = (arguments[2] as? Value.Text)?.value ?: return Value.Failure
+        val count = Calendar.difference(from, to, unit) ?: return Value.Failure
+        return Value.Whole(BigInteger.valueOf(count))
+    }
+
+    /** Spec-5.46: the age in whole calendar years. */
+    private fun age(value: Value, context: BuiltinContext): Value {
+        val absence = absenceOf(value)
+        if (absence != null) return absence
+        val birth = Calendar.instantOf(value) ?: return Value.Failure
+        val today = context.now().atZone(ZoneOffset.UTC).toLocalDate().atStartOfDay(ZoneOffset.UTC).toInstant()
+        return Value.Whole(BigInteger.valueOf(Calendar.ageInYears(birth, today).toLong()))
+    }
+
+    // ---------------------------------------------------------------- presentation
+
+    /** Spec-6.36: the text catalogue of the form. */
+    private fun text(arguments: List<Value>, context: BuiltinContext): Value {
+        val key = (arguments[0] as? Value.Text)?.value ?: return Value.Failure
+        val substitutions = arguments.drop(1).map { argument ->
+            if (isAbsent(argument)) "" else displayText(argument)
+        }
+        val found = context.text?.invoke(key, substitutions) ?: return Value.Text("")
+        return Value.Text(found)
+    }
+
+    private fun displayText(value: Value): String = when (value) {
+        is Value.Text -> value.value
+        is Value.Whole -> canonicalDecimal(value.value.toBigDecimal())
+        is Value.Fraction -> canonicalDecimal(value.value)
+        is Value.Flag -> value.value.toString()
+        is Value.Moment -> value.text
+        else -> ""
+    }
+
+    /** The pattern vocabulary of the presentation plane: the fields of §12.9. */
+    private fun formatDate(arguments: List<Value>): Value {
+        val instant = Calendar.instantOf(arguments[0]) ?: return Value.Failure
+        val pattern = (arguments[1] as? Value.Text)?.value ?: return Value.Failure
+        val moment = instant.atZone(ZoneOffset.UTC)
+        val months = listOf(
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December",
+        )
+        fun pad(value: Long, width: Int = 2): String = value.toString().padStart(width, '0')
+        val formatted = pattern
+            .replace("yyyy", pad(moment.year.toLong(), 4))
+            .replace("MMMM", months[moment.monthValue - 1])
+            .replace("MMM", months[moment.monthValue - 1].take(3))
+            .replace("MM", pad(moment.monthValue.toLong()))
+            .replace("dd", pad(moment.dayOfMonth.toLong()))
+            .replace("HH", pad(moment.hour.toLong()))
+            .replace("mm", pad(moment.minute.toLong()))
+            .replace("ss", pad(moment.second.toLong()))
+        return Value.Text(formatted)
+    }
+
+    private fun formatMoney(arguments: List<Value>): Value {
+        val amount = numericValue(arguments[0]) ?: return Value.Failure
+        val currency = (arguments[1] as? Value.Text)?.value ?: return Value.Failure
+        return Value.Text(money(amount, currency))
+    }
+
+    private fun money(amount: BigDecimal, currency: String): String = try {
+        val format = java.text.NumberFormat.getCurrencyInstance(Locale.US)
+        format.currency = java.util.Currency.getInstance(currency)
+        format.format(amount)
+    } catch (error: IllegalArgumentException) {
+        "$currency ${amount.setScale(2, java.math.RoundingMode.HALF_EVEN).toPlainString()}"
+    }
+
+    /** The number of grapheme clusters in a string (Spec-5.35). */
+    private fun graphemeCount(text: String): Int {
+        val iterator = java.text.BreakIterator.getCharacterInstance(Locale.ROOT)
+        iterator.setText(text)
+        var count = 0
+        while (iterator.next() != java.text.BreakIterator.DONE) count += 1
+        return count
     }
 
     private fun substring(arguments: List<Value>): Value {
