@@ -93,13 +93,13 @@ class Evaluator(
         if (absence != null) return absence
         return when (value) {
             is Value.Record -> value.entries[name] ?: Value.Unknown
-            is Value.Items -> Value.Items(value.items.map { selectorOf(it, name) })
-            else -> Value.Unknown
+            // An array has no member named after one of the fields it holds
+            // (Spec-6.55), so a path into a repeat reads nothing.
+            is Value.Items -> Value.Unknown
+            is Value.Span, is Value.Moment -> Value.Unknown
+            else -> Value.Failure
         }
     }
-
-    private fun selectorOf(value: Value, name: String): Value =
-        if (value is Value.Record) value.entries[name] ?: Value.Unknown else Value.Unknown
 
     private fun wildcard(target: Expression): Value {
         val value = evaluate(target)
@@ -115,19 +115,22 @@ class Evaluator(
     private fun index(target: Expression, indexExpression: Expression): Value {
         val value = evaluate(target)
         val positionValue = evaluate(indexExpression)
-        val absence = dominantAbsence(listOf(value, positionValue))
-        if (absence != null) return absence
-        val items = when (value) {
-            is Value.Items -> value.items
-            else -> return Value.Unknown
-        }
+        if (value === Value.Failure || positionValue === Value.Failure) return Value.Failure
+        if (value === Value.Unknown || value === Value.Inapplicable) return value
+        if (positionValue === Value.Unknown || positionValue === Value.Inapplicable) return positionValue
+        val items = (value as? Value.Items)?.items ?: return Value.Failure
         val at = when (positionValue) {
             is Value.Whole -> positionValue.value
-            is Value.Fraction -> positionValue.value.toBigInteger()
-            else -> return Value.Unknown
+            is Value.Fraction -> {
+                if (positionValue.value.stripTrailingZeros().scale() > 0) return Value.Failure
+                positionValue.value.toBigInteger()
+            }
+            else -> return Value.Failure
         }
-        if (at < BigInteger.ZERO || at >= BigInteger.valueOf(items.size.toLong())) return Value.Unknown
-        return items[at.toInt()]
+        val size = BigInteger.valueOf(items.size.toLong())
+        val offset = if (at < BigInteger.ZERO) size + at else at
+        if (offset < BigInteger.ZERO || offset >= size) return Value.Unknown
+        return items[offset.toInt()]
     }
 
     // ---------------------------------------------------------------- operators

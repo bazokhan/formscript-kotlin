@@ -40,7 +40,11 @@ fun isAbsent(value: Value): Boolean = value === Value.Unknown || value === Value
 
 fun isError(value: Value): Boolean = value === Value.Failure
 
-/** Whether the value is empty in the sense of Spec-5.4. */
+/**
+ * Whether the value is empty in the sense of Spec-6.28.
+ *
+ * Both absences are empty: a question that does not apply holds nothing.
+ */
 fun isEmptyValue(value: Value): Boolean = when (value) {
     is Value.Unknown, is Value.Inapplicable -> true
     is Value.Text -> value.value.isEmpty()

@@ -36,6 +36,13 @@ object Calendar {
     }
 
     /**
+     * The wire form of a moment: RFC 3339 in UTC, with exactly three fractional
+     * digits (Spec-4.46).
+     */
+    fun instantText(instant: Instant): String =
+        DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'").withZone(ZoneOffset.UTC).format(instant)
+
+    /**
      * An instant moved by an amount of a unit (Spec-5.38).
      *
      * Months and years are added first and the day is clamped to the last valid day,

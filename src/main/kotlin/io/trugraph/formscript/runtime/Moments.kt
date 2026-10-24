@@ -15,7 +15,7 @@ import java.time.ZoneOffset
 private val DATE = Regex("^(\\d{4})-(\\d{2})-(\\d{2})$")
 
 private val DATETIME =
-    Regex("^(\\d{4}-\\d{2}-\\d{2})T(\\d{2}:\\d{2}:\\d{2})(Z|[+-]\\d{2}:\\d{2})?$")
+    Regex("^(\\d{4}-\\d{2}-\\d{2})T(\\d{2}:\\d{2}:\\d{2})(?:\\.(\\d{1,3}))?(Z|[+-]\\d{2}:\\d{2})?$")
 
 /** The instant the text of a moment denotes, or null when it is not a moment. */
 fun instantOfMoment(text: String): Instant? {
@@ -32,12 +32,13 @@ fun instantOfMoment(text: String): Instant? {
         }
     }
     val moment = DATETIME.matchEntire(text) ?: return null
-    val offset = when (val suffix = moment.groupValues[3]) {
+    val offset = when (val suffix = moment.groupValues[4]) {
         "", "Z" -> ZoneOffset.UTC
         else -> ZoneOffset.of(suffix)
     }
+    val fraction = moment.groupValues[3].padEnd(3, '0')
     return try {
-        LocalDateTime.parse("${moment.groupValues[1]}T${moment.groupValues[2]}").toInstant(offset)
+        LocalDateTime.parse("${moment.groupValues[1]}T${moment.groupValues[2]}.$fraction").toInstant(offset)
     } catch (error: java.time.DateTimeException) {
         null
     }

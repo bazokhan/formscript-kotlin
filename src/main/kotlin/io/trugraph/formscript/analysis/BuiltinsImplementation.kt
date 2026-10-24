@@ -24,6 +24,14 @@ data class BuiltinContext(
     val now: () -> Instant = { Instant.EPOCH },
     /** The text catalogue of the form, for `t` (Spec-6.36). */
     val text: ((String, List<String>) -> String?)? = null,
+    /** The paths of the fields that hold a value (Spec-6.37). */
+    val filledFields: () -> List<String> = { emptyList() },
+    /** Whether the field at a path is active (Spec-6.38). */
+    val isActive: (List<String>) -> Boolean = { true },
+    /** The retained value of an inactive field (Spec-8.4). */
+    val shadow: (List<String>) -> Value = { Value.Unknown },
+    /** Whether the field at a path was set by the user (Spec-8.22). */
+    val isOverridden: (List<String>) -> Boolean = { false },
 )
 
 /**
@@ -35,9 +43,7 @@ data class BuiltinContext(
  */
 object BuiltinsImplementation {
 
-    val NOT_IMPLEMENTED = setOf(
-        "filledFields", "isActive", "shadow", "isOverridden",
-    )
+    val NOT_IMPLEMENTED = emptySet<String>()
 
     fun call(name: String, arguments: List<Value>, context: BuiltinContext = BuiltinContext()): Value {
         if (name in NOT_IMPLEMENTED) return Value.Failure
@@ -131,23 +137,32 @@ object BuiltinsImplementation {
             "maxOf" -> collection(arguments[0]) { items ->
                 if (items.isEmpty()) Value.Failure else Value.Items(listOf(items.maxByOrNull { sortable(it) }!!))
             }
-            "count" -> collection(arguments[0]) { items -> Value.Whole(BigInteger.valueOf(items.size.toLong())) }
+            // Spec-6.28: an absent collection has no elements.
+            "count" -> {
+                val value = arguments[0]
+                if (isAbsent(value)) Value.Whole(BigInteger.ZERO)
+                else collection(value) { items -> Value.Whole(BigInteger.valueOf(items.size.toLong())) }
+            }
             "sum" -> collection(arguments[0]) { items -> sumOf(items) }
 
             "coalesce" -> {
                 for (argument in arguments) {
                     if (isError(argument)) continue
-                    if (!isAbsent(argument) && !isEmptyValue(argument)) return argument
+                    if (isAbsent(argument) || isEmptyValue(argument)) continue
+                    return argument
                 }
-                arguments.lastOrNull() ?: Value.Unknown
+                Value.Unknown
             }
             "ifNull" -> {
                 val first = arguments[0]
-                if (isAbsent(first) || isEmptyValue(first)) arguments[1] else first
+                if (isError(first) || isAbsent(first) || isEmptyValue(first)) arguments[1] else first
             }
             "iif" -> {
                 val condition = arguments[0]
-                if (condition is Value.Flag && condition.value) arguments[1] else arguments[2]
+                when (condition) {
+                    is Value.Flag -> if (condition.value) arguments[1] else arguments[2]
+                    else -> condition
+                }
             }
             "orDefault" -> {
                 val first = arguments[0]
@@ -167,11 +182,27 @@ object BuiltinsImplementation {
             "age" -> age(arguments[0], context)
 
             "t" -> text(arguments, context)
-            "formatDate" -> formatDate(arguments)
-            "formatMoney" -> formatMoney(arguments)
+            // Spec-6.28: the presentation builtins format an absent argument as the empty string.
+            "formatDate" -> {
+                if (isAbsent(arguments[0]) || isAbsent(arguments[1])) Value.Text("") else formatDate(arguments)
+            }
+            "formatMoney" -> {
+                if (isAbsent(arguments[0]) || isAbsent(arguments[1])) Value.Text("") else formatMoney(arguments)
+            }
+
+            "filledFields" -> Value.Items(context.filledFields().map { Value.Text(it) })
+            "isActive" -> Value.Flag(context.isActive(pathArgument(arguments)))
+            "shadow" -> context.shadow(pathArgument(arguments))
+            "isOverridden" -> Value.Flag(context.isOverridden(pathArgument(arguments)))
 
             else -> Value.Failure
         }
+    }
+
+    /** The path a form-state builtin names: an array of path segments. */
+    private fun pathArgument(arguments: List<Value>): List<String> {
+        val items = (arguments.getOrNull(0) as? Value.Items)?.items ?: return emptyList()
+        return items.mapNotNull { (it as? Value.Text)?.value }
     }
 
     // ---------------------------------------------------------------- helpers
@@ -423,13 +454,27 @@ object BuiltinsImplementation {
     }
 
     private fun toString(value: Value): Value = when (value) {
+        // `toString` is strict: an absent argument yields absence (Spec-6.8).
+        Value.Unknown -> Value.Unknown
+        Value.Inapplicable -> Value.Inapplicable
+        Value.Failure -> Value.Failure
         is Value.Text -> value
         is Value.Whole -> Value.Text(canonicalDecimal(value.value.toBigDecimal()))
         is Value.Fraction -> Value.Text(canonicalDecimal(value.value))
         is Value.Flag -> Value.Text(value.value.toString())
         is Value.Span -> Value.Text(value.text)
-        is Value.Moment -> Value.Text(value.text)
-        else -> Value.Failure
+        is Value.Moment -> {
+            val instant = Calendar.instant(value.text)
+            Value.Text(if (instant == null) value.text else Calendar.instantText(instant))
+        }
+        is Value.Items -> Value.Text(
+            "[" + value.items.joinToString(", ") { toString(it).let { (it as Value.Text).value } } + "]",
+        )
+        is Value.Record -> Value.Text(
+            "{" + value.entries.entries.joinToString(", ") {
+                "${it.key}: ${toString(it.value).let { (it as Value.Text).value }}"
+            } + "}",
+        )
     }
 
     private fun toNumber(value: Value): Value = when (value) {

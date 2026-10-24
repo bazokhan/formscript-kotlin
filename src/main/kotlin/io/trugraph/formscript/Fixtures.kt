@@ -54,7 +54,19 @@ data class CorpusDocument(
     val title: String,
     val path: String,
     val sha256: String,
-    val output: Map<String, Json>,
+    /** The output document of the empty run, or null when none may be produced. */
+    val output: Map<String, Json>?,
+    /** The filled run: every field answered. */
+    val filled: CorpusFilled?,
+)
+
+/** An assignment of the filled run. */
+data class CorpusAssignment(val path: List<String>, val value: Json)
+
+/** The filled run of a converted form: the assignments, and the output they produce. */
+data class CorpusFilled(
+    val assignments: List<CorpusAssignment>,
+    val output: Map<String, Json>?,
 )
 
 /** An error the first implementation reports for a converted form. */
@@ -188,9 +200,23 @@ object Fixtures {
                 title = document.str("title"),
                 path = document.str("path"),
                 sha256 = document.str("sha256"),
-                output = (document.fieldOrNull("output") as? Json.Obj)?.entries ?: emptyMap(),
+                output = (document.fieldOrNull("output") as? Json.Obj)?.entries,
+                filled = readFilled(document.fieldOrNull("filled")),
             )
         }
+    }
+
+    private fun readFilled(json: Json?): CorpusFilled? {
+        val filled = json as? Json.Obj ?: return null
+        return CorpusFilled(
+            assignments = filled.arr("assignments").map { assignment ->
+                CorpusAssignment(
+                    path = assignment.arr("path").map { (it as Json.Str).value },
+                    value = assignment.field("value"),
+                )
+            },
+            output = (filled.fieldOrNull("output") as? Json.Obj)?.entries,
+        )
     }
 
     private fun readCorpusForms(path: Path): List<CorpusFormDocument> {
