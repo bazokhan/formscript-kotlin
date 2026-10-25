@@ -390,17 +390,17 @@ class EngineTest {
     fun `says whether a field is active`() {
         val source = """
             form demo version = "1.0" {
-              field gate { type = boolean, default = true }
+              field gate { type = boolean }
               field name { type = string, when = gate }
-              field active { type = boolean, value = isActive(["name"]) and gate == true }
+              field active { type = boolean, value = isActive(["name"]) }
             }
         """
         val engine = engineOf(source)
-        assertEquals(Value.Flag(true), engine.valueOf(listOf("active")))
-        engine.applyInput(listOf(assignment(listOf("gate"), Value.Flag(false))))
         assertEquals(Value.Flag(false), engine.valueOf(listOf("active")))
         engine.applyInput(listOf(assignment(listOf("gate"), Value.Flag(true))))
         assertEquals(Value.Flag(true), engine.valueOf(listOf("active")))
+        engine.applyInput(listOf(assignment(listOf("gate"), Value.Flag(false))))
+        assertEquals(Value.Flag(false), engine.valueOf(listOf("active")))
     }
 
     @Test
@@ -409,19 +409,33 @@ class EngineTest {
             form demo version = "1.0" {
               field gross { type = number }
               field net { type = number, value = gross / 2, overridable = true }
-              field overridden { type = boolean, value = isOverridden(["net"]) and gross is known }
+              field overridden { type = boolean, value = isOverridden(["net"]) }
               output { gross: number, net: number }
             }
         """
         val engine = engineOf(source)
         assertEquals(Value.Flag(false), engine.valueOf(listOf("overridden")))
-        engine.applyInput(
-            listOf(
-                assignment(listOf("gross"), text("100")),
-                assignment(listOf("net"), text("99")),
-            ),
-        )
+        engine.applyInput(listOf(assignment(listOf("net"), text("99"))))
         assertEquals(Value.Flag(true), engine.valueOf(listOf("overridden")))
         assertEquals("99", engine.output()?.get("net"))
+    }
+
+    @Test
+    fun `a reader of an overridden field sees the override`() {
+        val source = """
+            form demo version = "1.0" {
+              field gross { type = number }
+              field net { type = number, value = gross / 2, overridable = true }
+              field double { type = number, value = net * 2 }
+              output { gross: number, net: number, double: number }
+            }
+        """
+        val engine = engineOf(source)
+        engine.applyInput(listOf(assignment(listOf("gross"), text("100"))))
+        assertEquals("50", engine.output()?.get("net"))
+        assertEquals("100", engine.output()?.get("double"))
+        engine.applyInput(listOf(assignment(listOf("net"), text("99"))))
+        assertEquals("99", engine.output()?.get("net"))
+        assertEquals("198", engine.output()?.get("double"))
     }
 }

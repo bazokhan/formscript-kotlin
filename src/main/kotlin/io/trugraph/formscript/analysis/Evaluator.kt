@@ -360,9 +360,9 @@ class Evaluator(
         val text = (subject as? Value.Text)?.value ?: return Value.Failure
         val regex = (pattern as? Value.Text)?.value ?: return Value.Failure
         return try {
-            Value.Flag(PatternDialect.compile(regex).matcher(text).find())
-        } catch (error: IllegalArgumentException) {
-            Value.Failure
+            Value.Flag(PatternDialect.compile(regex).matches(PatternDialect.normalize(text)))
+        } catch (error: io.trugraph.formscript.regex.PatternException) {
+            Value.Flag(false)
         }
     }
 

@@ -103,8 +103,8 @@ object BuiltinsImplementation {
             "endsWith" -> twoStrings(arguments) { subject, sub -> Value.Flag(subject.endsWith(sub)) }
             "matches" -> twoStrings(arguments) { subject, pattern ->
                 try {
-                    Value.Flag(PatternDialect.compile(pattern).matcher(java.text.Normalizer.normalize(subject, java.text.Normalizer.Form.NFC)).find())
-                } catch (error: IllegalArgumentException) {
+                    Value.Flag(PatternDialect.compile(pattern).matches(PatternDialect.normalize(subject)))
+                } catch (error: io.trugraph.formscript.regex.PatternException) {
                     Value.Failure
                 }
             }

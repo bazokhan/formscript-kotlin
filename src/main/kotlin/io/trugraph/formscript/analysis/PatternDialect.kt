@@ -1,50 +1,40 @@
 package io.trugraph.formscript.analysis
 
+import io.trugraph.formscript.regex.PatternException
+import io.trugraph.formscript.regex.RegexProgram
 import java.text.Normalizer
-import java.util.regex.Pattern
-import java.util.regex.PatternSyntaxException
 
 /**
- * The regular-expression dialect of Spec-6.40: the syntax of RE2 — linear-time, no
- * backreferences, no lookaround — restricted to literals, `.`, character classes, the
- * ASCII Perl classes, `\p{…}`, anchors, alternation, groups and the quantifiers with
- * their lazy forms.
+ * The regular-expression dialect of Spec-6.40, and the engine behind it.
  *
- * The engine underneath is Java's `java.util.regex`, which backtracks. The dialect is
- * checked here, so this runtime accepts the patterns the specification admits; the
- * linear-time guarantee of Spec-6.39 is not yet met by the engine.
+ * The engine is a Thompson NFA: the matcher steps every state that is alive at a
+ * position at once, so the work is the length of the subject times the size of the
+ * program. There is no backtracking, and no pattern can make the matcher take longer
+ * than that — which is what Spec-6.39 asks for.
+ *
+ * The dialect is RE2's syntax restricted to literals, `.`, character classes, the ASCII
+ * Perl classes, `\p{…}`, the anchors, alternation, groups, and the quantifiers with
+ * their lazy forms. Backreferences, lookaround, and word boundaries are not in it, and
+ * a pattern outside the dialect does not compile (E-BOUND-04).
  */
 object PatternDialect {
-
-    private val BACKREFERENCE = Regex("\\\\[1-9]")
-
-    private val LOOKAROUND = Regex("\\(\\?(?:=|!|<=|<!)")
-
-    private val UNICODE_ESCAPE = Regex("\\\\u\\{([0-9A-Fa-f]{1,6})}")
-
-    private val PROPERTY = Regex("\\\\p\\{([^}]*)}")
 
     /** What the dialect says about a pattern. */
     data class Verdict(val ok: Boolean, val reason: String? = null)
 
     /** Checks a pattern against the dialect of Spec-6.40. */
-    fun check(pattern: String): Verdict {
-        if (BACKREFERENCE.containsMatchIn(pattern)) {
-            return Verdict(false, "backreferences are not in the RE2 dialect")
-        }
-        if (LOOKAROUND.containsMatchIn(pattern)) {
-            return Verdict(false, "lookaround is not in the RE2 dialect")
-        }
-        return try {
-            compile(pattern)
-            Verdict(true)
-        } catch (error: PatternSyntaxException) {
-            Verdict(false, error.description ?: "the pattern does not compile")
-        }
+    fun check(pattern: String): Verdict = try {
+        compile(pattern)
+        Verdict(true)
+    } catch (error: PatternException) {
+        Verdict(false, error.message)
     }
 
     /** Compiles a pattern of the dialect; throws when the engine cannot compile it. */
-    fun compile(pattern: String): Pattern = Pattern.compile(translate(pattern))
+    fun compile(pattern: String): RegexProgram = RegexProgram.compile(pattern)
+
+    /** The NFC form of a text (Spec-5.34). */
+    fun normalize(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFC)
 
     /**
      * Whether the pattern matches anywhere in the subject (Spec-6.40).
@@ -53,23 +43,8 @@ object PatternDialect {
      * not compile matches nothing.
      */
     fun matches(subject: String, pattern: String): Boolean = try {
-        compile(pattern).matcher(java.text.Normalizer.normalize(subject, java.text.Normalizer.Form.NFC)).find()
-    } catch (error: PatternSyntaxException) {
+        compile(pattern).matches(normalize(subject))
+    } catch (error: PatternException) {
         false
-    }
-
-    /**
-     * Rewrites the two spellings the dialect and Java disagree on: `\u{…}` becomes
-     * `\x{…}`, and a Unicode property that names a script rather than a category
-     * becomes the `Is…` form Java knows.
-     */
-    private fun translate(pattern: String): String {
-        val unicode = UNICODE_ESCAPE.replace(pattern) { match ->
-            "\\x{${match.groupValues[1]}}"
-        }
-        return PROPERTY.replace(unicode) { match ->
-            val name = match.groupValues[1]
-            if (name.length <= 2) match.value else "\\p{Is$name}"
-        }
     }
 }

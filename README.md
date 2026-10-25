@@ -16,10 +16,10 @@ written down rather than inferred:
 
 | | |
 |---|---|
-| Specification revision | 12 |
-| Specification SHA-256 | `0ceb6c2401bbaf62ad0a5f151053cd31717476c8f9971e862653bcb4d705001a` |
+| Specification revision | 15 |
+| Specification SHA-256 | `c5117c13944984585ed83ecc1c96dc3c1cf073c146b23fddeca551de74a2d679` |
 | Repository | `bazokhan/formscript` |
-| Commit | `646c39b40bb0c91f229be59aade4f519c85c3b1f` |
+| Commit | `a6dca9fa605fc4aa1c6c570f11de96b00f8888ba` |
 
 The pin lives in
 [`SpecPin.kt`](src/main/kotlin/io/trugraph/formscript/SpecPin.kt). The test suite checks
@@ -47,7 +47,7 @@ The specification's repository is private, so the fixtures are copied here rathe
 fetched by the CI. To refresh them:
 
 ```bash
-commit=f2fd3ddbb4bddd81a28cbf116fe11286d111e45d
+commit=a6dca9fa605fc4aa1c6c570f11de96b00f8888ba
 for name in manifest.json conformance.json corpus.json; do
   gh api "repos/bazokhan/formscript/contents/fixtures/$name?ref=$commit" --jq .content \
     | base64 -d > "fixtures/$name"
@@ -76,8 +76,9 @@ pinned.
 | §3 Lexical structure | done |
 | §4 Grammar | done |
 | §5 Type system, §8 property table | the type checker, the symbol table, the property table, the bound checks, the output resolver and the cost model are in |
-| §6 Evaluation | the operators, the absence rules, the comprehensions and the string, numeric, collection, presence, calendar and presentation builtins are in; the form-state builtins are not |
-| §9 Transaction engine | not yet |
+| §6 Evaluation | the operators, the absence rules, the comprehensions and the string, numeric, collection, presence, calendar and presentation builtins are in; the form-state builtins are in |
+| §9 Transaction engine | in: the eight steps of the transaction, the repeats, the relations, the dependency graph, and the validity judgement of §10 |
+| §10 Validation model | in: the constraints, the validity of a field and of the form, the first failing field, and `$form.valid` |
 
 This implementation claims no conformance level yet. The TypeScript implementation
 remains the one that is measured against the specification's rows.
@@ -102,18 +103,20 @@ converted form of the corpus — the real questionnaires, as FormScript — with
 errors the first implementation reports for them. This runtime parses each of them and
 runs its own analyzer over it, and the two have to reach the same verdict.
 
-Right now they do: all 232 converted forms parse, and all 232 reach the same verdict
-the first implementation reaches. That is a statement about the analyzer over real
-forms, not about the engine: the transaction engine of §9 is not implemented here yet,
-so the *values* of a converted form are not yet compared.
+Right now they do: all 232 converted forms parse, all 232 reach the same verdict
+the first implementation reaches, and the two engines agree about the value of every
+one of them — in the empty run and in the filled run, where every field has an
+answer. That is a statement about the language, not about the analyzer: the two
+runtimes compute the same output document for the same form.
 
-Two deviations from the specification are known and deliberate:
+Two things are worth knowing about:
 
-- The regular-expression engine is Java's `java.util.regex`, which backtracks.
-  `PatternDialect` checks the dialect of Spec-6.40 — no backreferences, no lookaround —
-  so the patterns this runtime accepts are the ones the specification admits, but the
-  linear-time guarantee of Spec-6.39 is not yet met.
-- The `pattern` constraint and the `matches` builtin share that one engine, as
+- The regular-expression engine is the one of this repository: a Thompson NFA with
+  linear-time matching, as Spec-6.39 asks. Its property classes are the ones of the
+  platform, so their Unicode version is the version the JDK carries (15.0 on JDK 21)
+  and not the 16.0 the profile pins (Spec-5.39); a runtime that implements another
+  version MUST ship the pinned tables or declare that it cannot support the profile.
+- The `matches` builtin and the `pattern` constraint share that one engine, as
   Spec-6.39 requires, rather than each having their own.
 
 ## Building

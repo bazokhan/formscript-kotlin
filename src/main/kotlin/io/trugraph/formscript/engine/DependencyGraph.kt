@@ -129,6 +129,43 @@ private fun stateNameOf(declaration: Declaration?): String? = when {
     else -> null
 }
 
+/**
+ * The paths a form-state builtin is given (Spec-6.38, Spec-8.22).
+ *
+ * `isActive(path)`, `shadow(path)`, and `isOverridden(path)` name a path, and the
+ * answer they give is a property of that path, so the expression that calls them
+ * reads it.
+ */
+fun formStateReads(expression: Expression): List<String> {
+    val found = mutableListOf<String>()
+
+    fun walk(node: Expression) {
+        if (node is CallExpression && node.callee in FORM_STATE_BUILTINS) {
+            val path = pathArgument(node.args.firstOrNull())
+            if (path != null) found += path.joinToString(".")
+        }
+        for (child in childExpressions(node)) walk(child)
+    }
+
+    walk(expression)
+    return found
+}
+
+/** The builtins whose argument is a path. */
+private val FORM_STATE_BUILTINS = setOf("isActive", "shadow", "isOverridden")
+
+/** The path a form-state builtin is given, when it is written as a literal. */
+private fun pathArgument(argument: Expression?): List<String>? {
+    if (argument !is io.trugraph.formscript.ast.ArrayExpression) return null
+    val segments = mutableListOf<String>()
+    for (item in argument.items) {
+        val literal = (item as? io.trugraph.formscript.ast.LiteralExpression)?.literal
+        if (literal !is io.trugraph.formscript.lexer.Literal.Text) return null
+        segments += literal.value
+    }
+    return if (segments.isEmpty()) null else segments
+}
+
 /** The dependency graph of §9.2: an edge `X → Y` exists iff expression `Y` reads node `X`. */
 class DependencyGraph(
     val nodes: List<GraphNode>,
@@ -264,7 +301,12 @@ fun buildDependencyGraph(model: FormModel, holders: Map<String, String>): Depend
         val entity = model.byKey[key] ?: return null
         if (entity.kind == EntityKind.REPEAT) return collectionNodeId(key)
         if (entity.kind == EntityKind.GROUP) return derivedNodeId(key, "composition")
-        if (entity.valueExpression != null) return derivedNodeId(key, "value")
+        if (entity.valueExpression != null) {
+            // An overridable field has two producers: the computed value, and the
+            // manual value that overrides it. Its effective content is the value node,
+            // which reads the computed one.
+            return if (entity.overridable) valueNodeId(key) else derivedNodeId(key, "value")
+        }
         val relation = relationOfMember[key]
         if (relation != null && relation.second != key) return relationNodeId(relation.first, key)
         return valueNodeId(key)
@@ -297,6 +339,7 @@ fun buildDependencyGraph(model: FormModel, holders: Map<String, String>): Depend
 
     fun addExpressionReads(nodeId: String, expression: Expression, scope: Scope, entity: FieldModel?) {
         for (key in readPaths(expression, scope)) addPathReads(nodeId, key)
+        for (key in formStateReads(expression)) addPathReads(nodeId, key)
         for (name in stateReads(expression, scope)) addRead(nodeId, stateNodeId(name))
         if (readsFormValid(expression)) addRead(nodeId, FORM_VALID_NODE_ID)
         if (entity != null && readsPosition(expression)) {
@@ -317,6 +360,15 @@ fun buildDependencyGraph(model: FormModel, holders: Map<String, String>): Depend
         val relation = relationOfMember[entity.key]
         if (relation != null && relation.second != entity.key) continue
         addNode(valueNodeId(entity.key), NodeKind.VALUE, entity.key, entity.path, "content")
+    }
+
+    // The value node of an overridable derived field holds its effective content: the
+    // manual value while the source is manual, and the computed value otherwise.
+    for (entity in model.entities) {
+        if (entity.kind != EntityKind.FIELD && entity.kind != EntityKind.CHOICE) continue
+        if (entity.valueExpression == null || !entity.overridable) continue
+        val id = addNode(valueNodeId(entity.key), NodeKind.VALUE, entity.key, entity.path, "content")
+        addRead(id, derivedNodeId(entity.key, "value"))
     }
 
     // The collection and count nodes of the repeats.

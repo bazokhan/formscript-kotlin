@@ -845,6 +845,7 @@ class Engine(
         val filled = mutableListOf<String>()
         for (entity in model.entities) {
             if (entity.kind != EntityKind.FIELD && entity.kind != EntityKind.CHOICE) continue
+            if (!isApplicable(entity, 0)) continue
             if (state.get(entity.key, 0).content == Content.VALUE) filled += entity.key
         }
         return filled
