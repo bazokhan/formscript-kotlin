@@ -50,6 +50,12 @@ data class EngineOptions(
     val locale: String = "en",
     /** The text catalogue of the form. */
     val text: ((String, List<String>) -> String?)? = null,
+    /** The status of an action, supplied by the host (Spec-6.3, Spec-11.2). */
+    val actionStatus: (String) -> ActionStatus? = { null },
+    /** The status of a source, supplied by the host (Spec-6.3, Spec-11.7). */
+    val sourceStatus: (String) -> SourceStatus? = { null },
+    /** The value a source produced, supplied by the host (Spec-4.26, Spec-11.7). */
+    val sourceValue: (String) -> Value? = { null },
 )
 
 /** The result of a transaction. */
@@ -132,6 +138,36 @@ class Engine(
     fun stateOf(path: List<String>): FieldRuntime? {
         val target = targetOf(path) ?: return null
         return state.get(target.first.key, target.second)
+    }
+
+    /** The choice set of a field, materialised on demand (Spec-4.26, Spec-4.27). */
+    fun choiceSetOf(path: List<String>): ChoiceSet? {
+        val target = targetOf(path) ?: return null
+        return choiceSetFor(target.first)
+    }
+
+    private fun choiceSetFor(entity: FieldModel): ChoiceSet {
+        val source = entity.optionsFrom
+        if (source == null) return ChoiceSet(declaredOptions(entity), null, false)
+        val status = options.sourceStatus(source)
+        val value = options.sourceValue(source)
+        if (value == null) {
+            // Spec-11.7: the choice set is empty until the source resolves.
+            return ChoiceSet(emptyList(), source, status != SourceStatus.ERROR)
+        }
+        return ChoiceSet(materialiseOptions(value), source, false)
+    }
+
+    private fun declaredOptions(entity: FieldModel): List<ChoiceOption> {
+        val context = EvaluationContext(currentNow, 0, null, Value.Unknown, entity.scope)
+        return entity.options.map { option ->
+            val label = if (option.expression != null) {
+                (evaluate(option.expression, context) as? Value.Text)?.value
+            } else {
+                option.label
+            }
+            ChoiceOption(option.key, label)
+        }
     }
 
     /** Applies user input and runs a transaction. */
@@ -285,6 +321,123 @@ class Engine(
         return runTransaction(timestamp, changed, emptyList(), emptyList())
     }
 
+    /**
+     * The state of the form as a snapshot (Spec-8.24).
+     *
+     * Every field instance is recorded with its content, its touched flag, its
+     * applicability and its override source, together with the held member of
+     * every relation and the size of every repeat.
+     */
+    fun exportSnapshot(): FormSnapshot {
+        val fields = mutableListOf<SnapshotField>()
+        for (entity in model.entities) {
+            if (entity.kind != EntityKind.FIELD && entity.kind != EntityKind.CHOICE) continue
+            val count = instanceCount(entity)
+            for (index in 0 until count) {
+                val runtime = state.get(entity.key, index)
+                fields += SnapshotField(
+                    path = entity.key,
+                    index = index,
+                    content = runtime.content,
+                    touched = runtime.touched,
+                    applicability = if (isApplicable(entity, index)) {
+                        Applicability.APPLICABLE
+                    } else {
+                        Applicability.INAPPLICABLE
+                    },
+                    source = runtime.source,
+                    value = snapshotValue(runtime.value),
+                )
+            }
+        }
+        return FormSnapshot(
+            version = model.version,
+            profile = model.profile,
+            page = null,
+            fields = fields,
+            relations = model.relations.map { relation ->
+                RelationSnapshot(relation.name, state.holderOf(relation.name) ?: relation.hold.joinToString("."))
+            },
+            repeats = model.entities
+                .filter { it.kind == EntityKind.REPEAT }
+                .map { RepeatSnapshot(it.key, state.repeatCount(it.key)) },
+        )
+    }
+
+    /**
+     * Restores a snapshot (Spec-8.28).
+     *
+     * The restore is a transaction: the state is put back, and the transaction
+     * recomputes the validity of the form, so a restored form is judged as any
+     * other form is.
+     */
+    fun restore(snapshot: FormSnapshot): TransactionResult {
+        if (snapshot.version != model.version) {
+            return TransactionResult(
+                false,
+                listOf(
+                    Diagnostic(
+                        "E-VER-01",
+                        "the snapshot's document version '${snapshot.version}' is not implemented",
+                    ),
+                ),
+                formOutput,
+                emptyList(),
+            )
+        }
+        if (snapshot.profile != model.profile) {
+            return TransactionResult(
+                false,
+                listOf(
+                    Diagnostic(
+                        "E-VER-01",
+                        "the snapshot's profile '${snapshot.profile}' is not implemented",
+                    ),
+                ),
+                formOutput,
+                emptyList(),
+            )
+        }
+
+        val backup = state
+        state = cloneState(backup)
+        val timestamp = options.now()
+        currentNow = timestamp
+
+        val changed = mutableListOf<String>()
+        for (field in snapshot.fields) {
+            val entity = model.byKey[field.path] ?: continue
+            state.resize(entity.key, field.index + 1)
+            state.set(
+                entity.key,
+                field.index,
+                FieldRuntime(
+                    content = field.content,
+                    touched = field.touched,
+                    // The snapshot holds the effective applicability (Spec-8.2). Only an
+                    // entity with a gate of its own stores one; for every other entity the
+                    // effective value follows the enclosing chain.
+                    applicability = if (entity.whenExpression != null) field.applicability else Applicability.APPLICABLE,
+                    value = restoreValue(field.value, entity.type),
+                    raw = null,
+                    source = field.source,
+                ),
+            )
+            changed += valueNodeId(entity.key)
+        }
+        for (repeat in snapshot.repeats) {
+            state.setRepeatCount(repeat.path, repeat.count)
+            changed += collectionNodeId(repeat.path)
+            changed += countNodeId(repeat.path)
+        }
+        for (relation in snapshot.relations) {
+            state.setHolder(relation.name, relation.held)
+        }
+        graph = buildDependencyGraph(model, state.holderEntries())
+
+        return runTransaction(timestamp, changed, emptyList(), emptyList())
+    }
+
     /** Grows the cells of the entities inside a repeat (Spec-9.12). */
     private fun growCells(repeat: FieldModel, count: Int) {
         for (entity in model.entities) {
@@ -336,6 +489,12 @@ class Engine(
         }
 
         // Step 6: validity.
+        val choiceFailure = checkChoiceSets()
+        if (choiceFailure != null) {
+            allDiagnostics += choiceFailure
+            return TransactionResult(false, allDiagnostics, formOutput, notices)
+        }
+
         val validity = judgeValidity()
         for (deferred in validity.deferred) {
             allDiagnostics += Diagnostic("E-VAL-05", deferred.message, "warning")
@@ -358,6 +517,23 @@ class Engine(
             deferred = validity.deferred,
             validity = validity,
         )
+    }
+
+    /** A value of a source outside the enum of the field it feeds is `E-TYPE-04` (Spec-4.28). */
+    private fun checkChoiceSets(): Diagnostic? {
+        for (entity in model.entities) {
+            if (entity.kind != EntityKind.FIELD && entity.kind != EntityKind.CHOICE) continue
+            val source = entity.optionsFrom ?: continue
+            val type = entity.type as? io.trugraph.formscript.ast.EnumType ?: continue
+            for (option in choiceSetFor(entity).options) {
+                if (type.options.any { it.key == option.key }) continue
+                return Diagnostic(
+                    "E-TYPE-04",
+                    "the source '$source' yields '${option.key}', which is not an option of the enum '${entity.key}'",
+                )
+            }
+        }
+        return null
     }
 
     /** The failures that may be shown to the user (Spec-10.4). */
@@ -619,7 +795,24 @@ class Engine(
             "version" -> Value.Text(model.version)
             else -> Value.Unknown
         }
-        else -> Value.Unknown
+        else -> {
+            val declaration = model.rootScope.declarations[namespace]
+            if (declaration?.kind == io.trugraph.formscript.analysis.DeclarationKind.ACTION) {
+                return readStatus(options.actionStatus(namespace) ?: ActionStatus.IDLE, path)
+            }
+            if (declaration?.kind == io.trugraph.formscript.analysis.DeclarationKind.SOURCE) {
+                return readStatus(options.sourceStatus(namespace) ?: SourceStatus.IDLE, path)
+            }
+            Value.Unknown
+        }
+    }
+
+    /** The value a `$name.status` path reads; other paths do not resolve (Spec-6.3). */
+    private fun readStatus(status: Any, path: List<String>): Value {
+        if (path.size == 1 && path[0] == "status") {
+            return Value.Text((status as Enum<*>).name.lowercase())
+        }
+        return Value.Unknown
     }
 
     /** A value of the `env` or `user` namespace. */

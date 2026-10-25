@@ -38,8 +38,16 @@ class EvaluatorTest {
     }
 
     @Test
-    fun `negation leaves an absence alone`() {
-        assertValue(Value.Unknown, evaluate("not x", mapOf("x" to Value.Unknown)))
+    fun `an absorbed error is reported as a warning`() {
+        val parsed = ConformanceHarness.probeExpression(ConformanceHarness.asDocument("false and x"))
+        val evaluator = Evaluator(resolve = { path -> if (path.firstOrNull() == "x") Value.Failure else Value.Unknown })
+        val value = evaluator.evaluate(parsed!!)
+        assertValue(Value.Flag(false), value)
+        assertEquals(listOf("W-EVAL-01"), evaluator.diagnostics.map { it.code })
+    }
+
+    @Test
+    fun `negation leaves an absence alone`() {        assertValue(Value.Unknown, evaluate("not x", mapOf("x" to Value.Unknown)))
         assertValue(Value.Inapplicable, evaluate("not x", mapOf("x" to Value.Inapplicable)))
         assertValue(Value.Failure, evaluate("not x", mapOf("x" to Value.Failure)))
         assertValue(Value.Flag(true), evaluate("not false"))

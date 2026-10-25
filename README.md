@@ -79,6 +79,9 @@ pinned.
 | §6 Evaluation | the operators, the absence rules, the comprehensions and the string, numeric, collection, presence, calendar and presentation builtins are in; the form-state builtins are in |
 | §9 Transaction engine | in: the eight steps of the transaction, the repeats, the relations, the dependency graph, and the validity judgement of §10 |
 | §10 Validation model | in: the constraints, the validity of a field and of the form, the first failing field, and `$form.valid` |
+| §4.26 Choice sets | in: the declared options of a field, the options a source yields, the pending state of an unresolved source, and `E-TYPE-04` for a value outside the enum |
+| §6.3 Status namespaces | in: `$source.status` and `$action.status`, read from the host |
+| §8.10 Snapshots | in: the export of every field, relation and repeat, and the restore, which is a transaction |
 
 This implementation claims no conformance level yet. The TypeScript implementation
 remains the one that is measured against the specification's rows.

@@ -50,6 +50,9 @@ class Evaluator(
     private val context: BuiltinContext = BuiltinContext(),
 ) {
 
+    /** The warnings the evaluation raised (Spec-6.18). */
+    val diagnostics: MutableList<Diagnostic> = mutableListOf()
+
     fun evaluate(expression: Expression): Value = when (expression) {
         is LiteralExpression -> literalValue(expression.literal)
         is ReferenceExpression -> resolve(expression.path)
@@ -285,20 +288,27 @@ class Evaluator(
     private fun logical(operator: String, left: Value, right: Value): Value {
         val a = truthOf(left)
         val b = truthOf(right)
-        if (operator == "and") {
+        val result = if (operator == "and") {
             // `false` wins over everything, then the error, then the absences.
-            if (a == Value.Flag(false) || b == Value.Flag(false)) return Value.Flag(false)
-            if (a === Value.Failure || b === Value.Failure) return Value.Failure
-            val absence = dominantAbsence(listOf(a, b))
-            if (absence != null) return absence
-            return Value.Flag(true)
+            if (a == Value.Flag(false) || b == Value.Flag(false)) Value.Flag(false)
+            else if (a === Value.Failure || b === Value.Failure) Value.Failure
+            else dominantAbsence(listOf(a, b)) ?: Value.Flag(true)
+        } else {
+            // `true` wins over everything, then the error, then the absences.
+            if (a == Value.Flag(true) || b == Value.Flag(true)) Value.Flag(true)
+            else if (a === Value.Failure || b === Value.Failure) Value.Failure
+            else dominantAbsence(listOf(a, b)) ?: Value.Flag(false)
         }
-        // `true` wins over everything, then the error, then the absences.
-        if (a == Value.Flag(true) || b == Value.Flag(true)) return Value.Flag(true)
-        if (a === Value.Failure || b === Value.Failure) return Value.Failure
-        val absence = dominantAbsence(listOf(a, b))
-        if (absence != null) return absence
-        return Value.Flag(false)
+        // An error absorbed by a dominant operand leaves the value unaffected,
+        // and the failure is reported (Spec-6.18).
+        if (result !== Value.Failure && (a === Value.Failure || b === Value.Failure)) {
+            diagnostics += Diagnostic(
+                "W-EVAL-01",
+                "an error value was absorbed by a dominant operand",
+                "warning",
+            )
+        }
+        return result
     }
 
     /**
