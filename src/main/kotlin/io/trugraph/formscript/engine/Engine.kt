@@ -12,6 +12,15 @@ import io.trugraph.formscript.ast.RuntimeExpression
 import io.trugraph.formscript.ast.SelectorExpression
 import io.trugraph.formscript.ast.TypeReference
 import io.trugraph.formscript.runtime.Value
+import io.trugraph.formscript.validation.ConstraintContext
+import io.trugraph.formscript.validation.FieldValidationInput
+import io.trugraph.formscript.validation.FormFieldValidation
+import io.trugraph.formscript.validation.FormValidationInput
+import io.trugraph.formscript.validation.FormValidationResult
+import io.trugraph.formscript.validation.ValidationEnvironment
+import io.trugraph.formscript.validation.Violation
+import io.trugraph.formscript.validation.evaluateField
+import io.trugraph.formscript.validation.judgeForm
 import java.math.BigDecimal
 import java.time.Instant
 
@@ -51,6 +60,14 @@ data class TransactionResult(
     val output: Map<String, Any?>?,
     /** The non-blocking notices raised by the transaction (Spec-9.10). */
     val notices: List<String>,
+    /** Every failure of every field, in document order (Spec-10.5). */
+    val violations: List<Violation> = emptyList(),
+    /** The failures that may be shown to the user (Spec-10.4). */
+    val displayable: List<Violation> = emptyList(),
+    /** The constraints whose guard was undetermined (Spec-5.12). */
+    val deferred: List<Violation> = emptyList(),
+    /** The judgement of the form (Spec-10.13). */
+    val validity: FormValidationResult? = null,
 )
 
 /** The context an expression is evaluated in. */
@@ -79,8 +96,18 @@ class Engine(
 
     private var state = RuntimeState()
     private var graph = buildDependencyGraph(model, emptyMap())
+    /** The timestamp of the current transaction (Spec-9.8). */
+    private var currentNow: Instant = Instant.EPOCH
     private var formOutput: Map<String, Any?>? = null
-    private var formValid = true
+    private var formValidity = FormValidationResult(
+        valid = true,
+        submittable = true,
+        firstFailing = null,
+        invalidFields = emptyList(),
+        pendingFields = emptyList(),
+        violations = emptyList(),
+        deferred = emptyList(),
+    )
     private val evaluatingStates = mutableSetOf<String>()
 
     init {
@@ -98,11 +125,21 @@ class Engine(
     /** The output document of the last committed transaction. */
     fun output(): Map<String, Any?>? = formOutput
 
+    /** The current validity judgement (Spec-10.13). */
+    fun validity(): FormValidationResult = formValidity
+
+    /** The runtime state of a field, or null when the path names no field (Spec-8.25). */
+    fun stateOf(path: List<String>): FieldRuntime? {
+        val target = targetOf(path) ?: return null
+        return state.get(target.first.key, target.second)
+    }
+
     /** Applies user input and runs a transaction. */
     fun applyInput(assignments: List<Assignment>): TransactionResult {
         val backup = state
         state = cloneState(backup)
         val timestamp = options.now()
+        currentNow = timestamp
 
         val changed = mutableListOf<String>()
         val diagnostics = mutableListOf<Diagnostic>()
@@ -173,7 +210,10 @@ class Engine(
     }
 
     /** Validates and projects the form for submission (Spec-10.13). */
-    fun submit(): TransactionResult = runTransaction(options.now(), emptyList(), emptyList(), emptyList())
+    fun submit(): TransactionResult {
+        currentNow = options.now()
+        return runTransaction(currentNow, emptyList(), emptyList(), emptyList())
+    }
 
     /** Changes the shape of a repeat and runs a transaction (Spec-9.12). */
     fun mutateRepeat(path: List<String>, mutation: RepeatMutation): TransactionResult {
@@ -191,6 +231,7 @@ class Engine(
         val backup = state
         state = cloneState(backup)
         val timestamp = options.now()
+        currentNow = timestamp
 
         val changed = mutableListOf<String>()
         val count = state.repeatCount(key)
@@ -294,13 +335,154 @@ class Engine(
             }
         }
 
+        // Step 6: validity.
+        val validity = judgeValidity()
+        for (deferred in validity.deferred) {
+            allDiagnostics += Diagnostic("E-VAL-05", deferred.message, "warning")
+        }
+
         // Step 7: the output projection.
         val output = projectOutput()
 
         // Step 8: commit.
+        formValidity = validity
         formOutput = output
 
-        return TransactionResult(true, allDiagnostics, output, notices)
+        return TransactionResult(
+            committed = true,
+            diagnostics = allDiagnostics,
+            output = output,
+            notices = notices,
+            violations = validity.violations,
+            displayable = displayableViolations(validity),
+            deferred = validity.deferred,
+            validity = validity,
+        )
+    }
+
+    /** The failures that may be shown to the user (Spec-10.4). */
+    private fun displayableViolations(validity: FormValidationResult): List<Violation> {
+        val displayable = mutableListOf<Violation>()
+        for (violation in validity.violations) {
+            val target = targetOf(violation.path) ?: continue
+            val runtime = state.get(target.first.key, target.second)
+            if (runtime.touched || runtime.content == Content.FAILED) displayable += violation
+        }
+        return displayable
+    }
+
+    /**
+     * Judges the form as a whole (Spec-10.13).
+     *
+     * Every field of the form is judged, in document order, and the form's validity
+     * is the judgement of its fields.
+     */
+    private fun judgeValidity(): FormValidationResult {
+        val fields = mutableListOf<FormFieldValidation>()
+        for (entity in model.entities) {
+            if (entity.kind != EntityKind.FIELD && entity.kind != EntityKind.CHOICE) continue
+            val count = instanceCount(entity)
+            for (index in 0 until count) {
+                val runtime = state.get(entity.key, index)
+                val path = instanceAddress(entity, index)
+                val result = evaluateField(
+                    FieldValidationInput(
+                        path = path,
+                        content = runtime.content,
+                        touched = runtime.touched,
+                        applicability = if (isApplicable(entity, index)) {
+                            Applicability.APPLICABLE
+                        } else {
+                            Applicability.INAPPLICABLE
+                        },
+                        value = readValue(entity, index),
+                        constraints = entity.constraints,
+                    ),
+                    validationEnvironment(entity, index),
+                )
+                fields += FormFieldValidation(path, result)
+            }
+        }
+        return judgeForm(FormValidationInput(strict = model.strict, fields = fields))
+    }
+
+    /** The context the constraints of a field are evaluated in (Spec-10.7). */
+    private fun validationEnvironment(entity: FieldModel, index: Int): ValidationEnvironment =
+        object : ValidationEnvironment {
+            override fun evaluate(expression: Expression, context: ConstraintContext): Value =
+                this@Engine.evaluate(
+                    expression,
+                    EvaluationContext(
+                        now = currentNow,
+                        instance = index,
+                        position = positionOf(entity, index),
+                        subject = context.value,
+                        scope = entity.scope,
+                    ),
+                )
+
+            override fun read(path: List<String>): Value {
+                val target = targetOf(path)
+                if (target != null) {
+                    val targetIndex = indexFor(
+                        target.first,
+                        EvaluationContext(
+                            now = currentNow,
+                            instance = index,
+                            position = positionOf(entity, index),
+                            subject = Value.Unknown,
+                            scope = entity.scope,
+                        ),
+                    ) ?: return Value.Unknown
+                    return readValue(target.first, targetIndex)
+                }
+                val scoped = scopedEntity(
+                    path,
+                    EvaluationContext(
+                        now = currentNow,
+                        instance = index,
+                        position = positionOf(entity, index),
+                        subject = Value.Unknown,
+                        scope = entity.scope,
+                    ),
+                ) ?: return Value.Unknown
+                val scopedIndex = indexFor(
+                    scoped,
+                    EvaluationContext(
+                        now = currentNow,
+                        instance = index,
+                        position = positionOf(entity, index),
+                        subject = Value.Unknown,
+                        scope = entity.scope,
+                    ),
+                ) ?: return Value.Unknown
+                return readValue(scoped, scopedIndex)
+            }
+
+            override fun peers(path: List<String>): List<Value> {
+                val target = targetOf(path) ?: return emptyList()
+                val repeat = model.enclosingRepeat(target.first.path) ?: return emptyList()
+                val count = state.repeatCount(repeat.key)
+                val peers = mutableListOf<Value>()
+                for (peer in 0 until count) {
+                    if (peer == index) continue
+                    peers += readValue(target.first, peer)
+                }
+                return peers
+            }
+        }
+
+    /**
+     * The address a field instance is validated under.
+     *
+     * A field outside a repeat keeps its model path. A field inside a repeat inserts
+     * the instance index after the repeat path, so `household.0.name` and
+     * `household.1.name` are distinct (Spec-10.4, Spec-7.11).
+     */
+    private fun instanceAddress(entity: FieldModel, index: Int): List<String> {
+        val repeat = entity.repeatPath
+        if (repeat == null || repeat.isEmpty()) return entity.path
+        return repeat + index.toString() + entity.path.drop(repeat.size)
     }
 
     // ---------------------------------------------------------------- evaluation
@@ -408,6 +590,8 @@ class Engine(
 
     private fun evaluatorFor(context: EvaluationContext): Evaluator = Evaluator(
         resolve = { path -> resolve(path, context) },
+        resolveNamespace = { namespace, path -> resolveNamespace(namespace, path) },
+        subject = { context.subject },
         position = { context.position },
         context = BuiltinContext(
             now = { context.now },
@@ -418,6 +602,62 @@ class Engine(
             isOverridden = { path -> isOverridden(path) },
         ),
     )
+
+    /**
+     * The value a `$`-path yields (Spec-6.23).
+     *
+     * The `env` and `user` namespaces hold the values the host supplies (Spec-5.41),
+     * and the `form` namespace holds the form's own answers.
+     */
+    private fun resolveNamespace(namespace: String, path: List<String>): Value = when (namespace) {
+        "env" -> resolveEnvironmentPath(options.environment, path)
+        "user" -> resolveEnvironmentPath(options.user, path)
+        "form" -> when (path.firstOrNull()) {
+            "id" -> Value.Text(model.name)
+            "valid" -> Value.Flag(formValidity.valid)
+            "output" -> outputValue()
+            "version" -> Value.Text(model.version)
+            else -> Value.Unknown
+        }
+        else -> Value.Unknown
+    }
+
+    /** A value of the `env` or `user` namespace. */
+    private fun resolveEnvironmentPath(values: Map<String, Value>, path: List<String>): Value {
+        if (path.isEmpty()) return Value.Unknown
+        val head = values[path.first()] ?: return Value.Unknown
+        var current = head
+        for (segment in path.drop(1)) {
+            val record = current as? Value.Record ?: return Value.Unknown
+            current = record.entries[segment] ?: return Value.Unknown
+        }
+        return current
+    }
+
+    /** The last projected output document, as a value (Spec-4.35). */
+    private fun outputValue(): Value {
+        val output = formOutput ?: return Value.Unknown
+        val entries = linkedMapOf<String, Value>()
+        for ((key, value) in output) entries[key] = jsonToValue(value)
+        return Value.Record(entries)
+    }
+
+    /** A value of the output document, as the data plane sees it. */
+    private fun jsonToValue(value: Any?): Value = when (value) {
+        null -> Value.Unknown
+        is String -> Value.Text(value)
+        is Boolean -> Value.Flag(value)
+        is BigDecimal -> Value.Fraction(value)
+        is Int -> Value.Whole(java.math.BigInteger.valueOf(value.toLong()))
+        is Long -> Value.Whole(java.math.BigInteger.valueOf(value))
+        is List<*> -> Value.Items(value.map { jsonToValue(it) })
+        is Map<*, *> -> {
+            val entries = linkedMapOf<String, Value>()
+            for ((key, item) in value) entries[key.toString()] = jsonToValue(item)
+            Value.Record(entries)
+        }
+        else -> Value.Unknown
+    }
 
     private fun contextFor(entity: FieldModel?, index: Int, timestamp: Instant): EvaluationContext =
         EvaluationContext(
@@ -638,6 +878,7 @@ class Engine(
         }
         // The initial state is the result of a transaction, so every node is dirty.
         val timestamp = options.now()
+        currentNow = timestamp
         runTransaction(timestamp, graph.nodes.map { it.id }, emptyList(), emptyList())
     }
 

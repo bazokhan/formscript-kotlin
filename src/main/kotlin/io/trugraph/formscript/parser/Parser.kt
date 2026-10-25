@@ -329,6 +329,7 @@ class Parser(private val tokens: List<Token>) {
         if (!current.isWord("hold")) fail("E-SYN-01", "a `hold` clause")
         advance()
         val held = parsePathRef()
+        consumeSeparator()
         val equations = mutableListOf<RelationEquation>()
         while (!at(TokenType.RBRACE)) {
             if (atEof()) fail("E-SYN-02", "a `relation` block that is never closed")
@@ -698,7 +699,12 @@ class Parser(private val tokens: List<Token>) {
             advance()
             return RuntimeExpression(listOf("this"))
         }
-        return RuntimeExpression(listOf(expectName("a runtime path")))
+        val path = mutableListOf(expectName("a runtime path"))
+        while (at(TokenType.DOT)) {
+            advance()
+            path += expectName("a namespace path segment")
+        }
+        return RuntimeExpression(path)
     }
 
     private fun parseArrayLiteral(): Expression {

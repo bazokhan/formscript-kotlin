@@ -1,5 +1,6 @@
 package io.trugraph.formscript.analysis
 
+import java.text.Normalizer
 import java.util.regex.Pattern
 import java.util.regex.PatternSyntaxException
 
@@ -44,6 +45,18 @@ object PatternDialect {
 
     /** Compiles a pattern of the dialect; throws when the engine cannot compile it. */
     fun compile(pattern: String): Pattern = Pattern.compile(translate(pattern))
+
+    /**
+     * Whether the pattern matches anywhere in the subject (Spec-6.40).
+     *
+     * The subject is the NFC form of the text (Spec-5.34), and a pattern that does
+     * not compile matches nothing.
+     */
+    fun matches(subject: String, pattern: String): Boolean = try {
+        compile(pattern).matcher(java.text.Normalizer.normalize(subject, java.text.Normalizer.Form.NFC)).find()
+    } catch (error: PatternSyntaxException) {
+        false
+    }
 
     /**
      * Rewrites the two spellings the dialect and Java disagree on: `\u{…}` becomes

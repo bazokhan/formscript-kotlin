@@ -44,6 +44,8 @@ import java.math.RoundingMode
  */
 class Evaluator(
     private val resolve: (List<String>) -> Value = { Value.Unknown },
+    private val resolveNamespace: (String, List<String>) -> Value = { _, _ -> Value.Unknown },
+    private val subject: () -> Value = { Value.Unknown },
     private val position: () -> Int? = { null },
     private val context: BuiltinContext = BuiltinContext(),
 ) {
@@ -51,8 +53,11 @@ class Evaluator(
     fun evaluate(expression: Expression): Value = when (expression) {
         is LiteralExpression -> literalValue(expression.literal)
         is ReferenceExpression -> resolve(expression.path)
-        is RuntimeExpression -> Value.Unknown
-        is SelfExpression -> Value.Unknown
+        is RuntimeExpression -> resolveNamespace(
+            expression.path.firstOrNull() ?: "",
+            expression.path.drop(1),
+        )
+        is SelfExpression -> subject()
         is CallExpression -> call(expression.callee, expression.args)
         is SelectorExpression -> selector(expression.target, expression.name)
         is WildcardExpression -> wildcard(expression.target)

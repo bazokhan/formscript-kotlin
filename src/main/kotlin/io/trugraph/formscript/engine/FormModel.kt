@@ -165,9 +165,7 @@ fun buildFormModel(document: Document): FormModel {
                     name = statement.name,
                     kind = kind,
                     type = declaration?.type,
-                    constraints = statement.body.statements
-                        .filterIsInstance<io.trugraph.formscript.ast.ValidateStatement>()
-                        .flatMap { it.constraints },
+                    constraints = collectConstraints(statement.body),
                     whenExpression = attributeExpression(statement.body, "when"),
                     valueExpression = attributeExpression(statement.body, "value"),
                     defaultExpression = attributeExpression(statement.body, "default"),
@@ -246,8 +244,32 @@ fun buildFormModel(document: Document): FormModel {
     )
 }
 
-private fun entityKind(kind: BlockKind): EntityKind = when (kind) {
-    BlockKind.FIELD -> EntityKind.FIELD
+/**
+ * Every constraint declared on a block, in document order (Spec-10.5).
+ *
+ * The `required` property is sugar for a `required` constraint (Spec-8.29): the
+ * expression is the constraint's guard, so `required = false` never binds and
+ * `required = <expression>` binds only when the expression is true.
+ */
+private fun collectConstraints(body: io.trugraph.formscript.ast.Block): List<io.trugraph.formscript.ast.Validation> {
+    val constraints = mutableListOf<io.trugraph.formscript.ast.Validation>()
+    for (statement in body.statements) {
+        when {
+            statement is io.trugraph.formscript.ast.ValidateStatement -> constraints += statement.constraints
+            statement is io.trugraph.formscript.ast.Attribute && statement.name == "required" -> {
+                val binds = statement.value is io.trugraph.formscript.ast.LiteralExpression &&
+                    statement.value.literal == io.trugraph.formscript.lexer.Literal.Flag(true)
+                constraints += io.trugraph.formscript.ast.Validation(
+                    "error",
+                    io.trugraph.formscript.ast.SimpleConstraint("required", if (binds) null else statement.value),
+                )
+            }
+        }
+    }
+    return constraints
+}
+
+private fun entityKind(kind: BlockKind): EntityKind = when (kind) {    BlockKind.FIELD -> EntityKind.FIELD
     BlockKind.CHOICE -> EntityKind.CHOICE
     BlockKind.GROUP -> EntityKind.GROUP
     BlockKind.REPEAT -> EntityKind.REPEAT

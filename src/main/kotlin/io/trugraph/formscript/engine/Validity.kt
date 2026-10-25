@@ -1,0 +1,38 @@
+package io.trugraph.formscript.engine
+
+/**
+ * The validity of a field (Spec-5.2).
+ *
+ * Validity is never stored: it is derived from the field's applicability and from the
+ * outcomes of its constraints, every time it is asked for.
+ */
+enum class Validity { VALID, INVALID, PENDING, NOT_APPLICABLE }
+
+/** The outcome of one constraint (Spec-5.2). */
+data class ConstraintOutcome(val passed: Boolean, val deferred: Boolean)
+
+/** A constraint passed. */
+val PASSED = ConstraintOutcome(true, false)
+
+/** A constraint failed. */
+val FAILED = ConstraintOutcome(false, false)
+
+/** A constraint was deferred: its guard was undetermined (Spec-5.12). */
+val DEFERRED = ConstraintOutcome(true, true)
+
+/**
+ * Derives a field's validity from its applicability and its constraint outcomes
+ * (Spec-5.2).
+ */
+fun deriveValidity(applicability: Applicability, outcomes: List<ConstraintOutcome>): Validity {
+    if (applicability == Applicability.INAPPLICABLE) return Validity.NOT_APPLICABLE
+    if (outcomes.any { !it.passed }) return Validity.INVALID
+    if (outcomes.any { it.deferred }) return Validity.PENDING
+    return Validity.VALID
+}
+
+/** Whether a violation may be shown yet (Spec-5.7, Spec-10.4). */
+fun mayShowViolation(touched: Boolean, content: Content): Boolean = touched || content == Content.FAILED
+
+/** Whether a `required` constraint is satisfied (Spec-10.8). */
+fun satisfiesRequired(content: Content): Boolean = content != Content.EMPTY
