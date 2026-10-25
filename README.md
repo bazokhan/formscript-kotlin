@@ -16,10 +16,10 @@ written down rather than inferred:
 
 | | |
 |---|---|
-| Specification revision | 18 |
-| Specification SHA-256 | `bccac3cd857fff2b4ac4312bb2f7f8e386642f84888d9b03a1ec0be01a5d73dc` |
+| Specification revision | 19 |
+| Specification SHA-256 | `4b09eeb06041096e5990899e037dbb37d41457e8518a0e607373a85e063d4f51` |
 | Repository | `bazokhan/formscript` |
-| Commit | `5412acab50dfa369bd51fd0549f2fc00c13d55ba` |
+| Commit | `5bd9d867e3fe0acbbfef082a22e01f7ab72c99c0` |
 
 The pin lives in
 [`SpecPin.kt`](src/main/kotlin/io/trugraph/formscript/SpecPin.kt). The test suite checks
@@ -44,11 +44,15 @@ manifest's SHA-256 is pinned in `SpecPin.kt`, the manifest names the specificati
 revision and the specification file's hash, and every fixture file is checked against
 the hash the manifest carries. Change one number and the suite fails.
 
+The oracle carries the revision of the specification it was written against, and
+the suite checks that it is the revision the fixtures were taken from — so the
+oracle cannot quietly fall behind the pin.
+
 The specification's repository is private, so the fixtures are copied here rather than
 fetched by the CI. To refresh them:
 
 ```bash
-commit=5412acab50dfa369bd51fd0549f2fc00c13d55ba
+commit=5bd9d867e3fe0acbbfef082a22e01f7ab72c99c0
 for name in manifest.json conformance.json corpus.json corpus-forms.json spec-oracle.json; do
   gh api "repos/bazokhan/formscript/contents/fixtures/$name?ref=$commit" --jq .content \
     | base64 -d > "fixtures/$name"

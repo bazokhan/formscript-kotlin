@@ -4,6 +4,7 @@ import io.trugraph.formscript.engine.Assignment
 import io.trugraph.formscript.engine.Engine
 import io.trugraph.formscript.engine.RepeatMutation
 import io.trugraph.formscript.runtime.Value
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.math.BigDecimal
@@ -48,10 +49,17 @@ class OracleTest {
     @Test
     fun `the oracle is taken from the revision of the specification this runtime is pinned to`() {
         val fixtures = Fixtures.load()
-        assertTrue(
-            fixtures.manifest.specRevision >= 18,
-            "the oracle belongs to a revision of the specification, and this runtime is pinned to r" +
-                "${fixtures.manifest.specRevision}",
+        assertEquals(
+            fixtures.manifest.specRevision,
+            fixtures.oracleRevision,
+            "the oracle was written against r${fixtures.oracleRevision}, and the fixtures are from " +
+                "r${fixtures.manifest.specRevision}",
+        )
+        assertEquals(
+            SpecPin.SPEC_REVISION,
+            fixtures.manifest.specRevision,
+            "the fixtures are from r${fixtures.manifest.specRevision}, and this runtime is pinned to " +
+                "r${SpecPin.SPEC_REVISION}",
         )
     }
 

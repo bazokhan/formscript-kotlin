@@ -112,6 +112,12 @@ data class CorpusFormDocument(
     val errors: List<CorpusError>,
 )
 
+/** The oracle: the revision of the specification it was written against, and its documents. */
+data class Oracle(
+    val revision: Int,
+    val documents: List<OracleDocument>,
+)
+
 data class FixtureSet(
     val directory: Path,
     val manifest: Manifest,
@@ -119,6 +125,7 @@ data class FixtureSet(
     val corpus: List<CorpusDocument>,
     val corpusForms: List<CorpusFormDocument>,
     val oracle: List<OracleDocument>,
+    val oracleRevision: Int,
     val specFile: Path?,
 )
 
@@ -154,13 +161,15 @@ object Fixtures {
         val directory = directory()
         val manifest = readManifest(directory.resolve("manifest.json"))
         verify(directory, manifest)
+        val oracle = readOracle(directory.resolve("spec-oracle.json"))
         return FixtureSet(
             directory = directory,
             manifest = manifest,
             conformance = readConformance(directory.resolve("conformance.json")),
             corpus = readCorpus(directory.resolve("corpus.json")),
             corpusForms = readCorpusForms(directory.resolve("corpus-forms.json")),
-            oracle = readOracle(directory.resolve("spec-oracle.json")),
+            oracle = oracle.documents,
+            oracleRevision = oracle.revision,
             specFile = specFile(),
         )
     }
@@ -251,36 +260,39 @@ object Fixtures {
         )
     }
 
-    private fun readOracle(path: Path): List<OracleDocument> {
+    private fun readOracle(path: Path): Oracle {
         val json = JsonReader.parse(Files.readString(path)) as Json.Obj
-        return json.arr("documents").map { document ->
-            OracleDocument(
-                id = document.str("id"),
-                corpus = document.str("corpus"),
-                path = document.str("path"),
-                sha256 = document.str("sha256"),
-                source = document.str("source"),
-                runs = document.arr("runs").map { run ->
-                    OracleRun(
-                        name = run.str("name"),
-                        assignments = run.arr("assignments").map { assignment ->
-                            OracleAssignment(
-                                path = assignment.arr("path").map { (it as Json.Str).value },
-                                value = assignment.field("value"),
-                            )
-                        },
-                        repeats = (run.fieldOrNull("repeats") as? Json.Arr)?.items.orEmpty().map { repeat ->
-                            OracleRepeat(
-                                path = repeat.arr("path").map { (it as Json.Str).value },
-                                count = repeat.int("count"),
-                            )
-                        },
-                        output = run.fieldOrNull("output"),
-                        rule = run.str("rule"),
-                    )
-                },
-            )
-        }
+        return Oracle(
+            revision = json.int("specRevision"),
+            documents = json.arr("documents").map { document ->
+                OracleDocument(
+                    id = document.str("id"),
+                    corpus = document.str("corpus"),
+                    path = document.str("path"),
+                    sha256 = document.str("sha256"),
+                    source = document.str("source"),
+                    runs = document.arr("runs").map { run ->
+                        OracleRun(
+                            name = run.str("name"),
+                            assignments = run.arr("assignments").map { assignment ->
+                                OracleAssignment(
+                                    path = assignment.arr("path").map { (it as Json.Str).value },
+                                    value = assignment.field("value"),
+                                )
+                            },
+                            repeats = (run.fieldOrNull("repeats") as? Json.Arr)?.items.orEmpty().map { repeat ->
+                                OracleRepeat(
+                                    path = repeat.arr("path").map { (it as Json.Str).value },
+                                    count = repeat.int("count"),
+                                )
+                            },
+                            output = run.fieldOrNull("output"),
+                            rule = run.str("rule"),
+                        )
+                    },
+                )
+            },
+        )
     }
 
     private fun readCorpusForms(path: Path): List<CorpusFormDocument> {
