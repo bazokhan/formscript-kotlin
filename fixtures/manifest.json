@@ -1,22 +1,22 @@
 {
   "description": "The fixtures a second implementation is judged by, and the revision of the specification they were taken from. A second implementation pins this revision; when the specification moves on, the pin has to move with it.",
-  "specRevision": 15,
-  "specSha256": "c5117c13944984585ed83ecc1c96dc3c1cf073c146b23fddeca551de74a2d679",
+  "specRevision": 16,
+  "specSha256": "8aba3b906bf7df553bb95c108e675d2655fe593842d590300411951a6c3b23d8",
   "files": [
     {
       "path": "fixtures/conformance.json",
       "bytes": 28330,
-      "sha256": "8122efe2b390bacf133cef441f5c8b74f71e4d77cf6edcfbcce75b4e5a68cc7a"
+      "sha256": "62cfc6f799029e9913fb2a300c7b3031a7779f546be3fd1afabb11f5ee1c32a2"
     },
     {
       "path": "fixtures/corpus-forms.json",
       "bytes": 1940663,
-      "sha256": "5c49e3395282f4baa4c85992dbef4f97fa64a24aaafb86c08715ed635518fd0c"
+      "sha256": "923f53316da59267ff4590e4d3d68f4551d5d6db000ca71a9e89fff65031fcd0"
     },
     {
       "path": "fixtures/corpus.json",
       "bytes": 1298328,
-      "sha256": "2cff56fc2a7ad3969dafc668e12e04d38dec294e928aaa649679387805bee6aa"
+      "sha256": "cb4eddcc19230c936c547f9bb8620422a7faf85b3a3b5a4e5ff244d656178e52"
     }
   ]
 }

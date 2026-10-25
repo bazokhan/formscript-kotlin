@@ -1021,7 +1021,6 @@ class Engine(
                 if (item !== Value.Inapplicable) put(key, serialize(item))
             }
         }
-        is Value.Span -> value.text
         is Value.Moment -> {
             val instant = io.trugraph.formscript.analysis.Calendar.instant(value.text)
             if (instant == null) value.text else io.trugraph.formscript.analysis.Calendar.instantText(instant)
@@ -1168,7 +1167,6 @@ class Engine(
         is Value.Whole -> value.value.toString()
         is Value.Fraction -> io.trugraph.formscript.analysis.BuiltinsImplementation.canonicalDecimal(value.value)
         is Value.Flag -> if (value.value) "true" else "false"
-        is Value.Span -> value.text
         is Value.Moment -> value.text
         else -> ""
     }

@@ -16,10 +16,10 @@ written down rather than inferred:
 
 | | |
 |---|---|
-| Specification revision | 15 |
-| Specification SHA-256 | `c5117c13944984585ed83ecc1c96dc3c1cf073c146b23fddeca551de74a2d679` |
+| Specification revision | 16 |
+| Specification SHA-256 | `8aba3b906bf7df553bb95c108e675d2655fe593842d590300411951a6c3b23d8` |
 | Repository | `bazokhan/formscript` |
-| Commit | `a6dca9fa605fc4aa1c6c570f11de96b00f8888ba` |
+| Commit | `fe81f37e229d074b510a5a487ec4401ce4e04dcb` |
 
 The pin lives in
 [`SpecPin.kt`](src/main/kotlin/io/trugraph/formscript/SpecPin.kt). The test suite checks
@@ -47,8 +47,8 @@ The specification's repository is private, so the fixtures are copied here rathe
 fetched by the CI. To refresh them:
 
 ```bash
-commit=a6dca9fa605fc4aa1c6c570f11de96b00f8888ba
-for name in manifest.json conformance.json corpus.json; do
+commit=fe81f37e229d074b510a5a487ec4401ce4e04dcb
+for name in manifest.json conformance.json corpus.json corpus-forms.json; do
   gh api "repos/bazokhan/formscript/contents/fixtures/$name?ref=$commit" --jq .content \
     | base64 -d > "fixtures/$name"
 done
@@ -82,6 +82,7 @@ pinned.
 | §4.26 Choice sets | in: the declared options of a field, the options a source yields, the pending state of an unresolved source, and `E-TYPE-04` for a value outside the enum |
 | §6.3 Status namespaces | in: `$source.status` and `$action.status`, read from the host |
 | §8.10 Snapshots | in: the export of every field, relation and repeat, and the restore, which is a transaction |
+| §6.56 Type names | in: the nine names `typeOf` returns, and the error value propagated rather than named |
 
 This implementation claims no conformance level yet. The TypeScript implementation
 remains the one that is measured against the specification's rows.

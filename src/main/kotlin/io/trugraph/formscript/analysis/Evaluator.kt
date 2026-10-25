@@ -88,9 +88,8 @@ class Evaluator(
         is Literal.Flag -> Value.Flag(literal.value)
         is Literal.NullValue -> Value.Unknown
         is Literal.InapplicableValue -> Value.Inapplicable
-        is Literal.Span -> Value.Span(literal.text)
-        // A date or datetime literal is its own source text (Spec-4.46); only a
-        // computed moment is an instant.
+        // A date, datetime or duration literal is its own source text (Spec-6.56).
+        is Literal.Span -> Value.Text(literal.text)
         is Literal.Moment -> Value.Text(literal.text)
         is Literal.Size -> Value.Failure
     }
@@ -106,7 +105,7 @@ class Evaluator(
             // An array has no member named after one of the fields it holds
             // (Spec-6.55), so a path into a repeat reads nothing.
             is Value.Items -> Value.Unknown
-            is Value.Span, is Value.Moment -> Value.Unknown
+            is Value.Moment -> Value.Unknown
             else -> Value.Failure
         }
     }

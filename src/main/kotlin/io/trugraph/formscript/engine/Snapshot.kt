@@ -58,7 +58,6 @@ fun snapshotValue(value: Value): Any? = when (value) {
             if (item !== Value.Inapplicable) put(key, snapshotValue(item))
         }
     }
-    is Value.Span -> value.text
     is Value.Moment -> {
         val instant = Calendar.instant(value.text)
         if (instant == null) value.text else Calendar.instantText(instant)

@@ -86,7 +86,7 @@ object BuiltinsImplementation {
             "isInapplicable" -> presence(arguments[0]) { it === Value.Inapplicable }
             "isAbsent" -> presence(arguments[0]) { isAbsent(it) }
 
-            "typeOf" -> Value.Text(typeName(arguments[0]))
+            "typeOf" -> if (isError(arguments[0])) Value.Failure else Value.Text(typeName(arguments[0]))
             "toString" -> toString(arguments[0])
             "toNumber" -> toNumber(arguments[0])
             "toBoolean" -> toBoolean(arguments[0])
@@ -474,11 +474,10 @@ object BuiltinsImplementation {
     private fun typeName(value: Value): String = when (value) {
         is Value.Text -> "string"
         is Value.Whole -> "integer"
-        is Value.Fraction -> "number"
+        is Value.Fraction -> if (value.value.stripTrailingZeros().scale() <= 0) "integer" else "number"
         is Value.Flag -> "boolean"
         is Value.Items -> "array"
         is Value.Record -> "object"
-        is Value.Span -> "duration"
         is Value.Moment -> "date"
         Value.Unknown -> "null"
         Value.Inapplicable -> "inapplicable"
@@ -494,7 +493,6 @@ object BuiltinsImplementation {
         is Value.Whole -> Value.Text(canonicalDecimal(value.value.toBigDecimal()))
         is Value.Fraction -> Value.Text(canonicalDecimal(value.value))
         is Value.Flag -> Value.Text(value.value.toString())
-        is Value.Span -> Value.Text(value.text)
         is Value.Moment -> {
             val instant = Calendar.instant(value.text)
             Value.Text(if (instant == null) value.text else Calendar.instantText(instant))

@@ -19,9 +19,6 @@ sealed interface Value {
 
     data class Record(val entries: Map<String, Value>) : Value
 
-    /** A `duration`, kept in its source form until the calendar builtins arrive. */
-    data class Span(val text: String) : Value
-
     /** A `date` or `datetime`, kept in its source form. */
     data class Moment(val text: String, val datetime: Boolean = false) : Value
 
@@ -82,7 +79,6 @@ fun describeValue(value: Value): String = when (value) {
     is Value.Flag -> value.value.toString()
     is Value.Items -> "[]"
     is Value.Record -> "{}"
-    is Value.Span -> value.text
     is Value.Moment -> value.text
     Value.Unknown -> "null"
     Value.Inapplicable -> "inapplicable"
@@ -111,7 +107,6 @@ fun valuesEqual(left: Value, right: Value): Boolean = when {
         if (leftInstant == null || rightInstant == null) left.text == right.text
         else leftInstant == rightInstant
     }
-    left is Value.Span && right is Value.Span -> left.text == right.text
     left is Value.Items && right is Value.Items ->
         left.items.size == right.items.size && left.items.indices.all { valuesEqual(left.items[it], right.items[it]) }
     left is Value.Record && right is Value.Record ->
