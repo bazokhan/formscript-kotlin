@@ -15,8 +15,8 @@
     },
     {
       "path": "fixtures/corpus.json",
-      "bytes": 1304535,
-      "sha256": "8af890c665338ffa9b97b438a42bc0e96362538351f2f857b7ef8cea2ee995de"
+      "bytes": 3469546,
+      "sha256": "19be9f4f9f0835e2599653ca0d9260daa955e0f5fb04bc10f8de72be06f6c912"
     },
     {
       "path": "fixtures/spec-oracle.json",

@@ -4,7 +4,10 @@ import io.trugraph.formscript.engine.Assignment
 import io.trugraph.formscript.engine.Engine
 import io.trugraph.formscript.engine.EntityKind
 import io.trugraph.formscript.engine.RepeatMutation
+import io.trugraph.formscript.engine.Validity
 import io.trugraph.formscript.runtime.Value
+import io.trugraph.formscript.validation.FormFieldValidation
+import io.trugraph.formscript.validation.FormValidationResult
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.math.BigDecimal
@@ -35,6 +38,32 @@ class CorpusValueDifferentialTest {
 
     private val KNOWN_FILLED_RUN = emptySet<String>()
 
+    /**
+     * The corpus carries the validity judgement of every document.
+     *
+     * Spec-15.6 asks two runtimes to agree on the validity states, so the
+     * comparison is only worth anything if the fixture carries them — and if
+     * they are not all the same, or the comparison would pass on nothing.
+     */
+    @Test
+    fun `the corpus carries the validity judgement of every document`() {
+        val documents = Fixtures.load().corpus
+        assertTrue(documents.isNotEmpty(), "the fixture carries no corpus documents")
+        val missing = documents.filter { it.validity == null || it.filled?.validity == null }
+        assertTrue(
+            missing.isEmpty(),
+            "${missing.size} of ${documents.size} documents carry no validity judgement",
+        )
+        val states = documents.flatMap { document ->
+            (document.validity?.fields.orEmpty() + document.filled?.validity?.fields.orEmpty())
+                .map { it.validity }
+        }.toSet()
+        assertTrue(
+            states.contains("not_applicable") || states.contains("invalid") || states.contains("pending"),
+            "every judgement is valid, so the comparison would pass on nothing",
+        )
+    }
+
     @Test
     fun `every converted form produces the same output document as the first implementation`() {
         val documents = Fixtures.load().corpus
@@ -53,6 +82,8 @@ class CorpusValueDifferentialTest {
             val result = engine.applyInput(emptyList())
             val difference = compare(document.id, "the empty run", result.output, document.output, result.diagnostics)
             if (difference != null) failures[document.id] = difference
+            val validity = compareValidity(document.id, "the empty run", engine, document.validity)
+            if (validity != null) failures[document.id] = validity
         }
         failures.forEach { (id, difference) -> println("DIFF empty $difference") }
         assertNoNewDifferences("the empty run", failures.keys, KNOWN_EMPTY_RUN)
@@ -92,6 +123,8 @@ class CorpusValueDifferentialTest {
             val result = engine.applyInput(assignments)
             val difference = compare(document.id, "the filled run", result.output, filled.output, result.diagnostics)
             if (difference != null) failures[document.id] = difference
+            val validity = compareValidity(document.id, "the filled run", engine, filled.validity)
+            if (validity != null) failures[document.id] = validity
         }
         failures.forEach { (id, difference) -> println("DIFF filled $difference") }
         assertNoNewDifferences("the filled run", failures.keys, KNOWN_FILLED_RUN)
@@ -121,6 +154,77 @@ class CorpusValueDifferentialTest {
         is Json.Flag -> Value.Flag(json.value)
         is Json.Num -> Value.Fraction(BigDecimal(json.text))
         else -> error("the fixture assigns a value that is not a string, a boolean or a number")
+    }
+
+    /** The name the specification gives a validity state (Spec-5.2). */
+    private fun Validity.specName(): String = when (this) {
+        Validity.VALID -> "valid"
+        Validity.INVALID -> "invalid"
+        Validity.PENDING -> "pending"
+        Validity.NOT_APPLICABLE -> "not_applicable"
+    }
+
+    /**
+     * The validity judgement of this runtime, compared with the first implementation's.
+     *
+     * Spec-15.6 asks two runtimes to agree on the validity states as well as on
+     * the output document, so the states are compared field by field: which
+     * field is valid, which is invalid, which is pending and which is not
+     * applicable, and which constraint failed where one did.
+     */
+    private fun compareValidity(
+        id: String,
+        run: String,
+        engine: Engine,
+        expected: CorpusValidity?,
+    ): String? {
+        val theirs = expected ?: return null
+        val judgement = engine.validity()
+        val problems = mutableListOf<String>()
+
+        if (judgement.valid != theirs.valid) {
+            problems.add("the form is valid=${judgement.valid} here and valid=${theirs.valid} there")
+        }
+        if (judgement.submittable != theirs.submittable) {
+            problems.add(
+                "the form is submittable=${judgement.submittable} here and " +
+                    "submittable=${theirs.submittable} there",
+            )
+        }
+        if (judgement.firstFailing != theirs.firstFailing) {
+            problems.add(
+                "the first failing field is ${judgement.firstFailing} here and " +
+                    "${theirs.firstFailing} there",
+            )
+        }
+
+        val mine = engine.fieldValidities().associateBy { it.path }
+        val there = theirs.fields.associateBy { it.path }
+        for ((path, field) in there) {
+            val other = mine[path]
+            if (other == null) {
+                problems.add("$path has no judgement here")
+                continue
+            }
+            val name = other.result.validity.specName()
+            if (name != field.validity) {
+                problems.add("$path is $name here and ${field.validity} there")
+            }
+            val codes = other.result.violations.map { it.code }.sorted()
+            val expectedCodes = field.violations.map { it.code }.sorted()
+            if (codes != expectedCodes) {
+                problems.add("$path reports $codes here and $expectedCodes there")
+            }
+        }
+        for (path in mine.keys) {
+            if (path !in there) problems.add("$path has a judgement here and none there")
+        }
+
+        return if (problems.isEmpty()) {
+            null
+        } else {
+            "$id: in $run ${problems.size} validity differences: ${problems.joinToString("; ")}"
+        }
     }
 
     /** Compares an output document with the one the first implementation produced. */

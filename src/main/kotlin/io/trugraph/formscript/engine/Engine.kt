@@ -105,6 +105,9 @@ class Engine(
     /** The timestamp of the current transaction (Spec-9.8). */
     private var currentNow: Instant = Instant.EPOCH
     private var formOutput: Map<String, Any?>? = null
+
+  /** The judgement of every field, in document order (Spec-10.5). */
+  private var fieldJudgements: List<FormFieldValidation> = emptyList()
     private var formValidity = FormValidationResult(
         valid = true,
         submittable = true,
@@ -133,6 +136,14 @@ class Engine(
 
     /** The current validity judgement (Spec-10.13). */
     fun validity(): FormValidationResult = formValidity
+
+    /**
+     * The judgement of every field, in document order.
+     *
+     * The form-level judgement is a summary; this is the detail behind it, and a
+     * renderer needs it to know which field to point at (Spec-15.4).
+     */
+    fun fieldValidities(): List<FormFieldValidation> = fieldJudgements
 
     /** The runtime state of a field, or null when the path names no field (Spec-8.25). */
     fun stateOf(path: List<String>): FieldRuntime? {
@@ -607,6 +618,7 @@ class Engine(
                 fields += FormFieldValidation(path, result)
             }
         }
+        fieldJudgements = fields
         return judgeForm(FormValidationInput(strict = model.strict, fields = fields))
     }
 

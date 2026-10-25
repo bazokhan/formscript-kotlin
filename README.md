@@ -19,7 +19,7 @@ written down rather than inferred:
 | Specification revision | 19 |
 | Specification SHA-256 | `4b09eeb06041096e5990899e037dbb37d41457e8518a0e607373a85e063d4f51` |
 | Repository | `bazokhan/formscript` |
-| Commit | `5bd9d867e3fe0acbbfef082a22e01f7ab72c99c0` |
+| Commit | `a663dd7cf8c8fbf62e3daea26391697965c63ced` |
 
 The pin lives in
 [`SpecPin.kt`](src/main/kotlin/io/trugraph/formscript/SpecPin.kt). The test suite checks
@@ -52,7 +52,7 @@ The specification's repository is private, so the fixtures are copied here rathe
 fetched by the CI. To refresh them:
 
 ```bash
-commit=5bd9d867e3fe0acbbfef082a22e01f7ab72c99c0
+commit=a663dd7cf8c8fbf62e3daea26391697965c63ced
 for name in manifest.json conformance.json corpus.json corpus-forms.json spec-oracle.json; do
   gh api "repos/bazokhan/formscript/contents/fixtures/$name?ref=$commit" --jq .content \
     | base64 -d > "fixtures/$name"
@@ -112,11 +112,18 @@ converted form of the corpus — the real questionnaires, as FormScript — with
 errors the first implementation reports for them. This runtime parses each of them and
 runs its own analyzer over it, and the two have to reach the same verdict.
 
+`fixtures/corpus.json` holds what the first implementation produced for them: the
+output document of each form, and the **validity judgement** of every field beside
+it — valid, invalid, pending or not applicable, and which constraint failed where
+one did. That is the fourth thing Spec-15.6 names, and until it was carried here
+nothing compared it.
+
 Right now they do: all 232 converted forms parse, all 232 reach the same verdict
 the first implementation reaches, and the two engines agree about the value of every
 one of them — in the empty run and in the filled run, where every field has an
-answer. That is a statement about the language, not about the analyzer: the two
-runtimes compute the same output document for the same form.
+answer, and about the validity state of every field in both runs. That is a
+statement about the language, not about the analyzer: the two runtimes compute the
+same output document, and reach the same judgement, for the same form.
 
 Two things are worth knowing about:
 

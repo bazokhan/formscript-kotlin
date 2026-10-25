@@ -56,6 +56,8 @@ data class CorpusDocument(
     val sha256: String,
     /** The output document of the empty run, or null when none may be produced. */
     val output: Map<String, Json>?,
+    /** The validity judgement of the empty run. */
+    val validity: CorpusValidity?,
     /** The filled run: every field answered. */
     val filled: CorpusFilled?,
 )
@@ -67,7 +69,33 @@ data class CorpusAssignment(val path: List<String>, val value: Json)
 data class CorpusFilled(
     val assignments: List<CorpusAssignment>,
     val output: Map<String, Json>?,
+    /** The validity judgement of the filled run. */
+    val validity: CorpusValidity?,
 )
+
+/**
+ * The validity judgement of a run.
+ *
+ * Spec-15.6 asks two runtimes to agree on the validity states as well as on the
+ * output. The values are the specification's own (Spec-5.2): `valid`, `invalid`,
+ * `pending` and `not_applicable`.
+ */
+data class CorpusValidity(
+    val valid: Boolean,
+    val submittable: Boolean,
+    val firstFailing: List<String>?,
+    val fields: List<CorpusFieldValidity>,
+)
+
+/** The judgement of one field. */
+data class CorpusFieldValidity(
+    val path: List<String>,
+    val validity: String,
+    val violations: List<CorpusViolation>,
+)
+
+/** A violation, by the code the specification names. */
+data class CorpusViolation(val code: String, val kind: String)
 
 /** An error the first implementation reports for a converted form. */
 data class CorpusError(val code: String, val severity: String)
@@ -242,6 +270,7 @@ object Fixtures {
                 path = document.str("path"),
                 sha256 = document.str("sha256"),
                 output = (document.fieldOrNull("output") as? Json.Obj)?.entries,
+                validity = readValidity(document.fieldOrNull("validity")),
                 filled = readFilled(document.fieldOrNull("filled")),
             )
         }
@@ -257,6 +286,27 @@ object Fixtures {
                 )
             },
             output = (filled.fieldOrNull("output") as? Json.Obj)?.entries,
+            validity = readValidity(filled.fieldOrNull("validity")),
+        )
+    }
+
+    /** The validity judgement of a run: the form's, and every field's. */
+    private fun readValidity(json: Json?): CorpusValidity? {
+        val validity = json as? Json.Obj ?: return null
+        return CorpusValidity(
+            valid = validity.bool("valid"),
+            submittable = validity.bool("submittable"),
+            firstFailing = (validity.fieldOrNull("firstFailing") as? Json.Arr)?.items
+                ?.map { (it as Json.Str).value },
+            fields = validity.arr("fields").map { field ->
+                CorpusFieldValidity(
+                    path = field.arr("path").map { (it as Json.Str).value },
+                    validity = field.str("validity"),
+                    violations = field.arr("violations").map { violation ->
+                        CorpusViolation(violation.str("code"), violation.str("kind"))
+                    },
+                )
+            },
         )
     }
 
