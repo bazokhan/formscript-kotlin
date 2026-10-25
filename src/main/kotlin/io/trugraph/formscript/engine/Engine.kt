@@ -318,8 +318,36 @@ class Engine(
 
         changed += collectionNodeId(key)
         changed += countNodeId(key)
+        changed += structuralChangeNodes(entity)
         return runTransaction(timestamp, changed, emptyList(), emptyList())
     }
+
+    /**
+     * The nodes a change to the shape of a repeat dirties (Spec-9.12).
+     *
+     * An element added to a repeat is a new instance of every entity the repeat
+     * holds, so their values and their guards are read again in the new element.
+     */
+    private fun structuralChangeNodes(repeat: FieldModel): List<String> {
+        val nodes = mutableListOf<String>()
+        for (entity in model.entities) {
+            if (!isUnder(entity.path, repeat.path)) continue
+            if (entity.kind == EntityKind.REPEAT) {
+                nodes += collectionNodeId(entity.key)
+                nodes += countNodeId(entity.key)
+                continue
+            }
+            nodes += producerNodeIds(entity.key)
+            nodes += applicabilityNodeId(entity.key)
+        }
+        return nodes
+    }
+
+    /** The nodes that hold an entity's value. */
+    private fun producerNodeIds(key: String): List<String> =
+        graph.nodes
+            .filter { it.key == key && it.kind in PRODUCER_KINDS }
+            .map { it.id }
 
     /**
      * The state of the form as a snapshot (Spec-8.24).
@@ -766,6 +794,7 @@ class Engine(
 
     private fun evaluatorFor(context: EvaluationContext): Evaluator = Evaluator(
         resolve = { path -> resolve(path, context) },
+        resolvePath = { path -> resolvePath(path, context) },
         resolveNamespace = { namespace, path -> resolveNamespace(namespace, path) },
         subject = { context.subject },
         position = { context.position },
@@ -877,6 +906,29 @@ class Engine(
             if (repeat != null) return composeRepeatElement(repeat, index)
         }
         return readValue(entity, index)
+    }
+
+    /**
+     * The value a whole reference path names (Spec-6.20).
+     *
+     * A path names a field when such a field exists, and the answer is that field's
+     * own value — not a member of the value of the entity it starts at. Null means
+     * that no path of that name exists.
+     */
+    private fun resolvePath(path: List<String>, context: EvaluationContext): Value? {
+        val entity = model.byKey[path.joinToString(".")]
+        if (entity != null) {
+            val index = indexFor(entity, context) ?: return Value.Unknown
+            return readValue(entity, index)
+        }
+        val scoped = scopedEntity(path, context)
+        if (scoped != null) {
+            val index = indexFor(scoped, context) ?: return Value.Unknown
+            return readValue(scoped, index)
+        }
+        val state = model.statesByName[path.firstOrNull() ?: ""]
+        if (state != null) return readState(state, path.drop(1), context)
+        return null
     }
 
     private fun resolve(path: List<String>, context: EvaluationContext): Value {
@@ -1186,6 +1238,9 @@ class Engine(
         /** The marker of a value the output document leaves out. */
         val OMITTED = Any()
 
+        /** The kinds of node that hold the value of an entity. */
+        val PRODUCER_KINDS = setOf(NodeKind.VALUE, NodeKind.DERIVED, NodeKind.RELATION)
+
         /** The shape a number written as text may take (§5.3). */
         val NUMERIC = Regex("^-?\\d+(\\.\\d+)?$")
 
@@ -1193,6 +1248,12 @@ class Engine(
 
         val DATETIME = Regex("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(Z|[+-]\\d{2}:\\d{2})$")
     }
+}
+
+/** Whether a path lies inside another one. */
+private fun isUnder(path: List<String>, prefix: List<String>): Boolean {
+    if (path.size <= prefix.size) return false
+    return prefix.indices.all { path[it] == prefix[it] }
 }
 
 /** The content a value gives a field (§5.2). */

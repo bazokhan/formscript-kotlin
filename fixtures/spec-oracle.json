@@ -1,0 +1,123 @@
+{
+  "description": "Expected values read out of the specification, for a sample of the corpus. The expected values were written from the specification before any implementation was run, so a runtime that satisfies them satisfies the specification and not merely the first implementation. Each run names the statements that give its expected value. The corpus fixtures beside this one are the differential: they carry the first implementation's answers, and this file carries the specification's.",
+  "specRevision": 18,
+  "documents": [
+    {
+      "id": "enketo-number-input-widgets",
+      "corpus": "xforms",
+      "path": "corpus/forms/xforms/enketo-number-input-widgets.forms",
+      "sha256": "8c9b035893813961df46dd2ad58b03dc0899b3e8fd5318361505604c42c66290",
+      "source": "// title: Number input widgets\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/number-input-widgets.xml\n// converted-from: XForms\n\nform enketo_number_input_widgets version = \"1.0\", title = \"Number input widgets\" {\n  text {\n    \"int\": \"Integer\"\n    \"decimal\": \"Decimal\"\n  }\n  field int {\n    type = integer\n    label = t(\"int\")\n  }\n  field decimal {\n    type = number\n    label = t(\"decimal\")\n  }\n  output {\n    int: integer\n    decimal: number\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "output": { "int": null, "decimal": null },
+          "rule": "Spec-4.35: an applicable field whose content is empty is an explicit JSON null."
+        },
+        {
+          "name": "both answered",
+          "assignments": [
+            { "path": ["int"], "value": "42" },
+            { "path": ["decimal"], "value": "42" }
+          ],
+          "output": { "int": "42", "decimal": "42" },
+          "rule": "Spec-4.36: a number is a JSON string carrying the canonical decimal form."
+        },
+        {
+          "name": "one answered",
+          "assignments": [{ "path": ["int"], "value": "42" }],
+          "output": { "int": "42", "decimal": null },
+          "rule": "Spec-4.35 and Spec-4.36 together: the answered field is the canonical string, the unanswered one an explicit null."
+        },
+        {
+          "name": "an answer the type refuses",
+          "assignments": [{ "path": ["int"], "value": "abc" }],
+          "output": null,
+          "rule": "Spec-4.35: a field whose content is unparsed blocks submission and never reaches an output document."
+        }
+      ]
+    },
+    {
+      "id": "enketo-radio2",
+      "corpus": "xforms",
+      "path": "corpus/forms/xforms/enketo-radio2.forms",
+      "sha256": "543672b05c4d0777dd3b6b53168b82c662293e94bc9e0012e2e4a768876f8f57",
+      "source": "// title: radio\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/radio2.xml\n// converted-from: XForms\n\nform enketo_radio2 version = \"1.0\", title = \"radio\" {\n  text {\n    \"a\": \"Select One\"\n  }\n  choice a {\n    type = enum(\"0\" = \"Same Examiner\", \"1\" = \"Different Examiner\")\n    label = t(\"a\")\n  }\n  output {\n    a: enum(\"0\" = \"Same Examiner\", \"1\" = \"Different Examiner\")\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing chosen",
+          "assignments": [],
+          "output": { "a": null },
+          "rule": "Spec-4.35: an applicable choice whose content is empty is an explicit JSON null."
+        },
+        {
+          "name": "the first key chosen",
+          "assignments": [{ "path": ["a"], "value": "0" }],
+          "output": { "a": "0" },
+          "rule": "Spec-7.13, Spec-4.24 and Spec-4.34: a choice is a field whose type is an enum, its value is one of the enum's option keys, and the output entry declares the field's own type."
+        }
+      ]
+    },
+    {
+      "id": "enketo-repeat-irrelevant-date",
+      "corpus": "xforms",
+      "path": "corpus/forms/xforms/enketo-repeat-irrelevant-date.forms",
+      "sha256": "a140079599e55326faf0861aadcc315698017fb7f0a4d86718a9ace79d895e7e",
+      "source": "// title: repeat\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-irrelevant-date.xml\n// converted-from: XForms\n\nform enketo_repeat_irrelevant_date version = \"1.0\", title = \"repeat\" {\n  text {\n    \"rep.rep_2.a\": \"Enter text to make next question relevant\"\n    \"rep.rep_2.b\": \"Enter date\"\n  }\n  group rep {\n    repeat rep_2 {\n      field a {\n        type = string\n        label = t(\"rep.rep_2.a\")\n      }\n      field b {\n        type = date\n        label = t(\"rep.rep_2.b\")\n        when = len(a) > 0\n      }\n    }\n  }\n  output {\n    rep.rep_2: array\n  }\n}\n",
+      "runs": [
+        {
+          "name": "no elements",
+          "assignments": [],
+          "output": { "rep.rep_2": [] },
+          "rule": "Spec-4.45: a repeat with no elements projects an empty array."
+        },
+        {
+          "name": "two elements, the date not asked",
+          "repeats": [{ "path": ["rep", "rep_2"], "count": 2 }],
+          "assignments": [],
+          "output": { "rep.rep_2": [{ "a": null }, { "a": null }] },
+          "rule": "Spec-4.45 and Spec-9.12: the date's guard is read in the element it is written in, and it is not exactly true there, so the member is inapplicable and omitted, while the text field is applicable and empty and so is an explicit null."
+        },
+        {
+          "name": "two elements, the date asked",
+          "repeats": [{ "path": ["rep", "rep_2"], "count": 2 }],
+          "assignments": [
+            { "path": ["rep", "rep_2", "0", "a"], "value": "x" },
+            { "path": ["rep", "rep_2", "0", "b"], "value": "2024-01-01" },
+            { "path": ["rep", "rep_2", "1", "a"], "value": "x" },
+            { "path": ["rep", "rep_2", "1", "b"], "value": "2024-01-01" }
+          ],
+          "output": {
+            "rep.rep_2": [
+              { "a": "x", "b": "2024-01-01" },
+              { "a": "x", "b": "2024-01-01" }
+            ]
+          },
+          "rule": "Spec-4.45 and Spec-4.46: a repeat projects its elements as JSON objects, and a date that was entered as text is serialised as that text."
+        }
+      ]
+    },
+    {
+      "id": "WHO-smart-anc-b4",
+      "corpus": "fhir",
+      "path": "corpus/forms/fhir/WHO-smart-anc-b4.forms",
+      "sha256": "69dfc380ac3609f530ec9c99efac73198ac8e45f9c4fbb50ee56c2e57b876bf6",
+      "source": "// title: ANC.B4 Confirm pregnancy\n// source: http://smart.who.int/anc/Questionnaire/ANCB4\n// converted-from: FHIR Questionnaire (active)\n\nform ANCB4 version = \"1.0\", title = \"ANC.B4 Confirm pregnancy\" {\n  text {\n    \"f_1\": \"Pregnancy confirmed\"\n  }\n  field f_1 {\n    type = boolean\n    label = t(\"f_1\")\n  }\n  output {\n    f_1: boolean\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "output": { "f_1": null },
+          "rule": "Spec-4.35: an applicable field whose content is empty is an explicit JSON null."
+        },
+        {
+          "name": "answered true",
+          "assignments": [{ "path": ["f_1"], "value": true }],
+          "output": { "f_1": true },
+          "rule": "Spec-4.33 and Spec-4.36: the output projects the field's own value, and Spec-4.36 gives a wire form of its own to a number alone, so a boolean is carried as a JSON boolean."
+        }
+      ]
+    }
+  ]
+}

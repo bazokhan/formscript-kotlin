@@ -475,21 +475,18 @@ fun buildDependencyGraph(model: FormModel, holders: Map<String, String>): Depend
     }
 
     // A composition node reads its members; a collection node reads its elements.
+    // A read of a path is a read of the applicability of every entity that encloses
+    // it (Spec-9.3), so a composition is computed after the guard of its own group
+    // has been read, and not one transaction behind it.
     for (entity in model.entities) {
         if (entity.kind == EntityKind.GROUP) {
             val id = derivedNodeId(entity.key, "composition")
-            for (child in entity.children) {
-                val producer = producerOf(child.key)
-                if (producer != null) addRead(id, producer)
-            }
+            for (child in entity.children) addPathReads(id, child.key)
             continue
         }
         if (entity.kind == EntityKind.REPEAT) {
             val id = collectionNodeId(entity.key)
-            for (child in entity.children) {
-                val producer = producerOf(child.key)
-                if (producer != null) addRead(id, producer)
-            }
+            for (child in entity.children) addPathReads(id, child.key)
         }
     }
 

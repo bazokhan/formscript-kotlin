@@ -78,6 +78,7 @@ fun buildScopes(document: Document): ScopeResult {
     /** A `state` block names its state in the root scope and its members in its own. */
     fun declareState(statement: BlockDefinition) {
         val memberScope = Scope(root)
+        bodyScopes[statement] = memberScope
         declare(
             root,
             Declaration(statement.name, DeclarationKind.STATE, listOf(statement.name), null, null, memberScope),

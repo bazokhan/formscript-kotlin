@@ -21,6 +21,7 @@ import io.trugraph.formscript.ast.SelectorExpression
 import io.trugraph.formscript.ast.TernaryExpression
 import io.trugraph.formscript.ast.UnaryExpression
 import io.trugraph.formscript.ast.WildcardExpression
+import io.trugraph.formscript.ast.referencePath
 import io.trugraph.formscript.lexer.Literal
 import io.trugraph.formscript.runtime.Value
 import io.trugraph.formscript.runtime.dominantAbsence
@@ -44,6 +45,13 @@ import java.math.RoundingMode
  */
 class Evaluator(
     private val resolve: (List<String>) -> Value = { Value.Unknown },
+    /**
+     * Resolves a whole reference path, such as `group.member`.
+     *
+     * Null means that no such path exists, which tells a member access to read the
+     * member of the value it names instead.
+     */
+    private val resolvePath: ((List<String>) -> Value?)? = null,
     private val resolveNamespace: (String, List<String>) -> Value = { _, _ -> Value.Unknown },
     private val subject: () -> Value = { Value.Unknown },
     private val position: () -> Int? = { null },
@@ -97,6 +105,14 @@ class Evaluator(
     // ---------------------------------------------------------------- access
 
     private fun selector(target: Expression, name: String): Value {
+        // A dotted path names a field when such a field exists (Spec-6.20): `group.member`
+        // is the member of the group, not a member of the group's value.
+        val path = referencePath(target)?.plus(name)
+        val resolver = resolvePath
+        if (path != null && resolver != null) {
+            val resolved = resolver(path)
+            if (resolved != null) return resolved
+        }
         val value = evaluate(target)
         val absence = dominantAbsence(listOf(value))
         if (absence != null) return absence

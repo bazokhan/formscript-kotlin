@@ -8,14 +8,14 @@ package io.trugraph.formscript
  * moves only when the implementation moves with it.
  */
 object SpecPin {
-    const val SPEC_REVISION: Int = 16
+    const val SPEC_REVISION: Int = 18
 
-    const val SPEC_SHA256: String = "8aba3b906bf7df553bb95c108e675d2655fe593842d590300411951a6c3b23d8"
+    const val SPEC_SHA256: String = "bccac3cd857fff2b4ac4312bb2f7f8e386642f84888d9b03a1ec0be01a5d73dc"
 
     /** The SHA-256 of the fixture manifest, which in turn names the specification file. */
-    const val FIXTURES_MANIFEST_SHA256: String = "afeb6b74f15080b23e5a726211f0ee7617526c7697ba4c6617e7fa969947810b"
+    const val FIXTURES_MANIFEST_SHA256: String = "f2fce7e5fe3720517463d659b48f172550c0c88f4d030f7c5a84827065484947"
 
     const val FORMSCRIPT_REPOSITORY: String = "bazokhan/formscript"
 
-    const val FORMSCRIPT_COMMIT: String = "fe81f37e229d074b510a5a487ec4401ce4e04dcb"
+    const val FORMSCRIPT_COMMIT: String = "5412acab50dfa369bd51fd0549f2fc00c13d55ba"
 }

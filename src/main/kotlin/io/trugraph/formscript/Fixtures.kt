@@ -72,6 +72,36 @@ data class CorpusFilled(
 /** An error the first implementation reports for a converted form. */
 data class CorpusError(val code: String, val severity: String)
 
+/** An assignment of an oracle run. */
+data class OracleAssignment(val path: List<String>, val value: Json)
+
+/** The elements an oracle run adds to a repeat before it assigns anything. */
+data class OracleRepeat(val path: List<String>, val count: Int)
+
+/**
+ * One run of an oracle document: the assignments, and the output they produce.
+ *
+ * The expected output is the one the specification gives, read out of the specification
+ * before any implementation was run.
+ */
+data class OracleRun(
+    val name: String,
+    val assignments: List<OracleAssignment>,
+    val repeats: List<OracleRepeat>,
+    val output: Json?,
+    val rule: String,
+)
+
+/** A document of the oracle: the form, and the outputs the specification gives for it. */
+data class OracleDocument(
+    val id: String,
+    val corpus: String,
+    val path: String,
+    val sha256: String,
+    val source: String,
+    val runs: List<OracleRun>,
+)
+
 /** A converted form of the corpus, with the errors the first implementation reports. */
 data class CorpusFormDocument(
     val corpus: String,
@@ -88,6 +118,7 @@ data class FixtureSet(
     val conformance: ConformanceRows,
     val corpus: List<CorpusDocument>,
     val corpusForms: List<CorpusFormDocument>,
+    val oracle: List<OracleDocument>,
     val specFile: Path?,
 )
 
@@ -129,6 +160,7 @@ object Fixtures {
             conformance = readConformance(directory.resolve("conformance.json")),
             corpus = readCorpus(directory.resolve("corpus.json")),
             corpusForms = readCorpusForms(directory.resolve("corpus-forms.json")),
+            oracle = readOracle(directory.resolve("spec-oracle.json")),
             specFile = specFile(),
         )
     }
@@ -217,6 +249,38 @@ object Fixtures {
             },
             output = (filled.fieldOrNull("output") as? Json.Obj)?.entries,
         )
+    }
+
+    private fun readOracle(path: Path): List<OracleDocument> {
+        val json = JsonReader.parse(Files.readString(path)) as Json.Obj
+        return json.arr("documents").map { document ->
+            OracleDocument(
+                id = document.str("id"),
+                corpus = document.str("corpus"),
+                path = document.str("path"),
+                sha256 = document.str("sha256"),
+                source = document.str("source"),
+                runs = document.arr("runs").map { run ->
+                    OracleRun(
+                        name = run.str("name"),
+                        assignments = run.arr("assignments").map { assignment ->
+                            OracleAssignment(
+                                path = assignment.arr("path").map { (it as Json.Str).value },
+                                value = assignment.field("value"),
+                            )
+                        },
+                        repeats = (run.fieldOrNull("repeats") as? Json.Arr)?.items.orEmpty().map { repeat ->
+                            OracleRepeat(
+                                path = repeat.arr("path").map { (it as Json.Str).value },
+                                count = repeat.int("count"),
+                            )
+                        },
+                        output = run.fieldOrNull("output"),
+                        rule = run.str("rule"),
+                    )
+                },
+            )
+        }
     }
 
     private fun readCorpusForms(path: Path): List<CorpusFormDocument> {

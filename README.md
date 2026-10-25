@@ -16,10 +16,10 @@ written down rather than inferred:
 
 | | |
 |---|---|
-| Specification revision | 16 |
-| Specification SHA-256 | `8aba3b906bf7df553bb95c108e675d2655fe593842d590300411951a6c3b23d8` |
+| Specification revision | 18 |
+| Specification SHA-256 | `bccac3cd857fff2b4ac4312bb2f7f8e386642f84888d9b03a1ec0be01a5d73dc` |
 | Repository | `bazokhan/formscript` |
-| Commit | `fe81f37e229d074b510a5a487ec4401ce4e04dcb` |
+| Commit | `5412acab50dfa369bd51fd0549f2fc00c13d55ba` |
 
 The pin lives in
 [`SpecPin.kt`](src/main/kotlin/io/trugraph/formscript/SpecPin.kt). The test suite checks
@@ -36,6 +36,7 @@ this one:
 | `fixtures/conformance.json` | the rows of §18, read out of the specification itself |
 | `fixtures/corpus.json` | real-world forms, and the first implementation's output for them |
 | `fixtures/corpus-forms.json` | the converted forms of the corpus, and the errors the first implementation reports for them |
+| `fixtures/spec-oracle.json` | the answers the specification gives for a few forms, written out from the specification itself |
 | `fixtures/manifest.json` | the revision, the specification hash, and the hash of each file |
 
 The copy here was taken at the pinned commit. It is verified, not trusted: the
@@ -47,8 +48,8 @@ The specification's repository is private, so the fixtures are copied here rathe
 fetched by the CI. To refresh them:
 
 ```bash
-commit=fe81f37e229d074b510a5a487ec4401ce4e04dcb
-for name in manifest.json conformance.json corpus.json corpus-forms.json; do
+commit=5412acab50dfa369bd51fd0549f2fc00c13d55ba
+for name in manifest.json conformance.json corpus.json corpus-forms.json spec-oracle.json; do
   gh api "repos/bazokhan/formscript/contents/fixtures/$name?ref=$commit" --jq .content \
     | base64 -d > "fixtures/$name"
 done

@@ -91,6 +91,17 @@ data class CallExpression(val callee: String, val args: List<Expression>) : Expr
 
 data class SelectorExpression(val target: Expression, val name: String) : Expression
 
+/**
+ * The path of a reference expression, or null when it is not a plain path.
+ *
+ * A path is a name, or a name followed by property names: `a`, `a.b`, `a.b.c`.
+ */
+fun referencePath(expression: Expression): List<String>? = when (expression) {
+    is ReferenceExpression -> expression.path
+    is SelectorExpression -> referencePath(expression.target)?.plus(expression.name)
+    else -> null
+}
+
 data class WildcardExpression(val target: Expression) : Expression
 
 data class IndexExpression(val target: Expression, val index: Expression) : Expression

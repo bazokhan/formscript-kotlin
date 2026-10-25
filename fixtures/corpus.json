@@ -1,6 +1,6 @@
 {
   "description": "Every converted questionnaire in the corpus, with the output document this implementation produces for it, and the filled run that gives every field a value. Two implementations that disagree here disagree about the language.",
-  "specRevision": 16,
+  "specRevision": 18,
   "documents": [
     {
       "corpus": "fhir",
@@ -19798,7 +19798,7 @@
           "note1": "example",
           "uuid": "47eed988240249948e42aadfa6bcdb86",
           "calc2": "12",
-          "num1_2": null
+          "num1_2": "840"
         }
       }
     },
@@ -20559,8 +20559,8 @@
           ],
           "is_first_row": null,
           "position_output": null,
-          "calculated_model_only": null,
-          "calculated_model_only_2": null
+          "calculated_model_only": "3",
+          "calculated_model_only_2": "5"
         }
       }
     },
@@ -20899,13 +20899,13 @@
           "repeats_page.repeats_page_2": [
             {
               "repeats_readonly_empty_field": "example",
-              "repeats_readonly_calc_field": null,
+              "repeats_readonly_calc_field": "calculated",
               "repeats_field": [],
               "repeats_field2": []
             },
             {
               "repeats_readonly_empty_field": "example",
-              "repeats_readonly_calc_field": null,
+              "repeats_readonly_calc_field": "calculated",
               "repeats_field": [],
               "repeats_field2": []
             }
@@ -20913,13 +20913,13 @@
           "repeat_page.repeat_page_2": [
             {
               "repeat_readonly_empty_field": "example",
-              "repeat_readonly_calc_field": null,
+              "repeat_readonly_calc_field": "calculated",
               "repeat_field": [],
               "repeat_field2": []
             },
             {
               "repeat_readonly_empty_field": "example",
-              "repeat_readonly_calc_field": null,
+              "repeat_readonly_calc_field": "calculated",
               "repeat_field": [],
               "repeat_field2": []
             }
@@ -22326,39 +22326,23 @@
         ],
         "output": {
           "region.region_2.livestock.livestock_2": [
-            {
-              "type": "d"
-            },
-            {
-              "type": "d"
-            }
+            {},
+            {}
           ],
           "region.region_2": [
             {
               "livestock": {
                 "livestock_2": [
-                  {
-                    "type": "d",
-                    "type_other": "example"
-                  },
-                  {
-                    "type": "d",
-                    "type_other": "example"
-                  }
+                  {},
+                  {}
                 ]
               }
             },
             {
               "livestock": {
                 "livestock_2": [
-                  {
-                    "type": "d",
-                    "type_other": "example"
-                  },
-                  {
-                    "type": "d",
-                    "type_other": "example"
-                  }
+                  {},
+                  {}
                 ]
               }
             }
@@ -23240,20 +23224,7 @@
             "value": "example"
           }
         ],
-        "output": {
-          "repeat1.repeat1_2": [
-            {
-              "specimen_id": "example"
-            },
-            {
-              "specimen_id": "example"
-            }
-          ],
-          "specimen_select": "example",
-          "specimen_count": "0",
-          "specimen_1": "example",
-          "specimen_2": "example"
-        }
+        "output": null
       }
     },
     {
@@ -23639,10 +23610,10 @@
           ],
           "r.r_2": [
             {
-              "s": null
+              "s": {}
             },
             {
-              "s": null
+              "s": {}
             }
           ],
           "z": "example",
@@ -24331,10 +24302,10 @@
         "output": {
           "rep.rep_2": [
             {
-              "num": null
+              "num": "2"
             },
             {
-              "num": null
+              "num": "2"
             }
           ]
         }
@@ -24470,10 +24441,10 @@
           "SHD.SHD13": "1",
           "SHD.SHD_RPT.SHD_RPT_2": [
             {
-              "SHD_NO": null
+              "SHD_NO": "something"
             },
             {
-              "SHD_NO": null
+              "SHD_NO": "something"
             }
           ]
         }
@@ -24911,7 +24882,8 @@
             {
               "q1": "42"
             }
-          ]
+          ],
+          "q1_x2": "84"
         }
       }
     },
@@ -25615,7 +25587,8 @@
             {
               "q1": "42"
             }
-          ]
+          ],
+          "q1_x2": "84"
         }
       }
     },
@@ -25641,12 +25614,10 @@
         "output": {
           "details.details_2": [
             {
-              "fruits": [],
-              "location": []
+              "fruits": []
             },
             {
-              "fruits": [],
-              "location": []
+              "fruits": []
             }
           ],
           "uuid": "65b585404b4c47cc921d142d219c5368"
@@ -30563,62 +30534,20 @@
           }
         ],
         "output": {
-          "Interviewer.Id10010": "example",
-          "Interviewer.Id10010a": "42",
-          "Interviewer.Id10010b": "female",
-          "Interviewer.Id10010c": "example",
-          "Interviewer.language": "1",
-          "presets.Id10002": "high",
-          "presets.Id10003": "high",
-          "presets.Id10004": "wet",
-          "respondent_backgr.Id10007": "example",
-          "respondent_backgr.Id10007a": "female",
-          "respondent_backgr.Id10007b": "42",
-          "respondent_backgr.Id10008": "parent",
-          "respondent_backgr.Id10009": "yes",
-          "respondent_backgr.Id10013": "yes",
-          "consented.deceased_CRVS.info_on_deceased.Id10017": "example",
-          "consented.deceased_CRVS.info_on_deceased.Id10018": "example",
-          "consented.deceased_CRVS.info_on_deceased.Id10019": "female",
-          "consented.deceased_CRVS.info_on_deceased.Id10020": "yes",
-          "consented.deceased_CRVS.info_on_deceased.Id10021": "2026-01-01",
-          "consented.deceased_CRVS.info_on_deceased.Id10022": "yes",
-          "consented.deceased_CRVS.info_on_deceased.Id10023_a": "2026-01-01",
-          "consented.deceased_CRVS.info_on_deceased.displayAgeNeonate": "example",
-          "consented.deceased_CRVS.info_on_deceased.Id10058": "hospital",
-          "consented.deceased_CRVS.info_on_deceased.Id10487": "yes",
-          "consented.deceased_CRVS.info_on_deceased.Id10051": "yes",
-          "consented.deceased_CRVS.info_on_deceased.Id10052": "citizen_at_birth",
-          "consented.deceased_CRVS.info_on_deceased.Id10053": "example",
-          "consented.deceased_CRVS.info_on_deceased.Id10054": "example",
-          "consented.deceased_CRVS.info_on_deceased.Id10055": "example",
-          "consented.deceased_CRVS.info_on_deceased.Id10057": "example",
-          "consented.narrat.noteon": "example",
-          "consented.narrat.Id10476_audio": "example",
-          "consented.narrat.notenarr": "example",
-          "consented.nmh": "example",
-          "consented.vital_reg_certif.botecrn": "example",
-          "consented.vital_reg_certif.Id10069_a": "yes",
-          "consented.vital_reg_certif.Id10070": "example",
-          "consented.vital_reg_certif.Id10071_check": "yes",
-          "consented.vital_reg_certif.Id10071": "2026-01-01",
-          "consented.vital_reg_certif.Id10072": "example",
-          "consented.vital_reg_certif.Id10073": "example",
-          "consented.deathcert.noteccd": "example",
-          "consented.deathcert.Id10462": "yes",
-          "consented.deathcert.Id10463": "yes",
-          "consented.deathcert.Id10464": "example",
-          "consented.deathcert.Id10465": "example",
-          "consented.deathcert.Id10466": "example",
-          "consented.deathcert.Id10467": "example",
-          "consented.deathcert.Id10468": "example",
-          "consented.deathcert.Id10469": "example",
-          "consented.deathcert.Id10470": "example",
-          "consented.deathcert.Id10471": "example",
-          "consented.deathcert.Id10472": "example",
-          "consented.deathcert.Id10473": "example",
-          "consented.noteend": "example",
-          "consented.comment": "example",
+          "Interviewer.Id10010": null,
+          "Interviewer.Id10010a": null,
+          "Interviewer.Id10010b": null,
+          "Interviewer.Id10010c": null,
+          "Interviewer.language": null,
+          "presets.Id10002": null,
+          "presets.Id10003": null,
+          "presets.Id10004": null,
+          "respondent_backgr.Id10007": null,
+          "respondent_backgr.Id10007a": null,
+          "respondent_backgr.Id10007b": null,
+          "respondent_backgr.Id10008": null,
+          "respondent_backgr.Id10009": null,
+          "respondent_backgr.Id10013": null,
           "Id10023": null,
           "ageInDays": null,
           "ageInDays2": null,
@@ -34110,9 +34039,18 @@
           "everything.a_decimal": "42",
           "everything.repeat_test.repeat_test_2": [
             {
-              "group_test": {},
-              "labeled_select_group": {},
-              "name": {},
+              "group_test": {
+                "required_text": "example",
+                "select_multiple_test": []
+              },
+              "labeled_select_group": {
+                "label_test": "example",
+                "list_nolabel_test": "example"
+              },
+              "name": {
+                "reserved_name_for_field_list_labels_25": "example",
+                "table_list_question": "example"
+              },
               "compact_test": "example",
               "compact_2_test": "example"
             },
@@ -34155,7 +34093,7 @@
           "launch": "42",
           "repeat_test_count": "2",
           "calculate_test": "4",
-          "instanceName": null
+          "instanceName": "example"
         }
       }
     },
@@ -34501,7 +34439,7 @@
           "group.FALSE": "example",
           "launch": "42",
           "calculate_test": "4",
-          "instanceName": null
+          "instanceName": "example"
         }
       }
     },
@@ -35350,9 +35288,18 @@
           "everything.a_decimal": "42",
           "everything.repeat_test.repeat_test_2": [
             {
-              "group_test": {},
-              "labeled_select_group": {},
-              "name": {},
+              "group_test": {
+                "required_text": "example",
+                "select_multiple_test": []
+              },
+              "labeled_select_group": {
+                "label_test": "example",
+                "list_nolabel_test": "example"
+              },
+              "name": {
+                "reserved_name_for_field_list_labels_25": "example",
+                "table_list_question": "example"
+              },
               "compact_test": "example",
               "compact_2_test": "example"
             },
@@ -35394,7 +35341,7 @@
           "launch": "42",
           "repeat_test_count": "2",
           "calculate_test": "4",
-          "instanceName": null
+          "instanceName": "example"
         }
       }
     }

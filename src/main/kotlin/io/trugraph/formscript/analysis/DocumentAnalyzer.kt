@@ -46,6 +46,9 @@ class DocumentAnalyzer {
         val walk = Walk(buildScopes(document))
         sources = document.form.body.statements.filterIsInstance<SourceStatement>()
             .associateBy { it.name }
+        for (duplicate in walk.scopes.duplicates) {
+            diagnostics += Diagnostic("E-REF-02", "'$duplicate' is declared more than once in the same scope")
+        }
         walk.visitBlock(document.form.body, walk.scopes.root, emptyList(), "form")
 
         val cycle = findCycle(walk.derived)
