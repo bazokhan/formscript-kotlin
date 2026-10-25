@@ -5,7 +5,7 @@ language.
 
 The first implementation is TypeScript and lives in
 [`bazokhan/formscript`](https://github.com/bazokhan/formscript). This one exists so the
-language can be judged by something other than its own author: §15.4 of the
+language can be judged by something other than its own author: Spec-15.6 of the
 specification asks for two independent runtimes before a Level 4 claim, and this is the
 second one.
 
@@ -89,8 +89,10 @@ pinned.
 | §8.10 Snapshots | in: the export of every field, relation and repeat, and the restore, which is a transaction |
 | §6.56 Type names | in: the nine names `typeOf` returns, and the error value propagated rather than named |
 
-This implementation claims no conformance level yet. The TypeScript implementation
-remains the one that is measured against the specification's rows.
+This implementation claims no conformance level of its own. The TypeScript
+implementation declares level 4 with the platforms `node` and `jvm`, and this
+runtime is the `jvm` of that declaration: the comparison that backs the claim
+runs here, against the corpus the other implementation publishes.
 
 The suite runs the specification's own rows:
 
