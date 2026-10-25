@@ -1,0 +1,60 @@
+{
+  "description": "The §18.7 rows of the FormScript specification: the cases that need more than one document, with the documents each of them names and what the implementation has to do with them.",
+  "specRevision": 20,
+  "cases": [
+    {
+      "name": "plain",
+      "expectation": {
+        "kind": "output-key",
+        "path": "street"
+      },
+      "files": {
+        "plain/address.forms": "form address version = \"1.0\" {\n  field street { type = string }\n  field city { type = string }\n}\n",
+        "plain/main.forms": "form loan version = \"1.0\" {\n  include \"./address.forms\"\n  output { street: string, city: string }\n}\n"
+      }
+    },
+    {
+      "name": "aliased",
+      "expectation": {
+        "kind": "output-key",
+        "path": "addr.line1"
+      },
+      "files": {
+        "aliased/address.forms": "form address version = \"1.0\" {\n  field line1 { type = string }\n}\n",
+        "aliased/main.forms": "form loan version = \"1.0\" {\n  include \"./address.forms\" as addr\n  output { addr.line1: string }\n}\n"
+      }
+    },
+    {
+      "name": "missing",
+      "expectation": {
+        "kind": "rejected",
+        "code": "E-REF-03"
+      },
+      "files": {
+        "missing/main.forms": "form loan version = \"1.0\" {\n  include \"./absent.forms\"\n}\n"
+      }
+    },
+    {
+      "name": "cycle",
+      "expectation": {
+        "kind": "rejected",
+        "code": "E-REF-04"
+      },
+      "files": {
+        "cycle/b.forms": "form b version = \"1.0\" {\n  include \"./main.forms\"\n}\n",
+        "cycle/main.forms": "form a version = \"1.0\" {\n  include \"./b.forms\"\n}\n"
+      }
+    },
+    {
+      "name": "not-mergeable",
+      "expectation": {
+        "kind": "rejected",
+        "code": "E-BLOCK-01"
+      },
+      "files": {
+        "not-mergeable/address.forms": "form address version = \"1.0\" {\n  field street { type = string }\n  output { street: string }\n}\n",
+        "not-mergeable/main.forms": "form loan version = \"1.0\" {\n  include \"./address.forms\"\n}\n"
+      }
+    }
+  ]
+}

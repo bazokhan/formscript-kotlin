@@ -48,6 +48,23 @@ data class ConformanceRows(
     val flagship: String,
 )
 
+/**
+ * A §18.7 row: a case, what it expects, and the documents it names.
+ *
+ * An include names a file, and the file has to exist for the row to mean
+ * anything, so these rows are directories of documents rather than documents.
+ */
+data class IncludeCase(
+    val name: String,
+    /** `output-key`, `output-document` or `rejected`. */
+    val expectation: String,
+    val path: String?,
+    val json: String?,
+    val code: String?,
+    /** The documents of the case, keyed by their path below the fixture root. */
+    val files: Map<String, String>,
+)
+
 data class CorpusDocument(
     val corpus: String,
     val id: String,
@@ -154,6 +171,8 @@ data class FixtureSet(
     val corpusForms: List<CorpusFormDocument>,
     val oracle: List<OracleDocument>,
     val oracleRevision: Int,
+    /** The §18.7 rows: the cases that need more than one document. */
+    val includes: List<IncludeCase>,
     val specFile: Path?,
 )
 
@@ -198,8 +217,27 @@ object Fixtures {
             corpusForms = readCorpusForms(directory.resolve("corpus-forms.json")),
             oracle = oracle.documents,
             oracleRevision = oracle.revision,
+            includes = readIncludes(directory.resolve("includes.json")),
             specFile = specFile(),
         )
+    }
+
+    /** Reads the §18.7 rows: the cases, and the documents each of them names. */
+    private fun readIncludes(path: Path): List<IncludeCase> {
+        if (!Files.isRegularFile(path)) return emptyList()
+        val json = JsonReader.parse(Files.readString(path)) as Json.Obj
+        return json.arr("cases").map { entry ->
+            val expectation = entry.field("expectation")
+            IncludeCase(
+                name = entry.str("name"),
+                expectation = expectation.str("kind"),
+                path = expectation.strOrNull("path"),
+                json = expectation.strOrNull("json"),
+                code = expectation.strOrNull("code"),
+                files = (entry.field("files") as Json.Obj).entries
+                    .mapValues { (_, value) -> (value as Json.Str).value },
+            )
+        }
     }
 
     private fun readManifest(path: Path): Manifest {
