@@ -59,7 +59,8 @@ data class FieldModel(
     /** The order in which the entity appears in the document (Spec-9.9). */
     val order: Int,
     val parent: FieldModel?,
-    val children: List<FieldModel>,
+    /** The children of the entity, in document order. */
+    val children: MutableList<FieldModel>,
     /** The path of the innermost enclosing repeat, or null. */
     val repeatPath: List<String>?,
     /** The scope the entity's body is written in (Spec-6.20). */
@@ -176,7 +177,7 @@ fun buildFormModel(document: Document): FormModel {
                     optionsFrom = optionsFromName,
                     order = order,
                     parent = parent,
-                    children = emptyList(),
+                    children = mutableListOf(),
                     repeatPath = repeatPath,
                     scope = scope,
                     declaration = declaration,
@@ -217,16 +218,13 @@ fun buildFormModel(document: Document): FormModel {
     }
     collectStates(document.form.body)
 
-    // The children of every entity, in document order.
-    val childrenOf = mutableMapOf<String, MutableList<FieldModel>>()
+    // The children of every entity, in document order. The children are attached to
+    // the entity itself, so that a child read through a parent is the same entity the
+    // model holds.
     for (model in entities) {
-        val parent = model.parent ?: continue
-        childrenOf.getOrPut(parent.key) { mutableListOf() } += model
+        model.parent?.children?.add(model)
     }
-    val withChildren = entities.map { model ->
-        model.copy(children = childrenOf[model.key]?.toList() ?: emptyList())
-    }
-    val byKey = withChildren.associateBy { it.key }
+    val byKey = entities.associateBy { it.key }
 
     val output = document.form.body.statements
         .filterIsInstance<io.trugraph.formscript.ast.OutputStatement>()
@@ -238,7 +236,7 @@ fun buildFormModel(document: Document): FormModel {
         version = document.form.version,
         profile = document.form.metadata.firstOrNull { it.first == "profile" }?.second ?: "core-2026.1",
         strict = literalBoolean(attributeExpression(document.form.body, "strict")) == true,
-        entities = withChildren,
+        entities = entities,
         byKey = byKey,
         states = states,
         statesByName = states.associateBy { it.name },

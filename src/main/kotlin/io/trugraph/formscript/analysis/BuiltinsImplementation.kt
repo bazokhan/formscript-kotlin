@@ -1,6 +1,7 @@
 package io.trugraph.formscript.analysis
 
 import io.trugraph.formscript.runtime.Value
+import io.trugraph.formscript.runtime.dominantAbsence
 import io.trugraph.formscript.runtime.isAbsent
 import io.trugraph.formscript.runtime.isEmptyValue
 import io.trugraph.formscript.runtime.isError
@@ -45,8 +46,39 @@ object BuiltinsImplementation {
 
     val NOT_IMPLEMENTED = emptySet<String>()
 
+    /**
+     * The builtins that handle absence themselves (Spec-6.28).
+     *
+     * Every other builtin is strict (Spec-6.8): an error operand wins, and an absent
+     * operand yields absence rather than an error.
+     */
+    private val ABSENCE_AWARE = setOf(
+        "isEmpty",
+        "isUnknown",
+        "isInapplicable",
+        "isAbsent",
+        "isKnown",
+        "typeOf",
+        "coalesce",
+        "ifNull",
+        "iif",
+        "orDefault",
+        "filledFields",
+        "isActive",
+        "shadow",
+        "isOverridden",
+        "count",
+        "t",
+        "formatDate",
+        "formatMoney",
+    )
+
     fun call(name: String, arguments: List<Value>, context: BuiltinContext = BuiltinContext()): Value {
         if (name in NOT_IMPLEMENTED) return Value.Failure
+        if (name !in ABSENCE_AWARE) {
+            val absent = dominantAbsence(arguments)
+            if (absent != null) return absent
+        }
         return when (name) {
             "isEmpty" -> presence(arguments[0]) { isEmptyValue(it) }
             "isKnown" -> presence(arguments[0]) { !isAbsent(it) }

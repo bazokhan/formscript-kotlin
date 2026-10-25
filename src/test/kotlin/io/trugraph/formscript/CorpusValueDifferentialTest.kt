@@ -31,24 +31,9 @@ class CorpusValueDifferentialTest {
      * list, and the test fails when a form that is *not* on the list starts to
      * disagree, so a difference can never appear quietly.
      */
-    private val KNOWN_EMPTY_RUN = setOf(
-    )
+    private val KNOWN_EMPTY_RUN = emptySet<String>()
 
-    private val KNOWN_FILLED_RUN = setOf(
-        "enketo-collections",
-        "enketo-exclude-non-relevant-cascade-across-repeats",
-        "enketo-nested-repeat-count",
-        "enketo-nested-repeat-v5",
-        "enketo-nested-repeats-itemset",
-        "enketo-nested-repeats-nasty",
-        "enketo-nested_repeats_triple",
-        "enketo-repeat-count-nested-2",
-        "enketo-repeat-count-nested-3",
-        "enketo-repeat-count-relative-nested",
-        "enketo-va_who_v1_5_3",
-        "r4-questionnaire-ussg-fht",
-        "r5-questionnaire-child-rel-demo",
-    )
+    private val KNOWN_FILLED_RUN = emptySet<String>()
 
     @Test
     fun `every converted form produces the same output document as the first implementation`() {
@@ -69,6 +54,7 @@ class CorpusValueDifferentialTest {
             val difference = compare(document.id, "the empty run", result.output, document.output, result.diagnostics)
             if (difference != null) failures[document.id] = difference
         }
+        failures.forEach { (id, difference) -> println("DIFF empty $difference") }
         assertNoNewDifferences("the empty run", failures.keys, KNOWN_EMPTY_RUN)
     }
 
@@ -107,6 +93,7 @@ class CorpusValueDifferentialTest {
             val difference = compare(document.id, "the filled run", result.output, filled.output, result.diagnostics)
             if (difference != null) failures[document.id] = difference
         }
+        failures.forEach { (id, difference) -> println("DIFF filled $difference") }
         assertNoNewDifferences("the filled run", failures.keys, KNOWN_FILLED_RUN)
     }
 
@@ -153,7 +140,58 @@ class CorpusValueDifferentialTest {
         val actualJson = Json.Obj(actual.entries.associate { (key, value) -> key to jsonOf(value) })
         val expectedJson = Json.Obj(expected)
         if (actualJson == expectedJson) return null
-        return "$id: in $run this runtime produces ${actualJson}, the first implementation $expectedJson$notes"
+        val differences = differences(actualJson, expectedJson)
+        val shown = differences.joinToString("; ") { (path, mine, theirs) ->
+            "$path: this runtime has ${mine.toText()}, the first implementation ${theirs.toText()}"
+        }
+        return "$id: in $run ${differences.size} entries differ: $shown$notes"
+    }
+
+    /**
+     * The leaves at which two output documents differ, and the values they hold there.
+     *
+     * The comparison is by path, and it walks into arrays and objects, so a difference
+     * is reported as a difference of one leaf rather than as two documents.
+     */
+    private fun differences(actual: Json, expected: Json, path: String = ""): List<Triple<String, Json, Json>> {
+        if (actual == expected) return emptyList()
+        if (actual is Json.Arr && expected is Json.Arr) {
+            val found = mutableListOf<Triple<String, Json, Json>>()
+            for (index in 0 until maxOf(actual.items.size, expected.items.size)) {
+                val mine = actual.items.getOrNull(index) ?: Json.Null
+                val theirs = expected.items.getOrNull(index) ?: Json.Null
+                found += differences(mine, theirs, "$path[$index]")
+            }
+            return found
+        }
+        if (actual is Json.Obj && expected is Json.Obj) {
+            val found = mutableListOf<Triple<String, Json, Json>>()
+            for (key in (actual.entries.keys + expected.entries.keys).sorted()) {
+                val mine = actual.entries[key]
+                val theirs = expected.entries[key]
+                if (mine == null || theirs == null) {
+                    found += Triple(
+                        if (path.isEmpty()) key else "$path.$key",
+                        mine ?: Json.Null,
+                        theirs ?: Json.Null,
+                    )
+                    continue
+                }
+                found += differences(mine, theirs, if (path.isEmpty()) key else "$path.$key")
+            }
+            return found
+        }
+        return listOf(Triple(path.ifEmpty { "<document>" }, actual, expected))
+    }
+
+    /** The value in a short form. */
+    private fun Json.toText(): String = when (this) {
+        is Json.Null -> "null"
+        is Json.Str -> "\"$value\""
+        is Json.Flag -> value.toString()
+        is Json.Num -> text
+        is Json.Arr -> "[${items.size} items]"
+        is Json.Obj -> "{${entries.size} entries}"
     }
 
     private fun describe(output: Map<String, Any?>?): String =

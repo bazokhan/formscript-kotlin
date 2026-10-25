@@ -30,7 +30,7 @@ object Calendar {
 
     /** The canonical text of an instant: a date, or a datetime in UTC. */
     fun textOf(instant: Instant, datetime: Boolean): String = if (datetime) {
-        DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss'Z'").withZone(ZoneOffset.UTC).format(instant)
+        instantText(instant)
     } else {
         DateTimeFormatter.ofPattern("yyyy-MM-dd").withZone(ZoneOffset.UTC).format(instant)
     }

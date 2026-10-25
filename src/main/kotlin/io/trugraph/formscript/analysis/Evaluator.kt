@@ -81,7 +81,9 @@ class Evaluator(
         is Literal.NullValue -> Value.Unknown
         is Literal.InapplicableValue -> Value.Inapplicable
         is Literal.Span -> Value.Span(literal.text)
-        is Literal.Moment -> Value.Moment(literal.text, literal.datetime)
+        // A date or datetime literal is its own source text (Spec-4.46); only a
+        // computed moment is an instant.
+        is Literal.Moment -> Value.Text(literal.text)
         is Literal.Size -> Value.Failure
     }
 
@@ -276,17 +278,36 @@ class Evaluator(
         logical(operator, evaluate(leftExpression), evaluate(rightExpression))
 
     private fun logical(operator: String, left: Value, right: Value): Value {
-        val decisive = if (operator == "and") {
-            listOf(Value.Flag(false), Value.Flag(true))
-        } else {
-            listOf(Value.Flag(true), Value.Flag(false))
+        val a = truthOf(left)
+        val b = truthOf(right)
+        if (operator == "and") {
+            // `false` wins over everything, then the error, then the absences.
+            if (a == Value.Flag(false) || b == Value.Flag(false)) return Value.Flag(false)
+            if (a === Value.Failure || b === Value.Failure) return Value.Failure
+            val absence = dominantAbsence(listOf(a, b))
+            if (absence != null) return absence
+            return Value.Flag(true)
         }
-        for (candidate in decisive) {
-            if (left == candidate || right == candidate) return candidate
-        }
-        val absence = dominantAbsence(listOf(left, right))
+        // `true` wins over everything, then the error, then the absences.
+        if (a == Value.Flag(true) || b == Value.Flag(true)) return Value.Flag(true)
+        if (a === Value.Failure || b === Value.Failure) return Value.Failure
+        val absence = dominantAbsence(listOf(a, b))
         if (absence != null) return absence
-        return if (operator == "and") Value.Flag(true) else Value.Flag(false)
+        return Value.Flag(false)
+    }
+
+    /**
+     * The truth of a value (Spec-6.12).
+     *
+     * Only a boolean is a truth: a value that is not a boolean is the error value, so
+     * that a stray operand is not silently read as `false`.
+     */
+    private fun truthOf(value: Value): Value = when (value) {
+        is Value.Flag -> value
+        Value.Unknown -> Value.Unknown
+        Value.Inapplicable -> Value.Inapplicable
+        Value.Failure -> Value.Failure
+        else -> Value.Failure
     }
 
     /** `a ?? b` (Spec-6.11). */
