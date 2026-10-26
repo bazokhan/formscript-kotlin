@@ -1,6 +1,6 @@
 {
   "description": "Expected values read out of the specification, for a sample of the corpus. The expected values were written from the specification before any implementation was run, so a runtime that satisfies them satisfies the specification and not merely the first implementation. Each run names the statements that give its expected value. The corpus fixtures beside this one are the differential: they carry the first implementation's answers, and this file carries the specification's.",
-  "specRevision": 22,
+  "specRevision": 23,
   "documents": [
     {
       "id": "enketo-number-input-widgets",
