@@ -12,27 +12,60 @@
         {
           "name": "nothing answered",
           "assignments": [],
-          "output": { "int": null, "decimal": null },
+          "output": {
+            "int": null,
+            "decimal": null
+          },
           "rule": "Spec-4.35: an applicable field whose content is empty is an explicit JSON null."
         },
         {
           "name": "both answered",
           "assignments": [
-            { "path": ["int"], "value": "42" },
-            { "path": ["decimal"], "value": "42" }
+            {
+              "path": [
+                "int"
+              ],
+              "value": "42"
+            },
+            {
+              "path": [
+                "decimal"
+              ],
+              "value": "42"
+            }
           ],
-          "output": { "int": "42", "decimal": "42" },
+          "output": {
+            "int": "42",
+            "decimal": "42"
+          },
           "rule": "Spec-4.36: a number is a JSON string carrying the canonical decimal form."
         },
         {
           "name": "one answered",
-          "assignments": [{ "path": ["int"], "value": "42" }],
-          "output": { "int": "42", "decimal": null },
+          "assignments": [
+            {
+              "path": [
+                "int"
+              ],
+              "value": "42"
+            }
+          ],
+          "output": {
+            "int": "42",
+            "decimal": null
+          },
           "rule": "Spec-4.35 and Spec-4.36 together: the answered field is the canonical string, the unanswered one an explicit null."
         },
         {
           "name": "an answer the type refuses",
-          "assignments": [{ "path": ["int"], "value": "abc" }],
+          "assignments": [
+            {
+              "path": [
+                "int"
+              ],
+              "value": "abc"
+            }
+          ],
           "output": null,
           "rule": "Spec-4.35: a field whose content is unparsed blocks submission and never reaches an output document."
         }
@@ -48,13 +81,24 @@
         {
           "name": "nothing chosen",
           "assignments": [],
-          "output": { "a": null },
+          "output": {
+            "a": null
+          },
           "rule": "Spec-4.35: an applicable choice whose content is empty is an explicit JSON null."
         },
         {
           "name": "the first key chosen",
-          "assignments": [{ "path": ["a"], "value": "0" }],
-          "output": { "a": "0" },
+          "assignments": [
+            {
+              "path": [
+                "a"
+              ],
+              "value": "0"
+            }
+          ],
+          "output": {
+            "a": "0"
+          },
           "rule": "Spec-7.13, Spec-4.24 and Spec-4.34: a choice is a field whose type is an enum, its value is one of the enum's option keys, and the output entry declares the field's own type."
         }
       ]
@@ -69,29 +113,94 @@
         {
           "name": "no elements",
           "assignments": [],
-          "output": { "rep.rep_2": [] },
+          "output": {
+            "rep.rep_2": []
+          },
           "rule": "Spec-4.45: a repeat with no elements projects an empty array."
         },
         {
           "name": "two elements, the date not asked",
-          "repeats": [{ "path": ["rep", "rep_2"], "count": 2 }],
+          "repeats": [
+            {
+              "path": [
+                "rep",
+                "rep_2"
+              ],
+              "count": 2
+            }
+          ],
           "assignments": [],
-          "output": { "rep.rep_2": [{ "a": null }, { "a": null }] },
+          "output": {
+            "rep.rep_2": [
+              {
+                "a": null
+              },
+              {
+                "a": null
+              }
+            ]
+          },
           "rule": "Spec-4.45 and Spec-9.12: the date's guard is read in the element it is written in, and it is not exactly true there, so the member is inapplicable and omitted, while the text field is applicable and empty and so is an explicit null."
         },
         {
           "name": "two elements, the date asked",
-          "repeats": [{ "path": ["rep", "rep_2"], "count": 2 }],
+          "repeats": [
+            {
+              "path": [
+                "rep",
+                "rep_2"
+              ],
+              "count": 2
+            }
+          ],
           "assignments": [
-            { "path": ["rep", "rep_2", "0", "a"], "value": "x" },
-            { "path": ["rep", "rep_2", "0", "b"], "value": "2024-01-01" },
-            { "path": ["rep", "rep_2", "1", "a"], "value": "x" },
-            { "path": ["rep", "rep_2", "1", "b"], "value": "2024-01-01" }
+            {
+              "path": [
+                "rep",
+                "rep_2",
+                "0",
+                "a"
+              ],
+              "value": "x"
+            },
+            {
+              "path": [
+                "rep",
+                "rep_2",
+                "0",
+                "b"
+              ],
+              "value": "2024-01-01"
+            },
+            {
+              "path": [
+                "rep",
+                "rep_2",
+                "1",
+                "a"
+              ],
+              "value": "x"
+            },
+            {
+              "path": [
+                "rep",
+                "rep_2",
+                "1",
+                "b"
+              ],
+              "value": "2024-01-01"
+            }
           ],
           "output": {
             "rep.rep_2": [
-              { "a": "x", "b": "2024-01-01" },
-              { "a": "x", "b": "2024-01-01" }
+              {
+                "a": "x",
+                "b": "2024-01-01"
+              },
+              {
+                "a": "x",
+                "b": "2024-01-01"
+              }
             ]
           },
           "rule": "Spec-4.45 and Spec-4.46: a repeat projects its elements as JSON objects, and a date that was entered as text is serialised as that text."
@@ -108,14 +217,213 @@
         {
           "name": "nothing answered",
           "assignments": [],
-          "output": { "f_1": null },
+          "output": {
+            "f_1": null
+          },
           "rule": "Spec-4.35: an applicable field whose content is empty is an explicit JSON null."
         },
         {
           "name": "answered true",
-          "assignments": [{ "path": ["f_1"], "value": true }],
-          "output": { "f_1": true },
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": true
+            }
+          ],
+          "output": {
+            "f_1": true
+          },
           "rule": "Spec-4.33 and Spec-4.36: the output projects the field's own value, and Spec-4.36 gives a wire form of its own to a number alone, so a boolean is carried as a JSON boolean."
+        }
+      ]
+    },
+    {
+      "id": "enketo-setvalue-triggered-by-calc",
+      "corpus": "xforms",
+      "path": "corpus/forms/xforms/enketo-setvalue-triggered-by-calc.forms",
+      "sha256": "f3efc46d06ccb510bea10bda4e54c18adbf2034f150127b1d33323e74efd27dd",
+      "source": "// title: triggered-by-calc\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-triggered-by-calc.xml\n// converted-from: XForms\n\nform enketo_setvalue_triggered_by_calc version = \"1.0\", title = \"triggered-by-calc\" {\n  text {\n    \"a\": \"Enter\"\n    \"a_copy\": \"Copy:\"\n    \"triggered\": \"Triggered:\"\n  }\n  field a {\n    type = string\n    label = t(\"a\")\n  }\n  field a_copy {\n    type = string\n    label = t(\"a_copy\")\n    value = a\n  }\n  field triggered {\n    type = string\n    label = t(\"triggered\")\n    readonly = true\n  }\n  output {\n    a: string\n    a_copy: string\n    triggered: string\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "output": {
+            "a": null,
+            "a_copy": null,
+            "triggered": null
+          },
+          "rule": "Spec-4.35: an applicable field whose content is empty is an explicit JSON null; Spec-7.4 makes the derived field empty as well, because it reads a field that is empty."
+        },
+        {
+          "name": "the source answered",
+          "assignments": [
+            {
+              "path": [
+                "a"
+              ],
+              "value": "hello"
+            }
+          ],
+          "output": {
+            "a": "hello",
+            "a_copy": "hello",
+            "triggered": null
+          },
+          "rule": "Spec-7.4: a derived field is recomputed whenever a referenced value changes, so the copy carries the value that was just entered; the third field was not answered, so Spec-4.35 makes it an explicit null."
+        }
+      ]
+    },
+    {
+      "id": "enketo-repeat-relevant-select1",
+      "corpus": "xforms",
+      "path": "corpus/forms/xforms/enketo-repeat-relevant-select1.forms",
+      "sha256": "2a120a1d430565b8e3bfee1cacc32541599b56495b210bcf85f9d6fc1f20e1b0",
+      "source": "// title: Enketo_tests\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-relevant-select1.xml\n// converted-from: XForms\n\nform enketo_repeat_relevant_select1 version = \"1.0\", title = \"Enketo_tests\" {\n  text {\n    \"details\": \"Details\"\n    \"details.details_2.fruits\": \"Fruits\"\n    \"details.details_2.location\": \"Location\"\n  }\n  group details {\n    label = t(\"details\")\n    repeat details_2 {\n      field fruits {\n        type = enum(\"mango\" = \"mango\", \"pear\" = \"pear\", \"banana\" = \"banana\", \"passion\" = \"passion\")\n        label = t(\"details.details_2.fruits\")\n        required = true\n      }\n      field location {\n        type = enum(\"nairobi\" = \"nairobi\", \"kisumu\" = \"kisumu\", \"kisii\" = \"kisii\", \"kakamega\" = \"kakamega\")\n        label = t(\"details.details_2.location\")\n        when = fruits == \"mango\"\n        required = true\n      }\n    }\n  }\n  field uuid {\n    type = string\n    value = \"65b585404b4c47cc921d142d219c5368\"\n  }\n  output {\n    details.details_2: array\n    uuid: string\n  }\n}\n",
+      "runs": [
+        {
+          "name": "no elements",
+          "assignments": [],
+          "output": {
+            "details.details_2": [],
+            "uuid": "65b585404b4c47cc921d142d219c5368"
+          },
+          "rule": "Spec-4.45: a repeat with no elements projects an empty array; Spec-7.14: a group contributes a data level, so the path of the repeat is details.details_2."
+        },
+        {
+          "name": "one element, the required field unanswered",
+          "repeats": [
+            {
+              "path": [
+                "details",
+                "details_2"
+              ],
+              "count": 1
+            }
+          ],
+          "assignments": [],
+          "output": {
+            "details.details_2": [
+              {
+                "fruits": null
+              }
+            ],
+            "uuid": "65b585404b4c47cc921d142d219c5368"
+          },
+          "rule": "Spec-4.35: an applicable field whose content is empty is an explicit JSON null, and only a field whose content is unparsed or failed keeps the form from having an output document; Spec-5.2: an input field that was never answered is empty, not failed, so the output document exists even though Spec-10.13 says the form is not submittable."
+        },
+        {
+          "name": "one element, the guard false",
+          "repeats": [
+            {
+              "path": [
+                "details",
+                "details_2"
+              ],
+              "count": 1
+            }
+          ],
+          "assignments": [
+            {
+              "path": [
+                "details",
+                "details_2",
+                "0",
+                "fruits"
+              ],
+              "value": "pear"
+            }
+          ],
+          "output": {
+            "details.details_2": [
+              {
+                "fruits": "pear"
+              }
+            ],
+            "uuid": "65b585404b4c47cc921d142d219c5368"
+          },
+          "rule": "Spec-4.35: an inapplicable field is omitted; Spec-9.12: the guard of the location is read in the element it is written in, so with pear chosen the location is not asked."
+        },
+        {
+          "name": "one element, the guard true, both answered",
+          "repeats": [
+            {
+              "path": [
+                "details",
+                "details_2"
+              ],
+              "count": 1
+            }
+          ],
+          "assignments": [
+            {
+              "path": [
+                "details",
+                "details_2",
+                "0",
+                "fruits"
+              ],
+              "value": "mango"
+            },
+            {
+              "path": [
+                "details",
+                "details_2",
+                "0",
+                "location"
+              ],
+              "value": "nairobi"
+            }
+          ],
+          "output": {
+            "details.details_2": [
+              {
+                "fruits": "mango",
+                "location": "nairobi"
+              }
+            ],
+            "uuid": "65b585404b4c47cc921d142d219c5368"
+          },
+          "rule": "Spec-4.45: a repeat projects its elements as JSON objects whose members are the repeat's children; Spec-9.12: the guard is read in the element it is written in, so with mango chosen the location is asked."
+        }
+      ]
+    },
+    {
+      "id": "enketo-repeat-calc",
+      "corpus": "xforms",
+      "path": "corpus/forms/xforms/enketo-repeat-calc.forms",
+      "sha256": "fc3a60c5cf2d14132d162391ba9ff87445c40301e16d0e967e811ea629d52d25",
+      "source": "// title: Count() and Sum() demo\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-calc.xml\n// converted-from: XForms\n\nform enketo_repeat_calc version = \"1.0\", title = \"Count() and Sum() demo\" {\n  text {\n    \"rep.rep_2.num\": \"Enter a number\"\n  }\n  group rep {\n    repeat rep_2 {\n      field num {\n        type = integer\n        label = t(\"rep.rep_2.num\")\n        value = 1 + 1\n      }\n    }\n  }\n  output {\n    rep.rep_2: array\n  }\n}\n",
+      "runs": [
+        {
+          "name": "no elements",
+          "assignments": [],
+          "output": {
+            "rep.rep_2": []
+          },
+          "rule": "Spec-4.45: a repeat with no elements projects an empty array."
+        },
+        {
+          "name": "one element",
+          "repeats": [
+            {
+              "path": [
+                "rep",
+                "rep_2"
+              ],
+              "count": 1
+            }
+          ],
+          "assignments": [],
+          "output": {
+            "rep.rep_2": [
+              {
+                "num": "2"
+              }
+            ]
+          },
+          "rule": "Spec-7.4: the derived field takes the value of the expression it declares; Spec-4.36: an integer is carried as the canonical decimal form, as a JSON string."
         }
       ]
     }
