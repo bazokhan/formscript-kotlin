@@ -13,6 +13,7 @@ import io.trugraph.formscript.ast.MatchStatement
 import io.trugraph.formscript.ast.ObjectType
 import io.trugraph.formscript.ast.OptionsAttribute
 import io.trugraph.formscript.ast.OutputStatement
+import io.trugraph.formscript.ast.ParameterStatement
 import io.trugraph.formscript.ast.ReferenceExpression
 import io.trugraph.formscript.ast.RelationStatement
 import io.trugraph.formscript.ast.ScalarType
@@ -100,6 +101,10 @@ class DocumentAnalyzer {
                             constraint.guard?.let { checkExpression(it, scope) }
                         }
                     }
+                    is ParameterStatement -> diagnostics += Diagnostic(
+                        "E-REF-09",
+                        "this document declares parameters and has not been composed",
+                    )
                     is RelationStatement -> for (equation in statement.equations) {
                         checkExpression(equation.value, scope)
                     }

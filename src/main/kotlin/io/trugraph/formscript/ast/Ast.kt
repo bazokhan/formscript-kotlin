@@ -10,7 +10,15 @@ data class Document(val topLevel: List<TopLevel>, val form: FormDefinition) : No
 
 sealed interface TopLevel : Node
 
-data class IncludeDirective(val path: String, val alias: String?) : TopLevel
+data class IncludeDirective(
+    val path: String,
+    val alias: String?,
+    /** The values supplied to the module's parameters (Spec-4.56). */
+    val arguments: List<ParameterValue> = emptyList(),
+) : TopLevel
+
+/** One value supplied to a module's parameter (Spec-4.56). */
+data class ParameterValue(val name: String, val value: Expression) : Node
 
 data class ImportDirective(val path: String, val alias: String) : TopLevel
 
@@ -56,6 +64,9 @@ data class RelationStatement(
 ) : Statement
 
 data class DirectiveStatement(val directive: TopLevel) : Statement
+
+/** A parameter of the document that declares it (Spec-4.54). */
+data class ParameterStatement(val name: String, val value: Expression?) : Statement
 
 sealed interface Body : Node
 

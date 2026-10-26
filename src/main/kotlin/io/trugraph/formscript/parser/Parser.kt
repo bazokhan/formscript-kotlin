@@ -48,7 +48,24 @@ class Parser(private val tokens: List<Token>) {
             advance()
             alias = expectName("an alias")
         }
-        return IncludeDirective(path, alias)
+        return IncludeDirective(path, alias, parseParameterValues())
+    }
+
+    /** The values an include supplies to the module's parameters (Spec-4.56). */
+    private fun parseParameterValues(): List<ParameterValue> {
+        if (!current.isWord("with") || peek(1).type != TokenType.LBRACE) return emptyList()
+        advance()
+        expect(TokenType.LBRACE, "`{`")
+        val values = mutableListOf<ParameterValue>()
+        while (!at(TokenType.RBRACE)) {
+            if (atEof()) fail("E-SYN-02", "a block that is never closed")
+            val name = expectName("a parameter name")
+            expect(TokenType.EQUALS, "`=`")
+            values += ParameterValue(name, parseExpression())
+            consumeSeparator()
+        }
+        expect(TokenType.RBRACE, "`}`")
+        return values
     }
 
     private fun parseImport(): TopLevel {
@@ -81,17 +98,17 @@ class Parser(private val tokens: List<Token>) {
             expect(TokenType.EQUALS, "`=`")
             metadata += key to expectString("a form metadata value")
         }
-        return FormDefinition(name, version, metadata, parseBlock())
+        return FormDefinition(name, version, metadata, parseBlock(true))
     }
 
     // ---------------------------------------------------------------- blocks
 
-    private fun parseBlock(): Block {
+    private fun parseBlock(allowParameters: Boolean = false): Block {
         expect(TokenType.LBRACE, "`{`")
         val statements = mutableListOf<Statement>()
         while (!at(TokenType.RBRACE)) {
             if (atEof()) fail("E-SYN-02", "a block that is never closed")
-            statements += parseStatement()
+            statements += parseStatement(allowParameters)
             consumeSeparator()
         }
         expect(TokenType.RBRACE, "`}`")
@@ -105,9 +122,16 @@ class Parser(private val tokens: List<Token>) {
         }
     }
 
-    private fun parseStatement(): Statement {
+    private fun parseStatement(allowParameters: Boolean = false): Statement {
         val token = current
         return when {
+            token.isWord("param") && peek(1).isName() -> {
+                if (!allowParameters) {
+                    fail("E-SYN-09", "a parameter declaration must be at the top level of the form body")
+                }
+                parseParameter()
+            }
+
             token.isWord("type") && peek(1).type == TokenType.EQUALS -> {
                 advance()
                 expect(TokenType.EQUALS, "`=`")
@@ -136,6 +160,15 @@ class Parser(private val tokens: List<Token>) {
             token.isName() && BLOCK_KINDS.containsKey(token.text) -> parseBlockDefinition()
             else -> fail("E-SYN-01", "a statement")
         }
+    }
+
+    /** A parameter of the document that declares it (Spec-4.54). */
+    private fun parseParameter(): Statement {
+        advance()
+        val name = expectName("a parameter name")
+        if (!at(TokenType.EQUALS)) return ParameterStatement(name, null)
+        advance()
+        return ParameterStatement(name, parseExpression())
     }
 
     private fun parseBlockDefinition(): Statement {

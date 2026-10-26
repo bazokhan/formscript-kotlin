@@ -1,32 +1,32 @@
 {
   "description": "The fixtures a second implementation is judged by, and the revision of the specification they were taken from. A second implementation pins this revision; when the specification moves on, the pin has to move with it.",
-  "specRevision": 21,
-  "specSha256": "47eecf0b7c000fd841c10b13f1bfaecfa6302e1e265a17535290d832a4dc171f",
+  "specRevision": 22,
+  "specSha256": "0b40a4687949746f708a48acd82dcabc7a02db1e2bd2c88887469b4e7e4c6c08",
   "files": [
     {
       "path": "fixtures/conformance.json",
       "bytes": 28330,
-      "sha256": "6f29703c716106ec28adf611020d01febbd7f129b5f5a4e96f5f817e8d717b92"
+      "sha256": "ac461b8b85c78af1eaf5db28f0fabb67081c0de196e893412b9d0f651093cc99"
     },
     {
       "path": "fixtures/corpus-forms.json",
       "bytes": 1940663,
-      "sha256": "d13895ed259d2b00382f31b17c7839059eceb1016bb7fb9a3faceffc404be040"
+      "sha256": "d944ec840f6618d7c58fee691abe9b44f09f26b4b886fd48c02225dce33bfca6"
     },
     {
       "path": "fixtures/corpus.json",
       "bytes": 3469546,
-      "sha256": "0165ec3c61f8bdff70492cdff3979075228cf7c0d0cc11ff67552d7025755e82"
+      "sha256": "fde9292517c5aa6274f96c97d2b115503935a00dcd12b54f01973a80e2534875"
     },
     {
       "path": "fixtures/includes.json",
-      "bytes": 3378,
-      "sha256": "1eb9b2237b1b567003ffa40bd3a6e659965eecc2a575202c0c49da9815526730"
+      "bytes": 7238,
+      "sha256": "2188d505111e890ee781b3c48676332f38021c681a1e47e1e54b8adcecf0fd2d"
     },
     {
       "path": "fixtures/spec-oracle.json",
       "bytes": 17578,
-      "sha256": "2dadd8710652d99ed7b86754f68ddbc8ef591f57157d2bf3fb6d3a0c57d775f0"
+      "sha256": "5f9c252731e13d2e38167e7cbdccc246ed3cac4064286de3f935fe5a7576dcd0"
     }
   ]
 }

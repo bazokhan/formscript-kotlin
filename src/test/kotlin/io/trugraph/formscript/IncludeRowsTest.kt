@@ -92,6 +92,36 @@ class IncludeRowsTest {
         }
 
         val expected = case.json ?: ""
-        return Triple(expected == output.toString(), expected, output.toString())
+        val expectedTree = normalize(JsonReader.parse(expected))
+        val actual = outputDocument(output)
+        return Triple(
+            expectedTree == actual,
+            expected,
+            if (expectedTree == actual) expected else actual.toString(),
+        )
     }
+}
+
+/** The output document as the JSON model, so it can be compared with a fixture. */
+private fun outputDocument(output: Map<String, Any?>): Json =
+    Json.Obj(output.mapValues { (_, value) -> jsonValue(value) })
+
+private fun jsonValue(value: Any?): Json = when (value) {
+    null -> Json.Null
+    is String -> Json.Str(value)
+    is Boolean -> Json.Flag(value)
+    is java.math.BigDecimal -> Json.Num(value.stripTrailingZeros().toPlainString())
+    is Int -> Json.Num(value.toString())
+    is Long -> Json.Num(value.toString())
+    is List<*> -> Json.Arr(value.map { jsonValue(it) })
+    is Map<*, *> -> Json.Obj(value.entries.associate { (key, entry) -> key.toString() to jsonValue(entry) })
+    else -> Json.Str(value.toString())
+}
+
+/** Numbers are compared by value, so 1.50 and 1.5 are the same number. */
+private fun normalize(tree: Json): Json = when (tree) {
+    is Json.Obj -> Json.Obj(tree.entries.mapValues { (_, value) -> normalize(value) })
+    is Json.Arr -> Json.Arr(tree.items.map { normalize(it) })
+    is Json.Num -> Json.Num(java.math.BigDecimal(tree.text).stripTrailingZeros().toPlainString())
+    else -> tree
 }

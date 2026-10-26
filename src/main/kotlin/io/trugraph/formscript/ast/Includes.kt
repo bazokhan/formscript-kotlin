@@ -60,10 +60,16 @@ object Includes {
         val diagnostics = mutableListOf<IncludeDiagnostic>()
         val edges = mutableListOf<IncludeEdge>()
         val stack = mutableListOf(path)
-        val merged = expandDocument(document, path, resolver, diagnostics, edges, stack)
+        val merged = expandDocument(document, path, resolver, diagnostics, edges, stack, emptyMap())
         return IncludeResolution(merged, diagnostics, edges)
     }
 
+    /**
+     * Resolves the document's parameters, then expands the includes it writes.
+     *
+     * The parameters are resolved first (Spec-4.58), so a value supplied to an
+     * included document is a literal by the time that document reads it.
+     */
     private fun expandDocument(
         document: Document,
         path: String,
@@ -71,14 +77,86 @@ object Includes {
         diagnostics: MutableList<IncludeDiagnostic>,
         edges: MutableList<IncludeEdge>,
         stack: MutableList<String>,
+        supplied: Map<String, Expression>,
     ): Document {
+        val parameters = Parameters.collect(document.form)
+        val names = Parameters.names(document)
+        val values = mutableMapOf<String, Expression>()
+
+        for (parameter in parameters.values) {
+            val suppliedValue = supplied[parameter.name]
+
+            if (suppliedValue == null) {
+                val declared = parameter.value
+                if (declared == null) {
+                    diagnostics.add(
+                        IncludeDiagnostic(
+                            "E-REF-06",
+                            "the parameter '${parameter.name}' has no value",
+                            parameter.name,
+                        ),
+                    )
+                    continue
+                }
+                if (!Parameters.isParameterValue(declared)) {
+                    diagnostics.add(
+                        IncludeDiagnostic(
+                            "E-REF-08",
+                            "the value of the parameter '${parameter.name}' is not a literal",
+                            parameter.name,
+                        ),
+                    )
+                    continue
+                }
+            }
+
+            if (names.contains(parameter.name)) {
+                diagnostics.add(
+                    IncludeDiagnostic(
+                        "E-REF-07",
+                        "'${parameter.name}' is the name of a parameter and of another declaration",
+                        parameter.name,
+                    ),
+                )
+                continue
+            }
+
+            values[parameter.name] = suppliedValue ?: parameter.value!!
+        }
+
         val leading = document.topLevel.filterIsInstance<IncludeDirective>()
+            .map { directive -> substituteDirective(directive, values) }
             .flatMap { expand(it, path, resolver, diagnostics, edges, stack, emptyList()) }
-        val body = expandBlock(document.form.body, path, resolver, diagnostics, edges, stack, emptyList())
+
+        val body = expandBlock(
+            Block(Parameters.substitute(document.form.body.statements, values)),
+            path,
+            resolver,
+            diagnostics,
+            edges,
+            stack,
+            emptyList(),
+        )
+
         return document.copy(
             topLevel = document.topLevel.filter { it !is IncludeDirective },
             form = document.form.copy(body = body),
         )
+    }
+
+    /** Rewrites the values an include supplies (Spec-4.58). */
+    private fun substituteDirective(
+        directive: IncludeDirective,
+        values: Map<String, Expression>,
+    ): IncludeDirective = directive.copy(
+        arguments = directive.arguments.map { argument ->
+            argument.copy(value = substituteValue(argument.value, values))
+        },
+    )
+
+    private fun substituteValue(expression: Expression, values: Map<String, Expression>): Expression {
+        val name = (expression as? ReferenceExpression)?.path?.singleOrNull()
+        return if (name != null) values[name] ?: expression else expression
     }
 
     /**
@@ -217,9 +295,35 @@ object Includes {
             return emptyList()
         }
 
+        val parameters = Parameters.collect(included.form)
+        val supplied = mutableMapOf<String, Expression>()
+        for (argument in directive.arguments) {
+            if (!parameters.containsKey(argument.name)) {
+                diagnostics.add(
+                    IncludeDiagnostic(
+                        "E-REF-05",
+                        "the module declares no parameter named '${argument.name}'",
+                        argument.name,
+                    ),
+                )
+                continue
+            }
+            if (!Parameters.isParameterValue(argument.value)) {
+                diagnostics.add(
+                    IncludeDiagnostic(
+                        "E-REF-08",
+                        "the value of the parameter '${argument.name}' is not a literal",
+                        argument.name,
+                    ),
+                )
+                continue
+            }
+            supplied[argument.name] = argument.value
+        }
+
         stack.add(target)
         edges.add(IncludeEdge(from, target, prefix, directive.alias))
-        val expanded = expandDocument(included, target, resolver, diagnostics, edges, stack)
+        val expanded = expandDocument(included, target, resolver, diagnostics, edges, stack, supplied)
         stack.removeAt(stack.size - 1)
 
         val ordered = mutableListOf<Statement>()

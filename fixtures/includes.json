@@ -1,6 +1,6 @@
 {
   "description": "The §18.7 rows of the FormScript specification: the cases that need more than one document, with the documents each of them names and what the implementation has to do with them.",
-  "specRevision": 21,
+  "specRevision": 22,
   "cases": [
     {
       "name": "plain",
@@ -87,6 +87,83 @@
       "files": {
         "not-mergeable/address.forms": "form address version = \"1.0\" {\n  field street { type = string }\n  output { street: string }\n}\n",
         "not-mergeable/main.forms": "form loan version = \"1.0\" {\n  include \"./address.forms\"\n}\n"
+      }
+    },
+    {
+      "name": "parameterized",
+      "expectation": {
+        "kind": "output-document",
+        "json": "{\"street\":\"Main Street\"}"
+      },
+      "files": {
+        "parameterized/address.forms": "form address version = \"1.0\" {\n  param street_default = \"Main Street\"\n\n  field street {\n    type    = string\n    default = street_default\n  }\n}\n",
+        "parameterized/main.forms": "form loan version = \"1.0\" {\n  include \"./address.forms\"\n\n  output { street: string }\n}\n"
+      }
+    },
+    {
+      "name": "parameterized-supplied",
+      "expectation": {
+        "kind": "output-document",
+        "json": "{\"street\":\"High Street\"}"
+      },
+      "files": {
+        "parameterized-supplied/address.forms": "form address version = \"1.0\" {\n  param street_default = \"Main Street\"\n\n  field street {\n    type    = string\n    default = street_default\n  }\n}\n",
+        "parameterized-supplied/main.forms": "form loan version = \"1.0\" {\n  include \"./address.forms\" with { street_default = \"High Street\" }\n\n  output { street: string }\n}\n"
+      }
+    },
+    {
+      "name": "parameterized-twice",
+      "expectation": {
+        "kind": "output-document",
+        "json": "{\"applicant.street\":\"Applicant Street\",\"employer.street\":\"Employer Street\"}"
+      },
+      "files": {
+        "parameterized-twice/address.forms": "form address version = \"1.0\" {\n  param street_default = \"Main Street\"\n\n  field street {\n    type    = string\n    default = street_default\n  }\n}\n",
+        "parameterized-twice/main.forms": "form loan version = \"1.0\" {\n  include \"./address.forms\" as applicant with { street_default = \"Applicant Street\" }\n  include \"./address.forms\" as employer with { street_default = \"Employer Street\" }\n\n  output { applicant.street: string, employer.street: string }\n}\n"
+      }
+    },
+    {
+      "name": "parameter-unknown",
+      "expectation": {
+        "kind": "rejected",
+        "code": "E-REF-05"
+      },
+      "files": {
+        "parameter-unknown/address.forms": "form address version = \"1.0\" {\n  param street_default = \"Main Street\"\n\n  field street {\n    type    = string\n    default = street_default\n  }\n}\n",
+        "parameter-unknown/main.forms": "form loan version = \"1.0\" {\n  include \"./address.forms\" with { street_label = \"High Street\" }\n}\n"
+      }
+    },
+    {
+      "name": "parameter-no-value",
+      "expectation": {
+        "kind": "rejected",
+        "code": "E-REF-06"
+      },
+      "files": {
+        "parameter-no-value/address.forms": "form address version = \"1.0\" {\n  param street_default\n\n  field street {\n    type    = string\n    default = street_default\n  }\n}\n",
+        "parameter-no-value/main.forms": "form loan version = \"1.0\" {\n  include \"./address.forms\"\n}\n"
+      }
+    },
+    {
+      "name": "parameter-not-literal",
+      "expectation": {
+        "kind": "rejected",
+        "code": "E-REF-08"
+      },
+      "files": {
+        "parameter-not-literal/address.forms": "form address version = \"1.0\" {\n  param street_default = \"Main Street\"\n\n  field street {\n    type    = string\n    default = street_default\n  }\n}\n",
+        "parameter-not-literal/main.forms": "form loan version = \"1.0\" {\n  field street { type = string }\n\n  include \"./address.forms\" with { street_default = street }\n}\n"
+      }
+    },
+    {
+      "name": "parameter-name-clash",
+      "expectation": {
+        "kind": "rejected",
+        "code": "E-REF-07"
+      },
+      "files": {
+        "parameter-name-clash/address.forms": "form address version = \"1.0\" {\n  param street = \"Main Street\"\n\n  field street {\n    type    = string\n    default = street\n  }\n}\n",
+        "parameter-name-clash/main.forms": "form loan version = \"1.0\" {\n  include \"./address.forms\"\n}\n"
       }
     }
   ]
