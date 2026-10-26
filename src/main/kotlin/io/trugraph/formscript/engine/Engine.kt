@@ -70,7 +70,7 @@ data class TransactionResult(
     val violations: List<Violation> = emptyList(),
     /** The failures that may be shown to the user (Spec-10.4). */
     val displayable: List<Violation> = emptyList(),
-    /** The constraints whose guard was undetermined (Spec-5.12). */
+    /** The constraints that could not be judged (Spec-5.12, Spec-10.33). */
     val deferred: List<Violation> = emptyList(),
     /** The judgement of the form (Spec-10.13). */
     val validity: FormValidationResult? = null,
@@ -619,6 +619,8 @@ class Engine(
         for (entity in model.entities) {
             if (entity.kind != EntityKind.FIELD && entity.kind != EntityKind.CHOICE) continue
             val count = instanceCount(entity)
+            // Spec-10.30: the keys the field's choice set permits.
+            val choiceSet = choiceSetFor(entity).options.map { it.key }
             for (index in 0 until count) {
                 val runtime = state.get(entity.key, index)
                 val path = instanceAddress(entity, index)
@@ -634,6 +636,7 @@ class Engine(
                         },
                         value = readValue(entity, index),
                         constraints = entity.constraints,
+                        choiceSet = choiceSet,
                     ),
                     validationEnvironment(entity, index),
                 )

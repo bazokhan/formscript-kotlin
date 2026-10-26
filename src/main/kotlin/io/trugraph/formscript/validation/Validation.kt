@@ -66,6 +66,8 @@ data class FieldValidationInput(
     /** The value the field holds, as an expression sees it. */
     val value: Value,
     val constraints: List<Validation>,
+    /** The keys the field's choice set permits (Spec-10.30); empty when it has none. */
+    val choiceSet: List<String> = emptyList(),
 )
 
 /** The judgement of one field. */
@@ -73,7 +75,7 @@ data class FieldValidationResult(
     val validity: Validity,
     /** Every binding constraint that failed, not just the first (Spec-10.5). */
     val violations: List<Violation>,
-    /** Constraints whose guard was undetermined (Spec-5.12). */
+    /** The constraints that could not be judged (Spec-5.12, Spec-10.33). */
     val deferred: List<Violation>,
     /** Whether a violation may be shown yet (Spec-10.4). */
     val mayShow: Boolean,
@@ -146,6 +148,18 @@ fun evaluateField(
     val deferred = mutableListOf<Violation>()
     var error = false
 
+    // Spec-10.30: the choice set constrains the value. Spec-10.32: it is
+    // vacuous over a field that holds nothing.
+    if (input.choiceSet.isNotEmpty() && !isVacuous(input)) {
+        val permitted = input.value is Value.Text && input.choiceSet.contains(input.value.value)
+        if (permitted) {
+            outcomes += PASSED
+        } else {
+            outcomes += FAILED
+            violations += choiceSetFinding(input)
+        }
+    }
+
     for (spec in input.constraints) {
         val guard = guardOf(spec.constraint)
         val guardOutcome = if (guard == null) {
@@ -208,7 +222,7 @@ fun evaluateField(
 private fun deferredViolation(spec: Validation, path: List<String>): Violation = Violation(
     code = "E-VAL-05",
     severity = spec.severity,
-    message = "the constraint could not be judged, because its guard was undetermined",
+    message = "constraint deferred: it could not be judged",
     messageKey = "validation.constraint.deferred",
     kind = spec.constraint.name(),
     path = path,
@@ -221,6 +235,16 @@ private fun typeFinding(input: FieldValidationInput): Violation = Violation(
     message = "the value does not fit the declared type",
     messageKey = "validation.type",
     kind = "type",
+    path = input.path,
+)
+
+/** The choice set of Spec-10.30: the value is not among the field's options. */
+private fun choiceSetFinding(input: FieldValidationInput): Violation = Violation(
+    code = "E-VAL-02",
+    severity = "error",
+    message = "the value is not one of the options",
+    messageKey = "validation.choice",
+    kind = "membership",
     path = input.path,
 )
 
@@ -466,6 +490,8 @@ private fun checkEquality(
 ): CheckOutcome {
     val other = environment.read(path)
     if (isError(other)) return CheckOutcome.Error
+    // Spec-10.33: a comparison with an absent value is absent, and cannot be judged.
+    if (isAbsent(input.value) || isAbsent(other)) return CheckOutcome.Deferred
 
     val equal = valuesEqual(input.value, other)
     val failed = if (name == "equal") !equal else equal
@@ -486,6 +512,8 @@ private fun checkCross(
 ): CheckOutcome {
     val other = environment.read(path)
     if (isError(other)) return CheckOutcome.Error
+    // Spec-10.33: a comparison with an absent value is absent, and cannot be judged.
+    if (isAbsent(input.value) || isAbsent(other)) return CheckOutcome.Deferred
 
     if (valuesEqual(input.value, other)) return CheckOutcome.Pass
     return CheckOutcome.Fail(

@@ -1,6 +1,6 @@
 {
   "description": "Every converted questionnaire in the corpus, with the output document this implementation produces for it, and the filled run that gives every field a value. Two implementations that disagree here disagree about the language.",
-  "specRevision": 24,
+  "specRevision": 25,
   "documents": [
     {
       "corpus": "fhir",
@@ -52496,70 +52496,70 @@
               "select_one_widgets",
               "select_one_widget"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "select_one_widgets",
               "select_one_minimal_widget"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "select_one_widgets",
               "select_one_autoadvance_widget"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "select_one_widgets",
               "select_one_autocomplete_widget"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "select_one_widgets",
               "grid_widget_columns_pack"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "select_one_widgets",
               "grid_widget_columns"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "select_one_widgets",
               "grid_widget_columns2"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "select_one_widgets",
               "grid_widget_columns_no_buttons"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "select_one_widgets",
               "select_one_image_map"
             ],
-            "value": "example"
+            "value": "head"
           },
           {
             "path": [
               "select_one_widgets",
               "likert_widget"
             ],
-            "value": "example"
+            "value": "strongly_disagree"
           },
           {
             "path": [
@@ -52587,21 +52587,21 @@
               "table_list_test",
               "table_list_test_label"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
               "table_list_test",
               "table_list_1"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
               "table_list_test",
               "list_widget"
             ],
-            "value": "example"
+            "value": "yes"
           }
         ],
         "output": {
@@ -52650,16 +52650,16 @@
           "geopoint_widgets.geotrace_widget": "example",
           "geopoint_widgets.geoshape_widget": "example",
           "geopoint_widgets.osm_building": "example",
-          "select_one_widgets.select_one_widget": "example",
-          "select_one_widgets.select_one_minimal_widget": "example",
-          "select_one_widgets.select_one_autoadvance_widget": "example",
-          "select_one_widgets.select_one_autocomplete_widget": "example",
-          "select_one_widgets.grid_widget_columns_pack": "example",
-          "select_one_widgets.grid_widget_columns": "example",
-          "select_one_widgets.grid_widget_columns2": "example",
-          "select_one_widgets.grid_widget_columns_no_buttons": "example",
-          "select_one_widgets.select_one_image_map": "example",
-          "select_one_widgets.likert_widget": "example",
+          "select_one_widgets.select_one_widget": "a",
+          "select_one_widgets.select_one_minimal_widget": "a",
+          "select_one_widgets.select_one_autoadvance_widget": "a",
+          "select_one_widgets.select_one_autocomplete_widget": "a",
+          "select_one_widgets.grid_widget_columns_pack": "a",
+          "select_one_widgets.grid_widget_columns": "a",
+          "select_one_widgets.grid_widget_columns2": "a",
+          "select_one_widgets.grid_widget_columns_no_buttons": "a",
+          "select_one_widgets.select_one_image_map": "head",
+          "select_one_widgets.likert_widget": "strongly_disagree",
           "select_one_widgets.map_widget": "example",
           "select_one_widgets.select_one_final_note": "example",
           "select_multi_widgets.select_multi_widget": null,
@@ -52671,11 +52671,11 @@
           "select_multi_widgets.select_multi_minimal_widget": null,
           "select_multi_widgets.select_multi_image_map": null,
           "select_multi_widgets.select_multiple_final_note": "example",
-          "table_list_test.table_list_test_label": "example",
+          "table_list_test.table_list_test_label": "yes",
           "table_list_test.table_list_test_label_2": null,
-          "table_list_test.table_list_1": "example",
+          "table_list_test.table_list_1": "yes",
           "table_list_test.table_list_2": null,
-          "table_list_test.list_widget": "example",
+          "table_list_test.list_widget": "yes",
           "table_list_test.list_multi_widget": null
         },
         "validity": {
@@ -53504,7 +53504,7 @@
             "path": [
               "Pick_one"
             ],
-            "value": "example"
+            "value": "option_1"
           },
           {
             "path": [
@@ -53520,7 +53520,7 @@
           }
         ],
         "output": {
-          "Pick_one": "example",
+          "Pick_one": "option_1",
           "Type_something": "example",
           "Enter_a_number": "42"
         },
@@ -54375,7 +54375,7 @@
             "path": [
               "state"
             ],
-            "value": "example"
+            "value": "washington"
           },
           {
             "path": [
@@ -54391,7 +54391,7 @@
           }
         ],
         "output": {
-          "state": "example",
+          "state": "washington",
           "county": "example",
           "city": "example"
         },
@@ -57341,11 +57341,11 @@
             "path": [
               "satis_global"
             ],
-            "value": "example"
+            "value": "1"
           }
         ],
         "output": {
-          "satis_global": "example"
+          "satis_global": "1"
         },
         "validity": {
           "valid": true,
@@ -58443,7 +58443,7 @@
             "path": [
               "question"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
@@ -58453,7 +58453,7 @@
           }
         ],
         "output": {
-          "question": "example",
+          "question": "a",
           "questionname": "example"
         },
         "validity": {
@@ -58924,11 +58924,11 @@
             "path": [
               "something"
             ],
-            "value": "example"
+            "value": "safe-path"
           }
         ],
         "output": {
-          "something": "example"
+          "something": "safe-path"
         },
         "validity": {
           "valid": true,
@@ -60828,7 +60828,7 @@
               "group1",
               "country"
             ],
-            "value": "example"
+            "value": "nl"
           },
           {
             "path": [
@@ -60849,7 +60849,7 @@
               "group2",
               "country2"
             ],
-            "value": "example"
+            "value": "nl"
           },
           {
             "path": [
@@ -60870,7 +60870,7 @@
               "group3",
               "country3"
             ],
-            "value": "example"
+            "value": "nl"
           },
           {
             "path": [
@@ -60891,7 +60891,7 @@
               "group4",
               "country4"
             ],
-            "value": "example"
+            "value": "nl"
           },
           {
             "path": [
@@ -60909,16 +60909,16 @@
           }
         ],
         "output": {
-          "group1.country": "example",
+          "group1.country": "nl",
           "group1.city": "example",
           "group1.neighborhood": "example",
-          "group2.country2": "example",
+          "group2.country2": "nl",
           "group2.city2": "example",
           "group2.neighborhood2": "example",
-          "group3.country3": "example",
+          "group3.country3": "nl",
           "group3.city3": "example",
           "group3.neighborhood3": "example",
-          "group4.country4": "example",
+          "group4.country4": "nl",
           "group4.city4": "example",
           "group4.neighborhood4": "example"
         },
@@ -61468,12 +61468,12 @@
             "path": [
               "select_name"
             ],
-            "value": "example"
+            "value": "mr"
           }
         ],
         "output": {
           "name": "example",
-          "select_name": "example"
+          "select_name": "mr"
         },
         "validity": {
           "valid": true,
@@ -66323,7 +66323,7 @@
               "0",
               "sel"
             ],
-            "value": "example"
+            "value": "fair"
           },
           {
             "path": [
@@ -66332,16 +66332,16 @@
               "1",
               "sel"
             ],
-            "value": "example"
+            "value": "fair"
           }
         ],
         "output": {
           "rep.rep_2": [
             {
-              "sel": "example"
+              "sel": "fair"
             },
             {
-              "sel": "example"
+              "sel": "fair"
             }
           ]
         },
@@ -67197,11 +67197,11 @@
             "path": [
               "one"
             ],
-            "value": "example"
+            "value": "1"
           }
         ],
         "output": {
-          "one": "example"
+          "one": "1"
         },
         "validity": {
           "valid": true,
@@ -67248,11 +67248,11 @@
             "path": [
               "one"
             ],
-            "value": "example"
+            "value": "1"
           }
         ],
         "output": {
-          "one": "example"
+          "one": "1"
         },
         "validity": {
           "valid": true,
@@ -68907,11 +68907,11 @@
             "path": [
               "something"
             ],
-            "value": "example"
+            "value": "safe-path"
           }
         ],
         "output": {
-          "something": "example"
+          "something": "safe-path"
         },
         "validity": {
           "valid": true,
@@ -91184,7 +91184,7 @@
             "path": [
               "skip_to_end"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -91240,14 +91240,14 @@
               "everything",
               "autocomplete_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
               "everything",
               "autocomplete_chars_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -91294,7 +91294,7 @@
               "labeled_select_group",
               "label_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -91305,7 +91305,7 @@
               "labeled_select_group",
               "label_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -91316,7 +91316,7 @@
               "labeled_select_group",
               "list_nolabel_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -91327,7 +91327,7 @@
               "labeled_select_group",
               "list_nolabel_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -91338,7 +91338,7 @@
               "name",
               "reserved_name_for_field_list_labels_25"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -91349,7 +91349,7 @@
               "name",
               "reserved_name_for_field_list_labels_25"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -91360,7 +91360,7 @@
               "name",
               "table_list_question"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -91371,7 +91371,7 @@
               "name",
               "table_list_question"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -91381,7 +91381,7 @@
               "0",
               "compact_test"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
@@ -91391,7 +91391,7 @@
               "1",
               "compact_test"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
@@ -91401,7 +91401,7 @@
               "0",
               "compact_2_test"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
@@ -91411,7 +91411,7 @@
               "1",
               "compact_2_test"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
@@ -91572,74 +91572,11 @@
           }
         ],
         "output": {
-          "skip_to_end": "example",
-          "everything.my_name": "example",
-          "everything.invalid_variable": "example",
-          "everything.address": "example",
-          "everything.number_label": "example",
-          "everything.text_image_audio_video_test": "example",
-          "everything.display_image_test": "example",
-          "everything.autocomplete_test": "example",
-          "everything.autocomplete_chars_test": "example",
-          "everything.a_integer": "42",
-          "everything.a_decimal": "42",
-          "everything.repeat_test.repeat_test_2": [
-            {
-              "group_test": {
-                "required_text": "example",
-                "select_multiple_test": []
-              },
-              "labeled_select_group": {
-                "label_test": "example",
-                "list_nolabel_test": "example"
-              },
-              "name": {
-                "reserved_name_for_field_list_labels_25": "example",
-                "table_list_question": "example"
-              },
-              "compact_test": "example",
-              "compact_2_test": "example"
-            },
-            {
-              "group_test": {
-                "required_text": "example",
-                "select_multiple_test": []
-              },
-              "labeled_select_group": {
-                "label_test": "example",
-                "list_nolabel_test": "example"
-              },
-              "name": {
-                "reserved_name_for_field_list_labels_25": "example",
-                "table_list_question": "example"
-              },
-              "compact_test": "example",
-              "compact_2_test": "example"
-            }
-          ],
-          "everything.date_test": "2026-01-01",
-          "everything.time_test": "example",
-          "everything.datetime_test": "2026-01-01T00:00:00Z",
-          "everything.geopoint_test": "example",
-          "everything.barcode_test": "example",
-          "everything.image_test": "example",
-          "everything.audio_test": "example",
-          "everything.video_test": "example",
-          "everything.note_test": "example",
-          "everything.calculate_test_output": "example",
-          "everything.start_test_output": "example",
-          "everything.end_test_output": "example",
-          "everything.today_test_output": "example",
-          "everything.deviceid_test_output": "example",
-          "everything.uri_deviceid_test_output": "example",
-          "everything.simserial_test_output": "example",
-          "everything.phonenumber_test_output": "example",
-          "everything._1": "example",
-          "everything.FALSE": "example",
+          "skip_to_end": "yes",
           "launch": "42",
           "repeat_test_count": "2",
           "calculate_test": "4",
-          "instanceName": "example"
+          "instanceName": null
         },
         "validity": {
           "valid": true,
@@ -91658,7 +91595,7 @@
                 "everything",
                 "my_name"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91666,7 +91603,7 @@
                 "everything",
                 "invalid_variable"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91674,7 +91611,7 @@
                 "everything",
                 "address"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91690,7 +91627,7 @@
                 "everything",
                 "number_label"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91698,7 +91635,7 @@
                 "everything",
                 "text_image_audio_video_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91706,7 +91643,7 @@
                 "everything",
                 "display_image_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91714,7 +91651,7 @@
                 "everything",
                 "autocomplete_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91722,7 +91659,7 @@
                 "everything",
                 "autocomplete_chars_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91730,7 +91667,7 @@
                 "everything",
                 "a_integer"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91738,7 +91675,7 @@
                 "everything",
                 "a_decimal"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91750,7 +91687,7 @@
                 "group_test",
                 "required_text"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91774,7 +91711,7 @@
                 "group_test",
                 "select_multiple_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91798,7 +91735,7 @@
                 "labeled_select_group",
                 "label_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91822,7 +91759,7 @@
                 "labeled_select_group",
                 "list_nolabel_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91846,7 +91783,7 @@
                 "name",
                 "reserved_name_for_field_list_labels_25"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91870,7 +91807,7 @@
                 "name",
                 "table_list_question"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91893,7 +91830,7 @@
                 "0",
                 "compact_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91915,7 +91852,7 @@
                 "0",
                 "compact_2_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91934,7 +91871,7 @@
                 "everything",
                 "date_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91942,7 +91879,7 @@
                 "everything",
                 "time_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91950,7 +91887,7 @@
                 "everything",
                 "datetime_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91958,7 +91895,7 @@
                 "everything",
                 "geopoint_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91966,7 +91903,7 @@
                 "everything",
                 "barcode_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91974,7 +91911,7 @@
                 "everything",
                 "image_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91982,7 +91919,7 @@
                 "everything",
                 "audio_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91990,7 +91927,7 @@
                 "everything",
                 "video_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -91998,7 +91935,7 @@
                 "everything",
                 "note_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92006,7 +91943,7 @@
                 "everything",
                 "calculate_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92014,7 +91951,7 @@
                 "everything",
                 "start_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92022,7 +91959,7 @@
                 "everything",
                 "end_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92030,7 +91967,7 @@
                 "everything",
                 "today_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92038,7 +91975,7 @@
                 "everything",
                 "deviceid_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92046,7 +91983,7 @@
                 "everything",
                 "uri_deviceid_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92054,7 +91991,7 @@
                 "everything",
                 "simserial_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92062,7 +91999,7 @@
                 "everything",
                 "phonenumber_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92070,7 +92007,7 @@
                 "everything",
                 "_1"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92078,7 +92015,7 @@
                 "everything",
                 "FALSE"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92474,7 +92411,7 @@
             "path": [
               "skip_to_end"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -92528,14 +92465,14 @@
               "group",
               "autocomplete_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
               "group",
               "autocomplete_chars_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -92565,7 +92502,7 @@
               "group_3",
               "label_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -92573,7 +92510,7 @@
               "group_3",
               "list_nolabel_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -92581,7 +92518,7 @@
               "group_4",
               "reserved_name_for_field_list_labels_25"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -92589,21 +92526,21 @@
               "group_4",
               "table_list_question"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
               "group",
               "compact_test"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "group",
               "compact_2_test"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
@@ -92758,47 +92695,10 @@
           }
         ],
         "output": {
-          "skip_to_end": "example",
+          "skip_to_end": "yes",
           "number_label": "example",
-          "group.my_name": "example",
-          "group.invalid_variable": "example",
-          "group.address": "example",
-          "group.text_image_audio_video_test": "example",
-          "group.display_image_test": "example",
-          "group.autocomplete_test": "example",
-          "group.autocomplete_chars_test": "example",
-          "group.a_integer": "42",
-          "group.a_decimal": "42",
-          "group.group_2.required_text": "example",
-          "group.group_2.select_multiple_test": null,
-          "group.group_3.label_test": "example",
-          "group.group_3.list_nolabel_test": "example",
-          "group.group_4.reserved_name_for_field_list_labels_25": "example",
-          "group.group_4.table_list_question": "example",
-          "group.compact_test": "example",
-          "group.compact_2_test": "example",
-          "group.date_test": "2026-01-01",
-          "group.time_test": "example",
-          "group.datetime_test": "2026-01-01T00:00:00Z",
-          "group.geopoint_test": "example",
-          "group.barcode_test": "example",
-          "group.image_test": "example",
-          "group.audio_test": "example",
-          "group.video_test": "example",
-          "group.note_test": "example",
-          "group.calculate_test_output": "example",
-          "group.start_test_output": "example",
-          "group.end_test_output": "example",
-          "group.today_test_output": "example",
-          "group.deviceid_test_output": "example",
-          "group.uri_deviceid_test_output": "example",
-          "group.simserial_test_output": "example",
-          "group.phonenumber_test_output": "example",
-          "group._1": "example",
-          "group.FALSE": "example",
           "launch": "42",
-          "calculate_test": "4",
-          "instanceName": "example"
+          "instanceName": null
         },
         "validity": {
           "valid": true,
@@ -92831,7 +92731,7 @@
                 "group",
                 "my_name"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92839,7 +92739,7 @@
                 "group",
                 "invalid_variable"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92847,7 +92747,7 @@
                 "group",
                 "address"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92855,7 +92755,7 @@
                 "group",
                 "text_image_audio_video_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92863,7 +92763,7 @@
                 "group",
                 "display_image_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92871,7 +92771,7 @@
                 "group",
                 "autocomplete_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92879,7 +92779,7 @@
                 "group",
                 "autocomplete_chars_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92887,7 +92787,7 @@
                 "group",
                 "a_integer"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92895,7 +92795,7 @@
                 "group",
                 "a_decimal"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92904,7 +92804,7 @@
                 "group_2",
                 "required_text"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92913,7 +92813,7 @@
                 "group_2",
                 "select_multiple_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92922,7 +92822,7 @@
                 "group_3",
                 "label_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92931,7 +92831,7 @@
                 "group_3",
                 "list_nolabel_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92940,7 +92840,7 @@
                 "group_4",
                 "reserved_name_for_field_list_labels_25"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92949,7 +92849,7 @@
                 "group_4",
                 "table_list_question"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92957,7 +92857,7 @@
                 "group",
                 "compact_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92965,7 +92865,7 @@
                 "group",
                 "compact_2_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92973,7 +92873,7 @@
                 "group",
                 "date_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92981,7 +92881,7 @@
                 "group",
                 "time_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92989,7 +92889,7 @@
                 "group",
                 "datetime_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92997,7 +92897,7 @@
                 "group",
                 "geopoint_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93005,7 +92905,7 @@
                 "group",
                 "barcode_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93013,7 +92913,7 @@
                 "group",
                 "image_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93021,7 +92921,7 @@
                 "group",
                 "audio_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93029,7 +92929,7 @@
                 "group",
                 "video_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93037,7 +92937,7 @@
                 "group",
                 "note_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93045,7 +92945,7 @@
                 "group",
                 "calculate_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93053,7 +92953,7 @@
                 "group",
                 "start_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93061,7 +92961,7 @@
                 "group",
                 "end_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93069,7 +92969,7 @@
                 "group",
                 "today_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93077,7 +92977,7 @@
                 "group",
                 "deviceid_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93085,7 +92985,7 @@
                 "group",
                 "uri_deviceid_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93093,7 +92993,7 @@
                 "group",
                 "simserial_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93101,7 +93001,7 @@
                 "group",
                 "phonenumber_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93109,7 +93009,7 @@
                 "group",
                 "_1"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93117,7 +93017,7 @@
                 "group",
                 "FALSE"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93131,7 +93031,7 @@
               "path": [
                 "calculate_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -93189,7 +93089,7 @@
             "path": [
               "fav_color"
             ],
-            "value": "example"
+            "value": "red"
           },
           {
             "path": [
@@ -93205,7 +93105,7 @@
           }
         ],
         "output": {
-          "fav_color": "example",
+          "fav_color": "red",
           "fav_pastel": "example"
         },
         "validity": {
@@ -93366,7 +93266,7 @@
               "0",
               "table_list_3"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -93375,7 +93275,7 @@
               "1",
               "table_list_3"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -93384,7 +93284,7 @@
               "0",
               "table_list_4"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -93393,7 +93293,7 @@
               "1",
               "table_list_4"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -93412,12 +93312,12 @@
           "generated_note_name_2": "example",
           "repeat_test.repeat_test_2": [
             {
-              "table_list_3": "example",
-              "table_list_4": "example"
+              "table_list_3": "yes",
+              "table_list_4": "yes"
             },
             {
-              "table_list_3": "example",
-              "table_list_4": "example"
+              "table_list_3": "yes",
+              "table_list_4": "yes"
             }
           ],
           "generated_note_name_8": "example",
@@ -93891,7 +93791,7 @@
             "path": [
               "my_select1"
             ],
-            "value": "example"
+            "value": "1"
           },
           {
             "path": [
@@ -93951,46 +93851,46 @@
             "path": [
               "spinner"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "selectadvance"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "grid_test"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "grid_test_audio"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
               "table_list_test",
               "table_list_test_label"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
               "table_list_test",
               "table_list_1"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
               "table_list_test",
               "table_list_2"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -94004,21 +93904,21 @@
               "table_list_test2",
               "reserved_name_for_field_list_labels_30"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
               "table_list_test2",
               "table_list_3"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
               "table_list_test2",
               "table_list_4"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -94035,7 +93935,7 @@
           "my_date": "2026-01-01",
           "my_time": "example",
           "my_select": null,
-          "my_select1": "example",
+          "my_select1": "1",
           "my_output": "example",
           "my_geopoint": "example",
           "my_barcode": "example",
@@ -94045,18 +93945,18 @@
           "numberAsString": "example",
           "locationMap": "example",
           "dateTime": "2026-01-01T00:00:00Z",
-          "spinner": "example",
+          "spinner": "a",
           "spinner_all": null,
-          "selectadvance": "example",
-          "grid_test": "example",
-          "grid_test_audio": "example",
-          "table_list_test.table_list_test_label": "example",
-          "table_list_test.table_list_1": "example",
-          "table_list_test.table_list_2": "example",
+          "selectadvance": "a",
+          "grid_test": "a",
+          "grid_test_audio": "a",
+          "table_list_test.table_list_test_label": "yes",
+          "table_list_test.table_list_1": "yes",
+          "table_list_test.table_list_2": "yes",
           "table_list_test2.generated_table_list_label_29": "example",
-          "table_list_test2.reserved_name_for_field_list_labels_30": "example",
-          "table_list_test2.table_list_3": "example",
-          "table_list_test2.table_list_4": "example",
+          "table_list_test2.reserved_name_for_field_list_labels_30": "yes",
+          "table_list_test2.table_list_3": "yes",
+          "table_list_test2.table_list_4": "yes",
           "happy_sad_table_2.happy_sad_second_method": null,
           "happy_sad_table_2.happy_sad_brian2": null,
           "happy_sad_table_2.happy_sad_michael2": null,
@@ -94638,7 +94538,7 @@
             "path": [
               "skip_to_end"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -94694,14 +94594,14 @@
               "everything",
               "autocomplete_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
               "everything",
               "autocomplete_chars_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -94748,7 +94648,7 @@
               "labeled_select_group",
               "label_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -94759,7 +94659,7 @@
               "labeled_select_group",
               "label_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -94770,7 +94670,7 @@
               "labeled_select_group",
               "list_nolabel_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -94781,7 +94681,7 @@
               "labeled_select_group",
               "list_nolabel_test"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -94792,7 +94692,7 @@
               "name",
               "reserved_name_for_field_list_labels_25"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -94803,7 +94703,7 @@
               "name",
               "reserved_name_for_field_list_labels_25"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -94814,7 +94714,7 @@
               "name",
               "table_list_question"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -94825,7 +94725,7 @@
               "name",
               "table_list_question"
             ],
-            "value": "example"
+            "value": "yes"
           },
           {
             "path": [
@@ -94835,7 +94735,7 @@
               "0",
               "compact_test"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
@@ -94845,7 +94745,7 @@
               "1",
               "compact_test"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
@@ -94855,7 +94755,7 @@
               "0",
               "compact_2_test"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
@@ -94865,7 +94765,7 @@
               "1",
               "compact_2_test"
             ],
-            "value": "example"
+            "value": "a"
           },
           {
             "path": [
@@ -95019,73 +94919,11 @@
           }
         ],
         "output": {
-          "skip_to_end": "example",
-          "everything.my_name": "example",
-          "everything.invalid_variable": "example",
-          "everything.address": "example",
-          "everything.number_label": "example",
-          "everything.text_image_audio_video_test": "example",
-          "everything.display_image_test": "example",
-          "everything.autocomplete_test": "example",
-          "everything.autocomplete_chars_test": "example",
-          "everything.a_integer": "42",
-          "everything.a_decimal": "42",
-          "everything.repeat_test.repeat_test_2": [
-            {
-              "group_test": {
-                "required_text": "example",
-                "select_multiple_test": []
-              },
-              "labeled_select_group": {
-                "label_test": "example",
-                "list_nolabel_test": "example"
-              },
-              "name": {
-                "reserved_name_for_field_list_labels_25": "example",
-                "table_list_question": "example"
-              },
-              "compact_test": "example",
-              "compact_2_test": "example"
-            },
-            {
-              "group_test": {
-                "required_text": "example",
-                "select_multiple_test": []
-              },
-              "labeled_select_group": {
-                "label_test": "example",
-                "list_nolabel_test": "example"
-              },
-              "name": {
-                "reserved_name_for_field_list_labels_25": "example",
-                "table_list_question": "example"
-              },
-              "compact_test": "example",
-              "compact_2_test": "example"
-            }
-          ],
-          "everything.date_test": "2026-01-01",
-          "everything.time_test": "example",
-          "everything.datetime_test": "2026-01-01T00:00:00Z",
-          "everything.geopoint_test": "example",
-          "everything.barcode_test": "example",
-          "everything.image_test": "example",
-          "everything.audio_test": "example",
-          "everything.video_test": "example",
-          "everything.note_test": "example",
-          "everything.calculate_test_output": "example",
-          "everything.start_test_output": "example",
-          "everything.end_test_output": "example",
-          "everything.today_test_output": "example",
-          "everything.deviceid_test_output": "example",
-          "everything.uri_deviceid_test_output": "example",
-          "everything.phonenumber_test_output": "example",
-          "everything._1": "example",
-          "everything.FALSE": "example",
+          "skip_to_end": "yes",
           "launch": "42",
           "repeat_test_count": "2",
           "calculate_test": "4",
-          "instanceName": "example"
+          "instanceName": null
         },
         "validity": {
           "valid": true,
@@ -95104,7 +94942,7 @@
                 "everything",
                 "my_name"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95112,7 +94950,7 @@
                 "everything",
                 "invalid_variable"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95120,7 +94958,7 @@
                 "everything",
                 "address"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95136,7 +94974,7 @@
                 "everything",
                 "number_label"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95144,7 +94982,7 @@
                 "everything",
                 "text_image_audio_video_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95152,7 +94990,7 @@
                 "everything",
                 "display_image_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95160,7 +94998,7 @@
                 "everything",
                 "autocomplete_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95168,7 +95006,7 @@
                 "everything",
                 "autocomplete_chars_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95176,7 +95014,7 @@
                 "everything",
                 "a_integer"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95184,7 +95022,7 @@
                 "everything",
                 "a_decimal"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95196,7 +95034,7 @@
                 "group_test",
                 "required_text"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95220,7 +95058,7 @@
                 "group_test",
                 "select_multiple_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95244,7 +95082,7 @@
                 "labeled_select_group",
                 "label_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95268,7 +95106,7 @@
                 "labeled_select_group",
                 "list_nolabel_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95292,7 +95130,7 @@
                 "name",
                 "reserved_name_for_field_list_labels_25"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95316,7 +95154,7 @@
                 "name",
                 "table_list_question"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95339,7 +95177,7 @@
                 "0",
                 "compact_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95361,7 +95199,7 @@
                 "0",
                 "compact_2_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95380,7 +95218,7 @@
                 "everything",
                 "date_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95388,7 +95226,7 @@
                 "everything",
                 "time_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95396,7 +95234,7 @@
                 "everything",
                 "datetime_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95404,7 +95242,7 @@
                 "everything",
                 "geopoint_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95412,7 +95250,7 @@
                 "everything",
                 "barcode_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95420,7 +95258,7 @@
                 "everything",
                 "image_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95428,7 +95266,7 @@
                 "everything",
                 "audio_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95436,7 +95274,7 @@
                 "everything",
                 "video_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95444,7 +95282,7 @@
                 "everything",
                 "note_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95452,7 +95290,7 @@
                 "everything",
                 "calculate_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95460,7 +95298,7 @@
                 "everything",
                 "start_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95468,7 +95306,7 @@
                 "everything",
                 "end_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95476,7 +95314,7 @@
                 "everything",
                 "today_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95484,7 +95322,7 @@
                 "everything",
                 "deviceid_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95492,7 +95330,7 @@
                 "everything",
                 "uri_deviceid_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95500,7 +95338,7 @@
                 "everything",
                 "phonenumber_test_output"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95508,7 +95346,7 @@
                 "everything",
                 "_1"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95516,7 +95354,7 @@
                 "everything",
                 "FALSE"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {

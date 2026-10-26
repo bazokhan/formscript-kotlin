@@ -363,6 +363,46 @@ class EngineTest {
     }
 
     @Test
+    fun `the choice set constrains the value`() {
+        val source = """
+            form demo version = "1.0" {
+              field country { type = string, options = ["nl" = "Netherlands", "usa" = "United States"] }
+            }
+        """
+        val engine = engineOf(source)
+        engine.applyInput(listOf(assignment(listOf("country"), Value.Text("de"))))
+        assertEquals(listOf("E-VAL-02"), engine.validity().violations.map { it.code })
+        assertEquals(listOf(listOf("country")), engine.validity().invalidFields)
+    }
+
+    @Test
+    fun `a value among the option keys passes the choice set`() {
+        val source = """
+            form demo version = "1.0" {
+              field country { type = string, options = ["nl" = "Netherlands", "usa" = "United States"] }
+            }
+        """
+        val engine = engineOf(source)
+        engine.applyInput(listOf(assignment(listOf("country"), Value.Text("nl"))))
+        assertTrue(engine.validity().violations.isEmpty())
+        assertTrue(engine.validity().valid)
+    }
+
+    @Test
+    fun `a cross-field constraint over an absent value is deferred`() {
+        val source = """
+            form demo version = "1.0" {
+              field country { type = string }
+              field confirm { type = string, validate { equal = country } }
+            }
+        """
+        val engine = engineOf(source)
+        engine.applyInput(listOf(assignment(listOf("country"), Value.Text("nl"))))
+        assertEquals(listOf(listOf("confirm")), engine.validity().pendingFields)
+        assertTrue(engine.validity().deferred.any { it.code == "E-VAL-05" })
+    }
+
+    @Test
     fun `a violation is shown only after the field is touched`() {
         val engine = engineOf(SIMPLE)
         val result = engine.applyInput(listOf(assignment(listOf("name"), text("Ada"))))

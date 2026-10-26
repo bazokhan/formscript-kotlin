@@ -1,6 +1,6 @@
 {
-  "description": "Expected values read out of the specification, for a sample of the corpus. The expected values were written from the specification before any implementation was run, so a runtime that satisfies them satisfies the specification and not merely the first implementation. Each run names the statements that give its expected value. The corpus fixtures beside this one are the differential: they carry the first implementation's answers, and this file carries the specification's.",
-  "specRevision": 24,
+  "description": "Expected values read out of the specification, for a sample of the corpus and for the specification's own examples. The expected values were written from the specification before any implementation was run, so a runtime that satisfies them satisfies the specification and not merely the first implementation. Each run names the statements that give its expected value. The corpus fixtures beside this one are the differential: they carry the first implementation's answers, and this file carries the specification's.",
+  "specRevision": 25,
   "documents": [
     {
       "id": "enketo-number-input-widgets",
@@ -1194,6 +1194,356 @@
             "page2.text1": "hello"
           },
           "rule": "Spec-7.14: the output entry names the group own path, and the group contributes a data level; Spec-4.35: the field that was not answered is an explicit JSON null."
+        }
+      ]
+    },
+    {
+      "id": "constraints",
+      "corpus": "examples",
+      "path": "examples/constraints.forms",
+      "sha256": "995e3cb5836cdff9c4c7a429905383c4b62d501042af54a47e1f25a286a693d7",
+      "source": "// title: Choice set, cross-field and vacuity\n// source: written for the specification oracle\n//\n// The three rules of §10.7 and §10.8, in one form: a field with a choice set,\n// a field that compares itself with another, and a field with a bound.\n\nform constraints version = \"1.0\", title = \"Choice set, cross-field and vacuity\" {\n  field country {\n    type = string\n    options = [\"nl\" = \"Netherlands\", \"usa\" = \"United States\"]\n  }\n  field confirm_country {\n    type = string\n    validate {\n      equal = country\n    }\n  }\n  field age {\n    type = integer\n    validate {\n      min = 18\n    }\n  }\n  output {\n    country: string\n    confirm_country: string\n    age: integer\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "age",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "confirm_country",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "country",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "confirm_country"
+            ]
+          },
+          "codes": [],
+          "deferred": [
+            "confirm_country: E-VAL-05"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "country": null,
+            "confirm_country": null,
+            "age": null
+          },
+          "rule": "Spec-10.32: a bound over a field that holds nothing is vacuous, so `age` passes; Spec-10.33: the comparison of two absent values is absent, so the `equal` constraint is deferred and `confirm_country` is pending; Spec-10.13: a pending field does not block submission, so the form is submittable; Spec-4.35: an applicable field whose content is empty is an explicit JSON null."
+        },
+        {
+          "name": "a value inside the choice set",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "nl"
+            }
+          ],
+          "fields": [
+            {
+              "path": "age",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "confirm_country",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "nl"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "confirm_country"
+            ]
+          },
+          "codes": [],
+          "deferred": [
+            "confirm_country: E-VAL-05"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "country": "nl",
+            "confirm_country": null,
+            "age": null
+          },
+          "rule": "Spec-10.30: the value is among the option keys, so the choice set is not violated; Spec-10.33: the field being compared holds nothing, so the comparison is absent and the constraint is deferred; Spec-5.7: the field that was assigned is touched, and the one that was not is not."
+        },
+        {
+          "name": "a value outside the choice set",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "de"
+            }
+          ],
+          "fields": [
+            {
+              "path": "age",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "confirm_country",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "de"
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "country",
+            "invalid": [
+              "country"
+            ],
+            "pending": [
+              "confirm_country"
+            ]
+          },
+          "codes": [
+            "country: E-VAL-02"
+          ],
+          "deferred": [
+            "confirm_country: E-VAL-05"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "country": "de",
+            "confirm_country": null,
+            "age": null
+          },
+          "rule": "Spec-10.30: the value is not among the option keys, so it violates the choice set, and the field is invalid (Spec-5.11); §14.6: the violation is reported under `E-VAL-02`; Spec-4.35: the value keeps its content and is still projected - only `unparsed` or `failed` content withholds the document."
+        },
+        {
+          "name": "the comparison holds",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "nl"
+            },
+            {
+              "path": [
+                "confirm_country"
+              ],
+              "value": "nl"
+            }
+          ],
+          "fields": [
+            {
+              "path": "age",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "confirm_country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "nl"
+            },
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "nl"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "country": "nl",
+            "confirm_country": "nl",
+            "age": null
+          },
+          "rule": "Spec-10.33: both values are present, so the comparison is made and the constraint passes; Spec-9.3: the `validate` expression is a derived node, so the constraint is judged again when the field it reads changes."
+        },
+        {
+          "name": "the comparison fails",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "nl"
+            },
+            {
+              "path": [
+                "confirm_country"
+              ],
+              "value": "usa"
+            }
+          ],
+          "fields": [
+            {
+              "path": "age",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "confirm_country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "usa"
+            },
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "nl"
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "confirm_country",
+            "invalid": [
+              "confirm_country"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "confirm_country: E-VAL-03"
+          ],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "country": "nl",
+            "confirm_country": "usa",
+            "age": null
+          },
+          "rule": "Spec-10.33: both values are present, so the comparison is made and it fails; §14.6: a cross-field constraint that fails is reported under `E-VAL-03`; Spec-10.16: the first failing field is reported in document order."
+        },
+        {
+          "name": "the bound fails",
+          "assignments": [
+            {
+              "path": [
+                "age"
+              ],
+              "value": "17"
+            }
+          ],
+          "fields": [
+            {
+              "path": "age",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "17"
+            },
+            {
+              "path": "confirm_country",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "country",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "age",
+            "invalid": [
+              "age"
+            ],
+            "pending": [
+              "confirm_country"
+            ]
+          },
+          "codes": [
+            "age: E-VAL-02"
+          ],
+          "deferred": [
+            "confirm_country: E-VAL-05"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "country": null,
+            "confirm_country": null,
+            "age": "17"
+          },
+          "rule": "Spec-10.32: the bound is judged because the field holds a value; §14.6: a violated constraint is reported under `E-VAL-02`; Spec-4.36: a number is serialised as a JSON string carrying the canonical decimal form."
         }
       ]
     }

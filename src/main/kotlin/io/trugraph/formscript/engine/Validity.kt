@@ -17,7 +17,7 @@ val PASSED = ConstraintOutcome(true, false)
 /** A constraint failed. */
 val FAILED = ConstraintOutcome(false, false)
 
-/** A constraint was deferred: its guard was undetermined (Spec-5.12). */
+/** A constraint was deferred: it could not be judged (Spec-5.12, Spec-10.33). */
 val DEFERRED = ConstraintOutcome(true, true)
 
 /**
