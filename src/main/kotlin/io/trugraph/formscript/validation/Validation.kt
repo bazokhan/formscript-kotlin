@@ -28,7 +28,7 @@ import io.trugraph.formscript.runtime.valuesEqual
 import java.math.BigDecimal
 
 /**
- * A message that failed a constraint (Spec-10.5).
+ * A message that failed a constraint (Spec-10.5), or a type finding (Spec-5.6).
  *
  * The message key names the entry of the catalogue, so that the message can be
  * localised (Spec-10.10, Spec-12.7).
@@ -127,6 +127,19 @@ fun evaluateField(
         )
     }
 
+    // Spec-5.6: a field whose content is `unparsed` or `failed` holds no answer.
+    // There is nothing for a constraint to test, and the field is invalid by type
+    // finding — the finding is what is reported against it.
+    if (input.content == Content.UNPARSED || input.content == Content.FAILED) {
+        return FieldValidationResult(
+            validity = Validity.INVALID,
+            violations = listOf(typeFinding(input)),
+            deferred = emptyList(),
+            mayShow = mayShowViolation(input.touched, input.content),
+            error = false,
+        )
+    }
+
     val context = ConstraintContext(input.path, input.value)
     val outcomes = mutableListOf<ConstraintOutcome>()
     val violations = mutableListOf<Violation>()
@@ -183,7 +196,7 @@ fun evaluateField(
     }
 
     return FieldValidationResult(
-        validity = deriveValidity(input.applicability, outcomes),
+        validity = deriveValidity(input.applicability, input.content, outcomes),
         violations = violations,
         deferred = deferred,
         mayShow = mayShowViolation(input.touched, input.content),
@@ -199,6 +212,16 @@ private fun deferredViolation(spec: Validation, path: List<String>): Violation =
     messageKey = "validation.constraint.deferred",
     kind = spec.constraint.name(),
     path = path,
+)
+
+/** The type finding of Spec-5.6: the value does not fit the field's declared type. */
+private fun typeFinding(input: FieldValidationInput): Violation = Violation(
+    code = "E-EVAL-05",
+    severity = "error",
+    message = "the value does not fit the declared type",
+    messageKey = "validation.type",
+    kind = "type",
+    path = input.path,
 )
 
 /** Judges one constraint of a field. */

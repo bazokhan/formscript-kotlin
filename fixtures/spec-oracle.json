@@ -1,6 +1,6 @@
 {
   "description": "Expected values read out of the specification, for a sample of the corpus. The expected values were written from the specification before any implementation was run, so a runtime that satisfies them satisfies the specification and not merely the first implementation. Each run names the statements that give its expected value. The corpus fixtures beside this one are the differential: they carry the first implementation's answers, and this file carries the specification's.",
-  "specRevision": 23,
+  "specRevision": 24,
   "documents": [
     {
       "id": "enketo-number-input-widgets",
@@ -12,6 +12,31 @@
         {
           "name": "nothing answered",
           "assignments": [],
+          "fields": [
+            {
+              "path": "int",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "decimal",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "int": null,
             "decimal": null
@@ -34,6 +59,31 @@
               "value": "42"
             }
           ],
+          "fields": [
+            {
+              "path": "int",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "42"
+            },
+            {
+              "path": "decimal",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "42"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "int": "42",
             "decimal": "42"
@@ -50,6 +100,31 @@
               "value": "42"
             }
           ],
+          "fields": [
+            {
+              "path": "int",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "42"
+            },
+            {
+              "path": "decimal",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "int": "42",
             "decimal": null
@@ -66,6 +141,35 @@
               "value": "abc"
             }
           ],
+          "fields": [
+            {
+              "path": "int",
+              "content": "unparsed",
+              "applicability": "applicable",
+              "touched": true,
+              "value": null
+            },
+            {
+              "path": "decimal",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "int",
+            "invalid": [
+              "int"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "int: E-EVAL-05"
+          ],
+          "deferred": [],
           "output": null,
           "rule": "Spec-4.35: a field whose content is unparsed blocks submission and never reaches an output document."
         }
@@ -81,6 +185,24 @@
         {
           "name": "nothing chosen",
           "assignments": [],
+          "fields": [
+            {
+              "path": "a",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "a": null
           },
@@ -96,6 +218,24 @@
               "value": "0"
             }
           ],
+          "fields": [
+            {
+              "path": "a",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "0"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "a": "0"
           },
@@ -113,6 +253,16 @@
         {
           "name": "no elements",
           "assignments": [],
+          "fields": [],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "rep.rep_2": []
           },
@@ -120,6 +270,7 @@
         },
         {
           "name": "two elements, the date not asked",
+          "assignments": [],
           "repeats": [
             {
               "path": [
@@ -129,7 +280,45 @@
               "count": 2
             }
           ],
-          "assignments": [],
+          "fields": [
+            {
+              "path": "rep.rep_2.0.a",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "rep.rep_2.1.a",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "rep.rep_2.0.b",
+              "content": "empty",
+              "applicability": "inapplicable",
+              "touched": false,
+              "value": "inapplicable"
+            },
+            {
+              "path": "rep.rep_2.1.b",
+              "content": "empty",
+              "applicability": "inapplicable",
+              "touched": false,
+              "value": "inapplicable"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "rep.rep_2": [
               {
@@ -144,15 +333,6 @@
         },
         {
           "name": "two elements, the date asked",
-          "repeats": [
-            {
-              "path": [
-                "rep",
-                "rep_2"
-              ],
-              "count": 2
-            }
-          ],
           "assignments": [
             {
               "path": [
@@ -191,6 +371,54 @@
               "value": "2024-01-01"
             }
           ],
+          "repeats": [
+            {
+              "path": [
+                "rep",
+                "rep_2"
+              ],
+              "count": 2
+            }
+          ],
+          "fields": [
+            {
+              "path": "rep.rep_2.0.a",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "x"
+            },
+            {
+              "path": "rep.rep_2.1.a",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "x"
+            },
+            {
+              "path": "rep.rep_2.0.b",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2024-01-01"
+            },
+            {
+              "path": "rep.rep_2.1.b",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2024-01-01"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "rep.rep_2": [
               {
@@ -217,6 +445,24 @@
         {
           "name": "nothing answered",
           "assignments": [],
+          "fields": [
+            {
+              "path": "f_1",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "f_1": null
           },
@@ -232,6 +478,24 @@
               "value": true
             }
           ],
+          "fields": [
+            {
+              "path": "f_1",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": true
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "f_1": true
           },
@@ -249,6 +513,38 @@
         {
           "name": "nothing answered",
           "assignments": [],
+          "fields": [
+            {
+              "path": "a",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "a_copy",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "triggered",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "a": null,
             "a_copy": null,
@@ -266,6 +562,38 @@
               "value": "hello"
             }
           ],
+          "fields": [
+            {
+              "path": "a",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "hello"
+            },
+            {
+              "path": "a_copy",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "hello"
+            },
+            {
+              "path": "triggered",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "a": "hello",
             "a_copy": "hello",
@@ -285,6 +613,24 @@
         {
           "name": "no elements",
           "assignments": [],
+          "fields": [
+            {
+              "path": "uuid",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "65b585404b4c47cc921d142d219c5368"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "details.details_2": [],
             "uuid": "65b585404b4c47cc921d142d219c5368"
@@ -293,6 +639,7 @@
         },
         {
           "name": "one element, the required field unanswered",
+          "assignments": [],
           "repeats": [
             {
               "path": [
@@ -302,7 +649,42 @@
               "count": 1
             }
           ],
-          "assignments": [],
+          "fields": [
+            {
+              "path": "details.details_2.0.fruits",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "details.details_2.0.location",
+              "content": "empty",
+              "applicability": "inapplicable",
+              "touched": false,
+              "value": "inapplicable"
+            },
+            {
+              "path": "uuid",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "65b585404b4c47cc921d142d219c5368"
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "details.details_2.0.fruits",
+            "invalid": [
+              "details.details_2.0.fruits"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "details.details_2.0.fruits: E-VAL-01"
+          ],
+          "deferred": [],
           "output": {
             "details.details_2": [
               {
@@ -315,15 +697,6 @@
         },
         {
           "name": "one element, the guard false",
-          "repeats": [
-            {
-              "path": [
-                "details",
-                "details_2"
-              ],
-              "count": 1
-            }
-          ],
           "assignments": [
             {
               "path": [
@@ -335,6 +708,47 @@
               "value": "pear"
             }
           ],
+          "repeats": [
+            {
+              "path": [
+                "details",
+                "details_2"
+              ],
+              "count": 1
+            }
+          ],
+          "fields": [
+            {
+              "path": "details.details_2.0.fruits",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "pear"
+            },
+            {
+              "path": "details.details_2.0.location",
+              "content": "empty",
+              "applicability": "inapplicable",
+              "touched": false,
+              "value": "inapplicable"
+            },
+            {
+              "path": "uuid",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "65b585404b4c47cc921d142d219c5368"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "details.details_2": [
               {
@@ -347,15 +761,6 @@
         },
         {
           "name": "one element, the guard true, both answered",
-          "repeats": [
-            {
-              "path": [
-                "details",
-                "details_2"
-              ],
-              "count": 1
-            }
-          ],
           "assignments": [
             {
               "path": [
@@ -376,6 +781,47 @@
               "value": "nairobi"
             }
           ],
+          "repeats": [
+            {
+              "path": [
+                "details",
+                "details_2"
+              ],
+              "count": 1
+            }
+          ],
+          "fields": [
+            {
+              "path": "details.details_2.0.fruits",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "mango"
+            },
+            {
+              "path": "details.details_2.0.location",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "nairobi"
+            },
+            {
+              "path": "uuid",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "65b585404b4c47cc921d142d219c5368"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "details.details_2": [
               {
@@ -399,6 +845,16 @@
         {
           "name": "no elements",
           "assignments": [],
+          "fields": [],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "rep.rep_2": []
           },
@@ -406,6 +862,7 @@
         },
         {
           "name": "one element",
+          "assignments": [],
           "repeats": [
             {
               "path": [
@@ -415,7 +872,24 @@
               "count": 1
             }
           ],
-          "assignments": [],
+          "fields": [
+            {
+              "path": "rep.rep_2.0.num",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
           "output": {
             "rep.rep_2": [
               {

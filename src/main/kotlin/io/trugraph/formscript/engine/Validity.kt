@@ -21,11 +21,17 @@ val FAILED = ConstraintOutcome(false, false)
 val DEFERRED = ConstraintOutcome(true, true)
 
 /**
- * Derives a field's validity from its applicability and its constraint outcomes
- * (Spec-5.2).
+ * Derives a field's validity from its applicability, its content and its
+ * constraint outcomes (Spec-5.2).
  */
-fun deriveValidity(applicability: Applicability, outcomes: List<ConstraintOutcome>): Validity {
+fun deriveValidity(
+    applicability: Applicability,
+    content: Content,
+    outcomes: List<ConstraintOutcome>,
+): Validity {
     if (applicability == Applicability.INAPPLICABLE) return Validity.NOT_APPLICABLE
+    // Spec-5.6: a field that holds no answer is invalid by type finding.
+    if (content == Content.UNPARSED || content == Content.FAILED) return Validity.INVALID
     if (outcomes.any { !it.passed }) return Validity.INVALID
     if (outcomes.any { it.deferred }) return Validity.PENDING
     return Validity.VALID

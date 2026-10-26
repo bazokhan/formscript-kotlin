@@ -134,6 +134,28 @@ class Engine(
     /** The output document of the last committed transaction. */
     fun output(): Map<String, Any?>? = formOutput
 
+    /**
+     * The value a field instance holds, as an expression sees it (Spec-5.8).
+     *
+     * The path is the instance address, so `household.0.name` and `household.1.name`
+     * are different fields (Spec-10.4).
+     */
+    fun valueAt(address: List<String>): Value {
+        val target = targetOf(address) ?: return Value.Unknown
+        return readValue(target.first, target.second)
+    }
+
+    /**
+     * The address a field instance is judged under (Spec-10.4).
+     *
+     * A field outside a repeat keeps its model path. A field inside a repeat inserts
+     * the instance index after the repeat path.
+     */
+    fun addressOf(key: String, index: Int): List<String> {
+        val entity = model.byKey[key] ?: return listOf(key)
+        return instanceAddress(entity, index)
+    }
+
     /** The current validity judgement (Spec-10.13). */
     fun validity(): FormValidationResult = formValidity
 
@@ -695,7 +717,7 @@ class Engine(
      * the instance index after the repeat path, so `household.0.name` and
      * `household.1.name` are distinct (Spec-10.4, Spec-7.11).
      */
-    private fun instanceAddress(entity: FieldModel, index: Int): List<String> {
+    internal fun instanceAddress(entity: FieldModel, index: Int): List<String> {
         val repeat = entity.repeatPath
         if (repeat == null || repeat.isEmpty()) return entity.path
         return repeat + index.toString() + entity.path.drop(repeat.size)

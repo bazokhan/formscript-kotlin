@@ -1,6 +1,6 @@
 {
   "description": "Every converted questionnaire in the corpus, with the output document this implementation produces for it, and the filled run that gives every field a value. Two implementations that disagree here disagree about the language.",
-  "specRevision": 23,
+  "specRevision": 24,
   "documents": [
     {
       "corpus": "fhir",
@@ -40000,8 +40000,13 @@
             "path": [
               "position_repeat_S1Q1_12"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40021,8 +40026,13 @@
             "path": [
               "position_repeat_S2Q1_A"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40042,8 +40052,13 @@
             "path": [
               "position_repeat_S2Q1_B"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40063,8 +40078,13 @@
             "path": [
               "position_repeat_S3Q1"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40084,8 +40104,13 @@
             "path": [
               "position_repeat_S3Q2"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40105,8 +40130,13 @@
             "path": [
               "position_repeat_S3Q3_A"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40126,8 +40156,13 @@
             "path": [
               "position_repeat_S3Q3_B"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40147,8 +40182,13 @@
             "path": [
               "position_repeat_S3Q4"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40168,8 +40208,13 @@
             "path": [
               "position_repeat_S3Q5"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40189,8 +40234,13 @@
             "path": [
               "position_repeat_S3Q6"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40210,8 +40260,13 @@
             "path": [
               "position_repeat_S4Q1"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40245,8 +40300,13 @@
             "path": [
               "position_repeat_S6Q2_A"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40273,8 +40333,13 @@
             "path": [
               "position_repeat_S6Q2_B"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40301,8 +40366,13 @@
             "path": [
               "position_repeat_S6Q3_A"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40329,8 +40399,13 @@
             "path": [
               "position_repeat_S6Q3_B"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -40357,8 +40432,13 @@
             "path": [
               "position_repeat_S7Q3"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -50924,8 +51004,13 @@
               "path": [
                 "position_repeat_S1Q1_12"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -50945,8 +51030,13 @@
               "path": [
                 "position_repeat_S2Q1_A"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -50966,8 +51056,13 @@
               "path": [
                 "position_repeat_S2Q1_B"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -50987,8 +51082,13 @@
               "path": [
                 "position_repeat_S3Q1"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -51008,8 +51108,13 @@
               "path": [
                 "position_repeat_S3Q2"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -51029,8 +51134,13 @@
               "path": [
                 "position_repeat_S3Q3_A"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -51050,8 +51160,13 @@
               "path": [
                 "position_repeat_S3Q3_B"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -51071,8 +51186,13 @@
               "path": [
                 "position_repeat_S3Q4"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -51092,8 +51212,13 @@
               "path": [
                 "position_repeat_S3Q5"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -51113,8 +51238,13 @@
               "path": [
                 "position_repeat_S3Q6"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -51134,8 +51264,13 @@
               "path": [
                 "position_repeat_S4Q1"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -51169,8 +51304,13 @@
               "path": [
                 "position_repeat_S6Q2_A"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -51197,8 +51337,13 @@
               "path": [
                 "position_repeat_S6Q2_B"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -51225,8 +51370,13 @@
               "path": [
                 "position_repeat_S6Q3_A"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -51253,8 +51403,13 @@
               "path": [
                 "position_repeat_S6Q3_B"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -51281,8 +51436,13 @@
               "path": [
                 "position_repeat_S7Q3"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -61433,9 +61593,11 @@
         ],
         "output": null,
         "validity": {
-          "valid": true,
-          "submittable": true,
-          "firstFailing": null,
+          "valid": false,
+          "submittable": false,
+          "firstFailing": [
+            "specimen_count"
+          ],
           "fields": [
             {
               "path": [
@@ -61468,8 +61630,13 @@
               "path": [
                 "specimen_count"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -64118,9 +64285,11 @@
       "sha256": "fdbfb16e5d8519ea4e53bdb8c24366fb58132df216f6496f961eaacf380090e2",
       "output": null,
       "validity": {
-        "valid": true,
-        "submittable": true,
-        "firstFailing": null,
+        "valid": false,
+        "submittable": false,
+        "firstFailing": [
+          "calc1"
+        ],
         "fields": [
           {
             "path": [
@@ -64140,15 +64309,25 @@
             "path": [
               "calc1"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
               "calc2"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           }
         ]
       },
@@ -64181,9 +64360,11 @@
         ],
         "output": null,
         "validity": {
-          "valid": true,
-          "submittable": true,
-          "firstFailing": null,
+          "valid": false,
+          "submittable": false,
+          "firstFailing": [
+            "calc1"
+          ],
           "fields": [
             {
               "path": [
@@ -64203,15 +64384,25 @@
               "path": [
                 "calc1"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
                 "calc2"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             }
           ]
         }
@@ -65314,9 +65505,11 @@
       "sha256": "66071584ad1f1308db3ddfcf6a560067e41e948eec54e0206150005dce3b7849",
       "output": null,
       "validity": {
-        "valid": true,
-        "submittable": true,
-        "firstFailing": null,
+        "valid": false,
+        "submittable": false,
+        "firstFailing": [
+          "sum_note"
+        ],
         "fields": [
           {
             "path": [
@@ -65329,8 +65522,13 @@
             "path": [
               "sum_note"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           },
           {
             "path": [
@@ -65413,9 +65611,11 @@
         ],
         "output": null,
         "validity": {
-          "valid": true,
-          "submittable": true,
-          "firstFailing": null,
+          "valid": false,
+          "submittable": false,
+          "firstFailing": [
+            "sum_note"
+          ],
           "fields": [
             {
               "path": [
@@ -65468,15 +65668,25 @@
               "path": [
                 "sum_note"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
                 "txtsum_note"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             },
             {
               "path": [
@@ -65975,9 +66185,11 @@
       "sha256": "65f21bc2ed8349842a8d2b30696964564fa51e736b37f722e50859b41b3e246e",
       "output": null,
       "validity": {
-        "valid": true,
-        "submittable": true,
-        "firstFailing": null,
+        "valid": false,
+        "submittable": false,
+        "firstFailing": [
+          "pos"
+        ],
         "fields": [
           {
             "path": [
@@ -65991,8 +66203,13 @@
             "path": [
               "pos"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           }
         ]
       },
@@ -66032,9 +66249,11 @@
         ],
         "output": null,
         "validity": {
-          "valid": true,
-          "submittable": true,
-          "firstFailing": null,
+          "valid": false,
+          "submittable": false,
+          "firstFailing": [
+            "pos"
+          ],
           "fields": [
             {
               "path": [
@@ -66068,8 +66287,13 @@
               "path": [
                 "pos"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             }
           ]
         }
@@ -84413,8 +84637,13 @@
             "path": [
               "estimate"
             ],
-            "validity": "valid",
-            "violations": []
+            "validity": "invalid",
+            "violations": [
+              {
+                "code": "E-EVAL-05",
+                "kind": "type"
+              }
+            ]
           }
         ]
       },
@@ -84459,9 +84688,11 @@
         ],
         "output": null,
         "validity": {
-          "valid": true,
-          "submittable": true,
-          "firstFailing": null,
+          "valid": false,
+          "submittable": false,
+          "firstFailing": [
+            "estimate"
+          ],
           "fields": [
             {
               "path": [
@@ -84502,8 +84733,13 @@
               "path": [
                 "estimate"
               ],
-              "validity": "valid",
-              "violations": []
+              "validity": "invalid",
+              "violations": [
+                {
+                  "code": "E-EVAL-05",
+                  "kind": "type"
+                }
+              ]
             }
           ]
         }

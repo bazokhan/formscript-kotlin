@@ -123,16 +123,39 @@ data class OracleAssignment(val path: List<String>, val value: Json)
 /** The elements an oracle run adds to a repeat before it assigns anything. */
 data class OracleRepeat(val path: List<String>, val count: Int)
 
+/** The state of one field, on the three stored axes and the value read (Spec-5.2). */
+data class OracleField(
+    val path: String,
+    val content: String,
+    val applicability: String,
+    val touched: Boolean,
+    val value: Json?,
+)
+
+/** The validity judgement of the form as a whole (Spec-10.13). */
+data class OracleValidity(
+    val valid: Boolean,
+    val submittable: Boolean,
+    val firstFailing: String?,
+    val invalid: List<String>,
+    val pending: List<String>,
+)
+
 /**
- * One run of an oracle document: the assignments, and the output they produce.
+ * One run of an oracle document: the assignments, and the four surfaces they produce.
  *
- * The expected output is the one the specification gives, read out of the specification
- * before any implementation was run.
+ * The expected values are the ones the specification gives, read out of the specification
+ * before any implementation was run: the field values, the validity states, the
+ * validation error codes, and the output document (Spec-15.6).
  */
 data class OracleRun(
     val name: String,
     val assignments: List<OracleAssignment>,
     val repeats: List<OracleRepeat>,
+    val fields: List<OracleField>,
+    val validity: OracleValidity,
+    val codes: List<String>,
+    val deferred: List<String>,
     val output: Json?,
     val rule: String,
 )
@@ -374,12 +397,36 @@ object Fixtures {
                                     count = repeat.int("count"),
                                 )
                             },
+                            fields = run.arr("fields").map { field ->
+                                OracleField(
+                                    path = field.str("path"),
+                                    content = field.str("content"),
+                                    applicability = field.str("applicability"),
+                                    touched = field.bool("touched"),
+                                    value = field.fieldOrNull("value"),
+                                )
+                            },
+                            validity = readOracleValidity(run.fieldOrNull("validity")),
+                            codes = run.arr("codes").map { (it as Json.Str).value },
+                            deferred = run.arr("deferred").map { (it as Json.Str).value },
                             output = run.fieldOrNull("output"),
                             rule = run.str("rule"),
                         )
                     },
                 )
             },
+        )
+    }
+
+    /** The validity judgement of an oracle run. */
+    private fun readOracleValidity(json: Json?): OracleValidity {
+        val validity = json as? Json.Obj ?: error("an oracle run states no validity judgement")
+        return OracleValidity(
+            valid = validity.bool("valid"),
+            submittable = validity.bool("submittable"),
+            firstFailing = validity.strOrNull("firstFailing"),
+            invalid = validity.arr("invalid").map { (it as Json.Str).value },
+            pending = validity.arr("pending").map { (it as Json.Str).value },
         )
     }
 

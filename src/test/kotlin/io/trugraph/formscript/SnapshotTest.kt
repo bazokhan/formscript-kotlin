@@ -57,6 +57,23 @@ class SnapshotTest {
     }
 
     @Test
+    fun `restores a date as the text it was entered as`() {
+        val source = """
+            form demo version = "1.0" {
+              field d { type = date }
+              output { d: date }
+            }
+        """
+        val engine = engineOf(source)
+        engine.applyInput(listOf(Assignment(listOf("d"), Value.Text("2024-01-01"))))
+        assertEquals(mapOf("d" to "2024-01-01"), engine.output())
+
+        val restored = engineOf(source)
+        restored.restore(engine.exportSnapshot())
+        assertEquals(mapOf("d" to "2024-01-01"), restored.output())
+    }
+
+    @Test
     fun `rejects a snapshot of another version`() {
         val engine = engineOf(SIMPLE)
         val snapshot = engine.exportSnapshot().copy(version = "2.0")

@@ -3,6 +3,7 @@ package io.trugraph.formscript
 import io.trugraph.formscript.engine.Assignment
 import io.trugraph.formscript.engine.Engine
 import io.trugraph.formscript.engine.RepeatMutation
+import io.trugraph.formscript.engine.snapshotValue
 import io.trugraph.formscript.runtime.Value
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -10,17 +11,31 @@ import org.junit.jupiter.api.Test
 import java.math.BigDecimal
 
 /**
- * The oracle: the expected outputs read out of the specification.
+ * The oracle: the expected values read out of the specification.
  *
  * The corpus fixtures are the differential — they carry the first implementation's
  * answers. The oracle carries the specification's. A runtime that satisfies the oracle
  * satisfies the specification, and an implementation that is wrong in the same way as
  * the first one fails here.
+ *
+ * Spec-15.6 names the four surfaces two runtimes must agree on: the field values, the
+ * validity states, the validation error codes, and the output documents. Every run
+ * states all four, so a runtime that agrees on the output document alone has not been
+ * checked.
  */
 class OracleTest {
 
+    /** The state of one field, on the three stored axes and the value read. */
+    private data class FieldReading(
+        val path: String,
+        val content: String,
+        val applicability: String,
+        val touched: Boolean,
+        val value: Any?,
+    )
+
     @Test
-    fun `every run of the oracle gives the output the specification gives`() {
+    fun `every run of the oracle gives the four surfaces the specification gives`() {
         val documents = Fixtures.load().oracle
         assertTrue(documents.isNotEmpty(), "the fixture carries no oracle documents")
         val failures = mutableListOf<String>()
@@ -33,9 +48,77 @@ class OracleTest {
                 val assignments = run.assignments.map { assignment ->
                     Assignment(assignment.path, valueOf(assignment.value))
                 }
-                val result = engine.applyInput(assignments)
+                engine.applyInput(assignments)
+
+                // The field values: the three stored axes, and the value read (Spec-5.8).
+                val actualFields = engine.exportSnapshot().fields.map { field ->
+                    val address = engine.addressOf(field.path, field.index)
+                    FieldReading(
+                        path = address.joinToString("."),
+                        content = field.content.name.lowercase(),
+                        applicability = field.applicability.name.lowercase(),
+                        touched = field.touched,
+                        value = readValueOf(engine.valueAt(address)),
+                    )
+                }.sortedBy { it.path }
+                val expectedFields = run.fields.map { field ->
+                    FieldReading(
+                        path = field.path,
+                        content = field.content,
+                        applicability = field.applicability,
+                        touched = field.touched,
+                        value = plainOf(field.value),
+                    )
+                }.sortedBy { it.path }
+                if (actualFields != expectedFields) {
+                    failures += "${document.id}: ${run.name} — ${run.rule}\n" +
+                        "    the field values differ\n" +
+                        "      this runtime gives ${describeFields(actualFields)}\n" +
+                        "      the specification gives ${describeFields(expectedFields)}"
+                }
+
+                // The validity states: the form's judgement, and the fields behind it.
+                val validity = engine.validity()
+                val actualValidity = listOf(
+                    validity.valid,
+                    validity.submittable,
+                    validity.firstFailing?.joinToString(".") ?: "",
+                    validity.invalidFields.map { it.joinToString(".") },
+                    validity.pendingFields.map { it.joinToString(".") },
+                )
+                val expectedValidity = listOf(
+                    run.validity.valid,
+                    run.validity.submittable,
+                    run.validity.firstFailing ?: "",
+                    run.validity.invalid,
+                    run.validity.pending,
+                )
+                if (actualValidity != expectedValidity) {
+                    failures += "${document.id}: ${run.name} — ${run.rule}\n" +
+                        "    the validity states differ\n" +
+                        "      this runtime gives $actualValidity\n" +
+                        "      the specification gives $expectedValidity"
+                }
+
+                // The validation error codes: what failed, and what was deferred.
+                val actualCodes = validity.violations.map { "${it.path.joinToString(".")}: ${it.code}" }
+                if (actualCodes != run.codes) {
+                    failures += "${document.id}: ${run.name} — ${run.rule}\n" +
+                        "    the error codes differ\n" +
+                        "      this runtime gives $actualCodes\n" +
+                        "      the specification gives ${run.codes}"
+                }
+                val actualDeferred = validity.deferred.map { "${it.path.joinToString(".")}: ${it.code}" }
+                if (actualDeferred != run.deferred) {
+                    failures += "${document.id}: ${run.name} — ${run.rule}\n" +
+                        "    the deferred constraints differ\n" +
+                        "      this runtime gives $actualDeferred\n" +
+                        "      the specification gives ${run.deferred}"
+                }
+
+                // The output document.
                 val expected = run.output?.let { plainOf(it) }
-                val actual = result.output
+                val actual = engine.output()
                 if (actual != expected) {
                     failures += "${document.id}: ${run.name} — ${run.rule}\n" +
                         "    this runtime gives ${describe(actual)}, the specification gives ${describe(expected)}"
@@ -71,8 +154,22 @@ class OracleTest {
         else -> error("the oracle assigns a value that is not a string, a boolean or a number")
     }
 
-    /** The plain form of an expected output. */
-    private fun plainOf(json: Json): Any? = when (json) {
+    /**
+     * The value an expression reads, in the vocabulary of the specification.
+     *
+     * The two absences are distinct values (Spec-5.22), so `null` and `inapplicable`
+     * are told apart here, and the error value is told apart from both (Spec-5.8).
+     */
+    private fun readValueOf(value: Value): Any? = when (value) {
+        Value.Unknown -> null
+        Value.Inapplicable -> "inapplicable"
+        Value.Failure -> "error"
+        else -> snapshotValue(value)
+    }
+
+    /** The plain form of an expected value. */
+    private fun plainOf(json: Json?): Any? = when (json) {
+        null -> null
         is Json.Str -> json.value
         is Json.Flag -> json.value
         is Json.Num -> BigDecimal(json.text)
@@ -87,5 +184,10 @@ class OracleTest {
         is Map<*, *> -> value.entries.joinToString(", ", "{", "}") { "${it.key}: ${describe(it.value)}" }
         is List<*> -> value.joinToString(", ", "[", "]") { describe(it) }
         else -> value.toString()
+    }
+
+    /** The field readings in a short form. */
+    private fun describeFields(fields: List<FieldReading>): String = fields.joinToString(", ", "[", "]") {
+        "${it.path} ${it.content}/${it.applicability}/${if (it.touched) "touched" else "untouched"}=${describe(it.value)}"
     }
 }

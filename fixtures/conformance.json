@@ -1,6 +1,6 @@
 {
   "description": "The rows of §18 of the FormScript specification, read out of the specification itself. A second implementation is judged against these rows, not against the first implementation.",
-  "specRevision": 23,
+  "specRevision": 24,
   "mustParse": [
     {
       "source": "form minimal version = \"1.0\" { }"

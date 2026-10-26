@@ -58,6 +58,9 @@ fun snapshotValue(value: Value): Any? = when (value) {
             if (item !== Value.Inapplicable) put(key, snapshotValue(item))
         }
     }
+    // Spec-4.46: a moment is a value the runtime computed, and it is serialised
+    // in UTC with exactly three fractional digits. A date that was entered as
+    // text is a `Value.Text`, and keeps its text.
     is Value.Moment -> {
         val instant = Calendar.instant(value.text)
         if (instant == null) value.text else Calendar.instantText(instant)
@@ -85,7 +88,10 @@ fun restoreValue(value: Any?, type: TypeReference?): Value {
         return Value.Fraction(number)
     }
     if ((name == "date" || name == "datetime") && value is String) {
-        return Value.Moment(value, name == "datetime")
+        // A date or a datetime keeps the text it was entered as (Spec-4.46): the
+        // data plane holds the text, and a restore must give back the state it
+        // describes (Spec-8.28), so the text is not turned into a moment here.
+        return Value.Text(value)
     }
     return valueFromJson(value)
 }
