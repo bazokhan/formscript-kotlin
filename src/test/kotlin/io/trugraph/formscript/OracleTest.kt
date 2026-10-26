@@ -2,6 +2,7 @@ package io.trugraph.formscript
 
 import io.trugraph.formscript.engine.Assignment
 import io.trugraph.formscript.engine.Engine
+import io.trugraph.formscript.engine.EngineOptions
 import io.trugraph.formscript.engine.RepeatMutation
 import io.trugraph.formscript.engine.snapshotValue
 import io.trugraph.formscript.runtime.Value
@@ -9,6 +10,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.math.BigDecimal
+import java.time.Instant
 
 /**
  * The oracle: the expected values read out of the specification.
@@ -36,12 +38,17 @@ class OracleTest {
 
     @Test
     fun `every run of the oracle gives the four surfaces the specification gives`() {
-        val documents = Fixtures.load().oracle
+        val fixtures = Fixtures.load()
+        val documents = fixtures.oracle
         assertTrue(documents.isNotEmpty(), "the fixture carries no oracle documents")
+        // Every run is evaluated at the instant the fixture names, so a value the
+        // runtime computed can be pinned and the two runtimes cannot disagree
+        // about it by being run at a different moment.
+        val now = Instant.parse(fixtures.oracleNow)
         val failures = mutableListOf<String>()
         for (document in documents) {
             for (run in document.runs) {
-                val engine = Engine(FormScript.parse(document.source))
+                val engine = Engine(FormScript.parse(document.source), EngineOptions(now = { now }))
                 for (repeat in run.repeats) {
                     repeat(repeat.count) { engine.mutateRepeat(repeat.path, RepeatMutation.Add) }
                 }

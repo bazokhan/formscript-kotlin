@@ -174,28 +174,28 @@ fun evaluateField(
         if (guardOutcome == GuardOutcome.SKIPPED) continue
 
         if (guardOutcome == GuardOutcome.DEFERRED) {
-            outcomes += DEFERRED
+            outcomes += DEFERRED.copy(severity = spec.severity)
             deferred += deferredViolation(spec, input.path)
             continue
         }
 
         if (guardOutcome == GuardOutcome.ERROR) {
             error = true
-            outcomes += FAILED
+            outcomes += FAILED.copy(severity = spec.severity)
             continue
         }
 
         when (val outcome = checkConstraint(spec, input, context, environment)) {
             is CheckOutcome.Error -> {
                 error = true
-                outcomes += FAILED
+                outcomes += FAILED.copy(severity = spec.severity)
             }
             is CheckOutcome.Deferred -> {
-                outcomes += DEFERRED
+                outcomes += DEFERRED.copy(severity = spec.severity)
                 deferred += deferredViolation(spec, input.path)
             }
             is CheckOutcome.Fail -> {
-                outcomes += FAILED
+                outcomes += FAILED.copy(severity = spec.severity)
                 violations += Violation(
                     code = outcome.code,
                     severity = spec.severity,
@@ -205,7 +205,7 @@ fun evaluateField(
                     path = input.path,
                 )
             }
-            is CheckOutcome.Pass -> outcomes += PASSED
+            is CheckOutcome.Pass -> outcomes += PASSED.copy(severity = spec.severity)
         }
     }
 

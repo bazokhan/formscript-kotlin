@@ -9,7 +9,12 @@ package io.trugraph.formscript.engine
 enum class Validity { VALID, INVALID, PENDING, NOT_APPLICABLE }
 
 /** The outcome of one constraint (Spec-5.2). */
-data class ConstraintOutcome(val passed: Boolean, val deferred: Boolean)
+data class ConstraintOutcome(
+    val passed: Boolean,
+    val deferred: Boolean,
+    /** The severity of the constraint that produced the outcome (Spec-10.18). */
+    val severity: String = "error",
+)
 
 /** A constraint passed. */
 val PASSED = ConstraintOutcome(true, false)
@@ -32,7 +37,8 @@ fun deriveValidity(
     if (applicability == Applicability.INAPPLICABLE) return Validity.NOT_APPLICABLE
     // Spec-5.6: a field that holds no answer is invalid by type finding.
     if (content == Content.UNPARSED || content == Content.FAILED) return Validity.INVALID
-    if (outcomes.any { !it.passed }) return Validity.INVALID
+    // Spec-5.11: a warning is guidance, and guidance does not invalidate a field.
+    if (outcomes.any { !it.passed && it.severity == "error" }) return Validity.INVALID
     if (outcomes.any { it.deferred }) return Validity.PENDING
     return Validity.VALID
 }

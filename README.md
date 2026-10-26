@@ -16,10 +16,10 @@ written down rather than inferred:
 
 | | |
 |---|---|
-| Specification revision | 19 |
-| Specification SHA-256 | `4b09eeb06041096e5990899e037dbb37d41457e8518a0e607373a85e063d4f51` |
+| Specification revision | 26 |
+| Specification SHA-256 | `88ef88c256b1bea62eef04b5e8e4eb6cc0f8b9cc1af874022aee74b3ca6c179f` |
 | Repository | `bazokhan/formscript` |
-| Commit | `a663dd7cf8c8fbf62e3daea26391697965c63ced` |
+| Commit | `57c1594e4d9c8fb33f26927074cca46ee35e154c` |
 
 The pin lives in
 [`SpecPin.kt`](src/main/kotlin/io/trugraph/formscript/SpecPin.kt). The test suite checks
@@ -52,7 +52,7 @@ The specification's repository is private, so the fixtures are copied here rathe
 fetched by the CI. To refresh them:
 
 ```bash
-commit=a663dd7cf8c8fbf62e3daea26391697965c63ced
+commit=57c1594e4d9c8fb33f26927074cca46ee35e154c
 for name in manifest.json conformance.json corpus.json corpus-forms.json spec-oracle.json; do
   gh api "repos/bazokhan/formscript/contents/fixtures/$name?ref=$commit" --jq .content \
     | base64 -d > "fixtures/$name"
@@ -83,7 +83,7 @@ pinned.
 | §5 Type system, §8 property table | the type checker, the symbol table, the property table, the bound checks, the output resolver and the cost model are in |
 | §6 Evaluation | the operators, the absence rules, the comprehensions and the string, numeric, collection, presence, calendar and presentation builtins are in; the form-state builtins are in |
 | §9 Transaction engine | in: the eight steps of the transaction, the repeats, the relations, the dependency graph, and the validity judgement of §10 |
-| §10 Validation model | in: the constraints, the validity of a field and of the form, the first failing field, and `$form.valid` |
+| §10 Validation model | in: the constraints, the validity of a field and of the form, the first failing field, `$form.valid`, and the severity of a constraint — a `warning` is reported and does not stop the form |
 | §4.26 Choice sets | in: the declared options of a field, the options a source yields, the pending state of an unresolved source, and `E-TYPE-04` for a value outside the enum |
 | §6.3 Status namespaces | in: `$source.status` and `$action.status`, read from the host |
 | §8.10 Snapshots | in: the export of every field, relation and repeat, and the restore, which is a transaction |
@@ -102,6 +102,7 @@ The suite runs the specification's own rows:
 | §18.2 the reject rows | 24 of 24 are decided with the exact code |
 | §18.3 the evaluation rows | 32 of 32 hold |
 | §18.4 the must-compile rows | 5 of 5 parse and pass analysis without an error |
+| §18.7 the multi-document rows | 15 of 15 hold, against the same documents |
 
 No reject row is outstanding: every row of §18.2 is decided with the exact code the
 specification states. `RejectRowsTest` still keeps the list of the codes this runtime

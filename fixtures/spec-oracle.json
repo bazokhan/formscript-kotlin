@@ -1,6 +1,6 @@
 {
   "description": "Expected values read out of the specification, for a sample of the corpus and for the specification's own examples. The expected values were written from the specification before any implementation was run, so a runtime that satisfies them satisfies the specification and not merely the first implementation. Each run names the statements that give its expected value. The corpus fixtures beside this one are the differential: they carry the first implementation's answers, and this file carries the specification's.",
-  "specRevision": 25,
+  "specRevision": 26,
   "documents": [
     {
       "id": "enketo-number-input-widgets",
@@ -1546,6 +1546,188 @@
           "rule": "Spec-10.32: the bound is judged because the field holds a value; §14.6: a violated constraint is reported under `E-VAL-02`; Spec-4.36: a number is serialised as a JSON string carrying the canonical decimal form."
         }
       ]
+    },
+    {
+      "id": "dates",
+      "corpus": "examples",
+      "path": "examples/dates.forms",
+      "sha256": "3a560d5d65a3a50b325d7f3ee3ed75653065a1a66bc06d49d1515dbf35ccd534",
+      "source": "// title: Dates on the wire\n// source: written for the specification oracle\n//\n// A date or a datetime the runtime computed is a moment and is serialised as\n// the instant; a date that was entered keeps its text. Both forms appear in\n// one output document, and the specification says which is which.\n\nform dates version = \"1.0\", title = \"Dates on the wire\" {\n  field computed_date {\n    type = date\n    value = today()\n  }\n  field computed_datetime {\n    type = datetime\n    value = now()\n  }\n  field entered_date {\n    type = date\n  }\n  output {\n    computed_date: date\n    computed_datetime: datetime\n    entered_date: date\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "computed_date",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2026-03-04T00:00:00.000Z"
+            },
+            {
+              "path": "computed_datetime",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2026-03-04T05:06:07.890Z"
+            },
+            {
+              "path": "entered_date",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "computed_date": "2026-03-04T00:00:00.000Z",
+            "computed_datetime": "2026-03-04T05:06:07.890Z",
+            "entered_date": null
+          },
+          "rule": "Spec-4.46: a `date` or a `datetime` the runtime computed is a moment and is serialised in UTC with exactly three fractional digits; Spec-6.35: `today()` returns the UTC date of the transaction timestamp, so the moment is that date at midnight; Spec-9.8: the transaction timestamp is fixed for the whole transaction, and the oracle names the instant every run is evaluated at."
+        },
+        {
+          "name": "a date entered as text",
+          "assignments": [
+            {
+              "path": [
+                "entered_date"
+              ],
+              "value": "2026-03-04"
+            }
+          ],
+          "fields": [
+            {
+              "path": "computed_date",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2026-03-04T00:00:00.000Z"
+            },
+            {
+              "path": "computed_datetime",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2026-03-04T05:06:07.890Z"
+            },
+            {
+              "path": "entered_date",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2026-03-04"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "computed_date": "2026-03-04T00:00:00.000Z",
+            "computed_datetime": "2026-03-04T05:06:07.890Z",
+            "entered_date": "2026-03-04"
+          },
+          "rule": "Spec-4.46: a `date` that was entered as text is serialised as that text and not as the instant; the computed date is still a moment, so the two forms coexist in one output document and the specification says which is which."
+        }
+      ]
+    },
+    {
+      "id": "warnings",
+      "corpus": "examples",
+      "path": "examples/warnings.forms",
+      "sha256": "166fef958494be4ec94588607b2bd4c86163b47bfca84157b83891dd0f837ea0",
+      "source": "// title: A warning does not block the form\n// source: written for the specification oracle\n//\n// A constraint with the `warn` prefix is guidance: it is reported, and it\n// does not make the field invalid or the form unsubmittable.\n\nform warnings version = \"1.0\", title = \"A warning does not block the form\" {\n  field income {\n    type = number\n    validate { warn max = 250_000 }\n  }\n  output { income: number }\n}\n",
+      "runs": [
+        {
+          "name": "the warning is not reached",
+          "assignments": [
+            {
+              "path": [
+                "income"
+              ],
+              "value": "100000"
+            }
+          ],
+          "fields": [
+            {
+              "path": "income",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "100000"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "income": "100000"
+          },
+          "rule": "Spec-10.18: a constraint with the `warn` prefix carries the severity `warning`; the value is within the bound, so the constraint passes and nothing is reported."
+        },
+        {
+          "name": "the warning fails",
+          "assignments": [
+            {
+              "path": [
+                "income"
+              ],
+              "value": "900000"
+            }
+          ],
+          "fields": [
+            {
+              "path": "income",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "900000"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [
+            "income: E-VAL-02"
+          ],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "income": "900000"
+          },
+          "rule": "Spec-10.5: severity `warning` does not block submit; Spec-5.11: a constraint of severity `warning` that fails does not make the field `invalid`; §14.6: the violation is reported under `E-VAL-02`, the code the kind carries; Spec-4.36: the number is serialised as a JSON string carrying the canonical decimal form."
+        }
+      ]
     }
-  ]
+  ],
+  "now": "2026-03-04T05:06:07.890Z"
 }

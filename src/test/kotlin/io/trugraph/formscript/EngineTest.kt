@@ -403,6 +403,38 @@ class EngineTest {
     }
 
     @Test
+    fun `a warning does not invalidate the field`() {
+        val source = """
+            form demo version = "1.0" {
+              field income { type = number, validate { warn max = 250_000 } }
+            }
+        """
+        val engine = engineOf(source)
+        engine.applyInput(listOf(assignment(listOf("income"), text("300000"))))
+        val judgement = engine.validity()
+        val violation = judgement.violations.firstOrNull { it.code == "E-VAL-02" }
+        assertTrue(violation != null, "the warning is not reported")
+        assertEquals("warning", violation?.severity)
+        assertTrue(judgement.invalidFields.isEmpty(), "a warning must not invalidate a field")
+        assertTrue(judgement.valid)
+        assertTrue(judgement.submittable)
+    }
+
+    @Test
+    fun `the same constraint without the warning prefix does invalidate the field`() {
+        val source = """
+            form demo version = "1.0" {
+              field income { type = number, validate { max = 250_000 } }
+            }
+        """
+        val engine = engineOf(source)
+        engine.applyInput(listOf(assignment(listOf("income"), text("300000"))))
+        val judgement = engine.validity()
+        assertEquals(listOf(listOf("income")), judgement.invalidFields)
+        assertFalse(judgement.submittable)
+    }
+
+    @Test
     fun `a violation is shown only after the field is touched`() {
         val engine = engineOf(SIMPLE)
         val result = engine.applyInput(listOf(assignment(listOf("name"), text("Ada"))))

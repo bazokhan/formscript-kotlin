@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Assumptions.assumeTrue
 import org.junit.jupiter.api.Test
 import java.nio.file.Files
+import java.nio.file.Path
 
 class PinTest {
 
@@ -44,5 +45,28 @@ class PinTest {
         assertNotNull(spec)
         val digest = Fixtures.sha256(Files.readAllBytes(spec!!))
         assertEquals(SpecPin.SPEC_SHA256, digest, "the specification file is not the pinned revision")
+    }
+
+    /**
+     * The README states the pin in a table a reader can see, and a table nobody checks
+     * drifts: it said revision 19 while the pin said 24.
+     */
+    @Test
+    fun `the README states the pin that is pinned`() {
+        val readme = Path.of("README.md")
+        assumeTrue(Files.isRegularFile(readme), "the README is not here")
+        val text = Files.readString(readme)
+        assertTrue(
+            text.contains("| Specification revision | ${SpecPin.SPEC_REVISION} |"),
+            "the README does not state revision ${SpecPin.SPEC_REVISION}",
+        )
+        assertTrue(
+            text.contains("`${SpecPin.SPEC_SHA256}`"),
+            "the README does not state the pinned specification hash",
+        )
+        assertTrue(
+            text.contains("`${SpecPin.FORMSCRIPT_COMMIT}`"),
+            "the README does not state the pinned commit",
+        )
     }
 }

@@ -184,6 +184,8 @@ data class CorpusFormDocument(
 /** The oracle: the revision of the specification it was written against, and its documents. */
 data class Oracle(
     val revision: Int,
+    /** The instant every run is evaluated at, so a computed value can be pinned. */
+    val now: String,
     val documents: List<OracleDocument>,
 )
 
@@ -195,6 +197,8 @@ data class FixtureSet(
     val corpusForms: List<CorpusFormDocument>,
     val oracle: List<OracleDocument>,
     val oracleRevision: Int,
+    /** The instant every oracle run is evaluated at. */
+    val oracleNow: String,
     /** The §18.7 rows: the cases that need more than one document. */
     val includes: List<IncludeCase>,
     val specFile: Path?,
@@ -241,6 +245,7 @@ object Fixtures {
             corpusForms = readCorpusForms(directory.resolve("corpus-forms.json")),
             oracle = oracle.documents,
             oracleRevision = oracle.revision,
+            oracleNow = oracle.now,
             includes = readIncludes(directory.resolve("includes.json")),
             specFile = specFile(),
         )
@@ -376,6 +381,7 @@ object Fixtures {
         val json = JsonReader.parse(Files.readString(path)) as Json.Obj
         return Oracle(
             revision = json.int("specRevision"),
+            now = json.str("now"),
             documents = json.arr("documents").map { document ->
                 OracleDocument(
                     id = document.str("id"),
