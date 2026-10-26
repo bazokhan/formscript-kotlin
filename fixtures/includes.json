@@ -1,6 +1,6 @@
 {
   "description": "The §18.7 rows of the FormScript specification: the cases that need more than one document, with the documents each of them names and what the implementation has to do with them.",
-  "specRevision": 20,
+  "specRevision": 21,
   "cases": [
     {
       "name": "plain",
@@ -22,6 +22,39 @@
       "files": {
         "aliased/address.forms": "form address version = \"1.0\" {\n  field line1 { type = string }\n}\n",
         "aliased/main.forms": "form loan version = \"1.0\" {\n  include \"./address.forms\" as addr\n  output { addr.line1: string }\n}\n"
+      }
+    },
+    {
+      "name": "nested",
+      "expectation": {
+        "kind": "output-key",
+        "path": "applicant.street"
+      },
+      "files": {
+        "nested/address.forms": "form address version = \"1.0\" {\n  field street { type = string }\n}\n",
+        "nested/main.forms": "form loan version = \"1.0\" {\n  group applicant {\n    include \"./address.forms\"\n  }\n  output { applicant.street: string }\n}\n"
+      }
+    },
+    {
+      "name": "nested-aliased",
+      "expectation": {
+        "kind": "output-key",
+        "path": "applicant.addr.street"
+      },
+      "files": {
+        "nested-aliased/address.forms": "form address version = \"1.0\" {\n  field street { type = string }\n}\n",
+        "nested-aliased/main.forms": "form loan version = \"1.0\" {\n  group applicant {\n    include \"./address.forms\" as addr\n  }\n  output { applicant.addr.street: string }\n}\n"
+      }
+    },
+    {
+      "name": "nested-section",
+      "expectation": {
+        "kind": "output-key",
+        "path": "street"
+      },
+      "files": {
+        "nested-section/address.forms": "form address version = \"1.0\" {\n  field street { type = string }\n}\n",
+        "nested-section/main.forms": "form loan version = \"1.0\" {\n  section details {\n    include \"./address.forms\"\n  }\n  output { street: string }\n}\n"
       }
     },
     {

@@ -6,10 +6,14 @@ import io.trugraph.formscript.FormScriptException
 /** A diagnostic the resolution of an include produced. */
 data class IncludeDiagnostic(val code: String, val message: String, val path: String?)
 
+/** One include: the document that names the other, and the other. */
+data class IncludeEdge(val from: String, val to: String, val prefix: List<String>, val alias: String?)
+
 /** The result of resolving the includes of a document. */
 data class IncludeResolution(
     val document: Document,
     val diagnostics: List<IncludeDiagnostic>,
+    val edges: List<IncludeEdge> = emptyList(),
 )
 
 /** Reads the documents an include names. */
@@ -54,9 +58,10 @@ object Includes {
      */
     fun resolve(document: Document, path: String, resolver: SourceResolver): IncludeResolution {
         val diagnostics = mutableListOf<IncludeDiagnostic>()
+        val edges = mutableListOf<IncludeEdge>()
         val stack = mutableListOf(path)
-        val merged = expandDocument(document, path, resolver, diagnostics, stack)
-        return IncludeResolution(merged, diagnostics)
+        val merged = expandDocument(document, path, resolver, diagnostics, edges, stack)
+        return IncludeResolution(merged, diagnostics, edges)
     }
 
     private fun expandDocument(
@@ -64,30 +69,129 @@ object Includes {
         path: String,
         resolver: SourceResolver,
         diagnostics: MutableList<IncludeDiagnostic>,
+        edges: MutableList<IncludeEdge>,
         stack: MutableList<String>,
     ): Document {
         val leading = document.topLevel.filterIsInstance<IncludeDirective>()
-            .flatMap { expand(it, path, resolver, diagnostics, stack) }
-        val rest = document.form.body.statements.flatMap { statement ->
-            val directive = (statement as? DirectiveStatement)?.directive
-            if (directive is IncludeDirective) {
-                expand(directive, path, resolver, diagnostics, stack)
-            } else {
-                listOf(statement)
-            }
-        }
+            .flatMap { expand(it, path, resolver, diagnostics, edges, stack, emptyList()) }
+        val body = expandBlock(document.form.body, path, resolver, diagnostics, edges, stack, emptyList())
         return document.copy(
             topLevel = document.topLevel.filter { it !is IncludeDirective },
-            form = document.form.copy(body = Block(leading + rest)),
+            form = document.form.copy(body = body),
         )
     }
+
+    /**
+     * Expands the includes written inside a block, at any depth.
+     *
+     * The prefix is the data path of the scope the block sits in: an include
+     * merges its module at the level of the statement that names it, so the
+     * module's own paths keep their names under that prefix.
+     */
+    private fun expandBlock(
+        block: Block,
+        path: String,
+        resolver: SourceResolver,
+        diagnostics: MutableList<IncludeDiagnostic>,
+        edges: MutableList<IncludeEdge>,
+        stack: MutableList<String>,
+        prefix: List<String>,
+    ): Block = Block(
+        expandStatements(block.statements, path, resolver, diagnostics, edges, stack, prefix),
+    )
+
+    private fun expandStatements(
+        statements: List<Statement>,
+        path: String,
+        resolver: SourceResolver,
+        diagnostics: MutableList<IncludeDiagnostic>,
+        edges: MutableList<IncludeEdge>,
+        stack: MutableList<String>,
+        prefix: List<String>,
+    ): List<Statement> {
+        val expanded = mutableListOf<Statement>()
+        for (statement in statements) {
+            val directive = (statement as? DirectiveStatement)?.directive
+            if (directive is IncludeDirective) {
+                expanded.addAll(
+                    expand(directive, path, resolver, diagnostics, edges, stack, prefix),
+                )
+                continue
+            }
+            when (statement) {
+                is BlockDefinition -> expanded.add(
+                    statement.copy(
+                        body = expandBlock(
+                            statement.body, path, resolver, diagnostics, edges, stack,
+                            childPrefix(statement, prefix),
+                        ),
+                    ),
+                )
+
+                is ActionStatement -> expanded.add(
+                    statement.copy(
+                        body = expandBlock(
+                            statement.body, path, resolver, diagnostics, edges, stack,
+                            prefix + statement.name,
+                        ),
+                    ),
+                )
+
+                is SourceStatement -> expanded.add(
+                    statement.copy(
+                        body = expandBlock(
+                            statement.body, path, resolver, diagnostics, edges, stack,
+                            prefix + statement.name,
+                        ),
+                    ),
+                )
+
+                is MatchStatement -> expanded.add(
+                    statement.copy(
+                        arms = statement.arms.map { arm ->
+                            arm.copy(
+                                body = when (val body = arm.body) {
+                                    is BlockBody -> body.copy(
+                                        block = expandBlock(
+                                            body.block, path, resolver, diagnostics, edges, stack,
+                                            prefix,
+                                        ),
+                                    )
+
+                                    is SingleStatement -> body
+                                },
+                            )
+                        },
+                    ),
+                )
+
+                else -> expanded.add(statement)
+            }
+        }
+        return expanded
+    }
+
+    /**
+     * The data path a block's body sits at.
+     *
+     * A `section` and a `page` introduce no data level (Spec-7.14), so their
+     * contents keep the path of the scope around them.
+     */
+    private fun childPrefix(statement: BlockDefinition, prefix: List<String>): List<String> =
+        when (statement.kind) {
+            BlockKind.SECTION, BlockKind.PAGE -> prefix
+            BlockKind.STATE -> listOf(statement.name)
+            else -> prefix + statement.name
+        }
 
     private fun expand(
         directive: IncludeDirective,
         from: String,
         resolver: SourceResolver,
         diagnostics: MutableList<IncludeDiagnostic>,
+        edges: MutableList<IncludeEdge>,
         stack: MutableList<String>,
+        prefix: List<String>,
     ): List<Statement> {
         val target = resolver.resolve(from, directive.path)
 
@@ -114,7 +218,8 @@ object Includes {
         }
 
         stack.add(target)
-        val expanded = expandDocument(included, target, resolver, diagnostics, stack)
+        edges.add(IncludeEdge(from, target, prefix, directive.alias))
+        val expanded = expandDocument(included, target, resolver, diagnostics, edges, stack)
         stack.removeAt(stack.size - 1)
 
         val ordered = mutableListOf<Statement>()
