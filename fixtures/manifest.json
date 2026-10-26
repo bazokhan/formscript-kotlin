@@ -25,8 +25,8 @@
     },
     {
       "path": "fixtures/spec-oracle.json",
-      "bytes": 30591,
-      "sha256": "4f404adc5dcd879d29763ba5c7cfadf6ceca6dd7b367553161e21d4979ca1b9d"
+      "bytes": 40639,
+      "sha256": "4120c3828bbf0340cecd7a1eb15c5dc2dd169110fa7c8a690963b8ac320aa7bc"
     }
   ]
 }

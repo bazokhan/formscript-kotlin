@@ -37,6 +37,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "int": null,
             "decimal": null
@@ -84,6 +85,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "int": "42",
             "decimal": "42"
@@ -125,6 +127,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "int": "42",
             "decimal": null
@@ -170,6 +173,7 @@
             "int: E-EVAL-05"
           ],
           "deferred": [],
+          "diagnostics": [],
           "output": null,
           "rule": "Spec-4.35: a field whose content is unparsed blocks submission and never reaches an output document."
         }
@@ -203,6 +207,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "a": null
           },
@@ -236,6 +241,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "a": "0"
           },
@@ -263,6 +269,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "rep.rep_2": []
           },
@@ -319,6 +326,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "rep.rep_2": [
               {
@@ -419,6 +427,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "rep.rep_2": [
               {
@@ -463,6 +472,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "f_1": null
           },
@@ -496,6 +506,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "f_1": true
           },
@@ -545,6 +556,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "a": null,
             "a_copy": null,
@@ -594,12 +606,65 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "a": "hello",
             "a_copy": "hello",
             "triggered": null
           },
           "rule": "Spec-7.4: a derived field is recomputed whenever a referenced value changes, so the copy carries the value that was just entered; the third field was not answered, so Spec-4.35 makes it an explicit null."
+        },
+        {
+          "name": "a write to the derived field",
+          "assignments": [
+            {
+              "path": [
+                "a_copy"
+              ],
+              "value": "x"
+            }
+          ],
+          "fields": [
+            {
+              "path": "a",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "a_copy",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "triggered",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [
+            "E-STATE-01"
+          ],
+          "output": {
+            "a": null,
+            "a_copy": null,
+            "triggered": null
+          },
+          "rule": "Spec-7.4: user input to a derived field MUST be rejected, so the write does not change the field and the transaction reports `E-STATE-01`; the field still holds what its expression produced (Spec-5.15)."
         }
       ]
     },
@@ -631,6 +696,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "details.details_2": [],
             "uuid": "65b585404b4c47cc921d142d219c5368"
@@ -685,6 +751,7 @@
             "details.details_2.0.fruits: E-VAL-01"
           ],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "details.details_2": [
               {
@@ -749,6 +816,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "details.details_2": [
               {
@@ -822,6 +890,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "details.details_2": [
               {
@@ -855,6 +924,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "rep.rep_2": []
           },
@@ -890,6 +960,7 @@
           },
           "codes": [],
           "deferred": [],
+          "diagnostics": [],
           "output": {
             "rep.rep_2": [
               {
@@ -898,6 +969,231 @@
             ]
           },
           "rule": "Spec-7.4: the derived field takes the value of the expression it declares; Spec-4.36: an integer is carried as the canonical decimal form, as a JSON string."
+        }
+      ]
+    },
+    {
+      "id": "enketo-constraint-dependency",
+      "corpus": "enketo-constraint-dependency",
+      "path": "corpus/forms/xforms/enketo-constraint-dependency.forms",
+      "sha256": "230fd25c17a4c5a64a5726e38018b42c3048ec5488522e258df18b2136c48df4",
+      "source": "// title: constraint depends on other value\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/constraint-dependency.xml\n// converted-from: XForms\n\nform enketo_constraint_dependency version = \"1.0\", title = \"constraint depends on other value\" {\n  text {\n    \"b\": \"enter text\"\n    \"c\": \"enter text\"\n  }\n  field b {\n    type = string\n    label = t(\"b\")\n  }\n  field c {\n    type = string\n    label = t(\"c\")\n    validate {\n      custom = b != \"a\"\n    }\n  }\n  output {\n    b: string\n    c: string\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "b",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "c",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "b": null,
+            "c": null
+          },
+          "rule": "Spec-6.8: a strict comparison with an absent operand yields absence, and Spec-10.6: `null` is a valid outcome of a `custom` constraint, so the constraint does not fail while the field it reads is unanswered; Spec-4.35: an applicable field whose content is empty is an explicit JSON null."
+        },
+        {
+          "name": "the field it reads is answered, and the rule holds",
+          "assignments": [
+            {
+              "path": [
+                "b"
+              ],
+              "value": "b"
+            }
+          ],
+          "fields": [
+            {
+              "path": "b",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "b"
+            },
+            {
+              "path": "c",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "b": "b",
+            "c": null
+          },
+          "rule": "Spec-10.6: the expression returns `true`, so the constraint passes; Spec-9.3: the `validate` expression is a derived node, so the constraint is judged again when the field it reads changes."
+        },
+        {
+          "name": "the field it reads breaks the rule, and this one is answered",
+          "assignments": [
+            {
+              "path": [
+                "b"
+              ],
+              "value": "a"
+            },
+            {
+              "path": [
+                "c"
+              ],
+              "value": "x"
+            }
+          ],
+          "fields": [
+            {
+              "path": "b",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "a"
+            },
+            {
+              "path": "c",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "x"
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "c",
+            "invalid": [
+              "c"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "c: E-VAL-02"
+          ],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "b": "a",
+            "c": "x"
+          },
+          "rule": "Spec-10.6: the expression returns `false`, which is neither `true` nor a string nor `null`, so the constraint fails; §14.6: a violated constraint is reported under `E-VAL-02`, and the field is invalid (Spec-5.11); Spec-4.35: an invalid field is still projected - only `unparsed` or `failed` content withholds the document."
+        }
+      ]
+    },
+    {
+      "id": "enketo-pages-nolabel",
+      "corpus": "enketo-pages-nolabel",
+      "path": "corpus/forms/xforms/enketo-pages-nolabel.forms",
+      "sha256": "945907dfe180602c5258086ae154b23643af26096428f618ea3a12992d0ad767",
+      "source": "// title: test survey\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/pages-nolabel.xml\n// converted-from: XForms\n\nform enketo_pages_nolabel version = \"1.0\", title = \"test survey\" {\n  group page1 {\n    field note1 {\n      type = string\n      readonly = true\n    }\n  }\n  group page2 {\n    field text1 {\n      type = string\n    }\n  }\n  output {\n    page1.note1: string\n    page2.text1: string\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "page1.note1",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "page2.text1",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "page1.note1": null,
+            "page2.text1": null
+          },
+          "rule": "Spec-7.14: a group contributes a data level, so the paths of its children are page1.note1 and page2.text1; Spec-4.35: an applicable field whose content is empty is an explicit JSON null."
+        },
+        {
+          "name": "the second page answered",
+          "assignments": [
+            {
+              "path": [
+                "page2",
+                "text1"
+              ],
+              "value": "hello"
+            }
+          ],
+          "fields": [
+            {
+              "path": "page1.note1",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "page2.text1",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "hello"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "page1.note1": null,
+            "page2.text1": "hello"
+          },
+          "rule": "Spec-7.14: the output entry names the group own path, and the group contributes a data level; Spec-4.35: the field that was not answered is an explicit JSON null."
         }
       ]
     }

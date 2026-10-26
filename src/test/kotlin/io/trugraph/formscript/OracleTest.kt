@@ -48,7 +48,7 @@ class OracleTest {
                 val assignments = run.assignments.map { assignment ->
                     Assignment(assignment.path, valueOf(assignment.value))
                 }
-                engine.applyInput(assignments)
+                val result = engine.applyInput(assignments)
 
                 // The field values: the three stored axes, and the value read (Spec-5.8).
                 val actualFields = engine.exportSnapshot().fields.map { field ->
@@ -114,6 +114,15 @@ class OracleTest {
                         "    the deferred constraints differ\n" +
                         "      this runtime gives $actualDeferred\n" +
                         "      the specification gives ${run.deferred}"
+                }
+
+                // The diagnostics the transaction reports.
+                val actualDiagnostics = result.diagnostics.map { it.code }
+                if (actualDiagnostics != run.diagnostics) {
+                    failures += "${document.id}: ${run.name} — ${run.rule}\n" +
+                        "    the diagnostics differ\n" +
+                        "      this runtime gives $actualDiagnostics\n" +
+                        "      the specification gives ${run.diagnostics}"
                 }
 
                 // The output document.

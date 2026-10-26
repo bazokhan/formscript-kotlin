@@ -156,6 +156,7 @@ data class OracleRun(
     val validity: OracleValidity,
     val codes: List<String>,
     val deferred: List<String>,
+    val diagnostics: List<String>,
     val output: Json?,
     val rule: String,
 )
@@ -409,6 +410,7 @@ object Fixtures {
                             validity = readOracleValidity(run.fieldOrNull("validity")),
                             codes = run.arr("codes").map { (it as Json.Str).value },
                             deferred = run.arr("deferred").map { (it as Json.Str).value },
+                            diagnostics = run.arr("diagnostics").map { (it as Json.Str).value },
                             output = run.fieldOrNull("output"),
                             rule = run.str("rule"),
                         )
