@@ -1,5 +1,6 @@
 package io.trugraph.formscript
 
+import io.trugraph.formscript.runtime.Value
 import java.nio.file.Files
 import java.nio.file.Path
 import java.nio.file.Paths
@@ -142,6 +143,14 @@ data class OracleValidity(
 )
 
 /**
+ * The state of a source, as the host resolved it (Spec-11.7).
+ *
+ * A source is resolved by the host, not by the document, so the oracle says
+ * what the host said: the status of each source, and the value it yielded.
+ */
+data class OracleSource(val status: String, val value: Value?)
+
+/**
  * One run of an oracle document: the assignments, and the four surfaces they produce.
  *
  * The expected values are the ones the specification gives, read out of the specification
@@ -157,6 +166,7 @@ data class OracleRun(
     val codes: List<String>,
     val deferred: List<String>,
     val diagnostics: List<String>,
+    val sources: Map<String, OracleSource>,
     val output: Json?,
     val rule: String,
 )
@@ -421,6 +431,7 @@ object Fixtures {
                             codes = run.arr("codes").map { (it as Json.Str).value },
                             deferred = run.arr("deferred").map { (it as Json.Str).value },
                             diagnostics = run.arr("diagnostics").map { (it as Json.Str).value },
+                            sources = readOracleSources(run.fieldOrNull("sources")),
                             output = run.fieldOrNull("output"),
                             rule = run.str("rule"),
                         )
@@ -442,6 +453,18 @@ object Fixtures {
         )
     }
 
+    /** The state of the sources a run's host resolved, by name (Spec-11.7). */
+    private fun readOracleSources(json: Json?): Map<String, OracleSource> {
+        val sources = json as? Json.Obj ?: return emptyMap()
+        return sources.entries.mapValues { (_, source) ->
+            val entry = source as Json.Obj
+            OracleSource(
+                status = entry.str("status"),
+                value = entry.fieldOrNull("value")?.toValue(),
+            )
+        }
+    }
+
     private fun readCorpusForms(path: Path): List<CorpusFormDocument> {
         val json = JsonReader.parse(Files.readString(path)) as Json.Obj
         return json.arr("documents").map { document ->
@@ -460,4 +483,14 @@ object Fixtures {
 
     fun sha256(bytes: ByteArray): String =
         MessageDigest.getInstance("SHA-256").digest(bytes).joinToString("") { "%02x".format(it.toInt() and 0xff) }
+}
+
+/** The data-plane value a JSON value denotes (Spec-5.2). */
+private fun Json.toValue(): Value = when (this) {
+    is Json.Str -> Value.Text(value)
+    is Json.Num -> Value.Fraction(java.math.BigDecimal(text))
+    is Json.Flag -> Value.Flag(value)
+    is Json.Null -> Value.Unknown
+    is Json.Arr -> Value.Items(items.map { it.toValue() })
+    is Json.Obj -> Value.Record(entries.mapValues { (_, entry) -> entry.toValue() })
 }

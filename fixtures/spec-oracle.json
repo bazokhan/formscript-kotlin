@@ -1,6 +1,6 @@
 {
   "description": "Expected values read out of the specification, for a sample of the corpus and for the specification's own examples. The expected values were written from the specification before any implementation was run, so a runtime that satisfies them satisfies the specification and not merely the first implementation. Each run names the statements that give its expected value. The corpus fixtures beside this one are the differential: they carry the first implementation's answers, and this file carries the specification's.",
-  "specRevision": 26,
+  "specRevision": 27,
   "documents": [
     {
       "id": "enketo-number-input-widgets",
@@ -1725,6 +1725,197 @@
             "income": "900000"
           },
           "rule": "Spec-10.5: severity `warning` does not block submit; Spec-5.11: a constraint of severity `warning` that fails does not make the field `invalid`; §14.6: the violation is reported under `E-VAL-02`, the code the kind carries; Spec-4.36: the number is serialised as a JSON string carrying the canonical decimal form."
+        }
+      ]
+    },
+    {
+      "id": "sources",
+      "corpus": "examples",
+      "path": "examples/sources.forms",
+      "sha256": "e89071c12122fba773b487ed7d493a07aecca9dd4a8f8a6f186efb62fdd94949",
+      "source": "// title: A choice set that comes from a source\n// source: written for the specification oracle\n//\n// The choice set of a field that declares `optionsFrom` is what the source\n// yielded, and the source is resolved by the host, not by the document. Three\n// states are specified: it has resolved, it has not resolved yet, and it\n// failed. The first constrains the value, and the other two leave the choice\n// set empty.\n\nform sources version = \"1.0\", title = \"A choice set that comes from a source\" {\n  source countries {\n    url   = \"https://example.org/countries\"\n    cache = \"1h\"\n    type  = array of object { value: string, label: string }\n  }\n\n  field country {\n    type = string\n    label = \"Country\"\n    optionsFrom = countries\n  }\n\n  output { country: string }\n}\n",
+      "runs": [
+        {
+          "name": "the source has resolved and the value is among the options",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "nl"
+            }
+          ],
+          "fields": [
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "nl"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "sources": {
+            "countries": {
+              "status": "ready",
+              "value": [
+                {
+                  "value": "nl",
+                  "label": "Netherlands"
+                },
+                {
+                  "value": "usa",
+                  "label": "United States"
+                }
+              ]
+            }
+          },
+          "output": {
+            "country": "nl"
+          },
+          "rule": "Spec-4.26: the choice set of the field is what the source yielded; Spec-10.30: the value is among the option keys, so the constraint passes."
+        },
+        {
+          "name": "the source has resolved and the value is outside the options",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "de"
+            }
+          ],
+          "fields": [
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "de"
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "country",
+            "invalid": [
+              "country"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "country: E-VAL-02: error"
+          ],
+          "deferred": [],
+          "diagnostics": [],
+          "sources": {
+            "countries": {
+              "status": "ready",
+              "value": [
+                {
+                  "value": "nl",
+                  "label": "Netherlands"
+                },
+                {
+                  "value": "usa",
+                  "label": "United States"
+                }
+              ]
+            }
+          },
+          "output": {
+            "country": "de"
+          },
+          "rule": "Spec-10.30: the value is not among the option keys, so it violates the choice set and the field is invalid (Spec-5.11); §14.6: the violation is reported under `E-VAL-02`; Spec-4.35: the value keeps its content and is still projected."
+        },
+        {
+          "name": "the source has not resolved",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "de"
+            }
+          ],
+          "fields": [
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "de"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "sources": {
+            "countries": {
+              "status": "pending"
+            }
+          },
+          "output": {
+            "country": "de"
+          },
+          "rule": "Spec-11.7: the choice set is empty until the source resolves; Spec-10.31: an empty choice set accepts any value of the declared type, so the field is valid."
+        },
+        {
+          "name": "the source failed",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "de"
+            }
+          ],
+          "fields": [
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "de"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [
+            "E-IO-01"
+          ],
+          "sources": {
+            "countries": {
+              "status": "error"
+            }
+          },
+          "output": {
+            "country": "de"
+          },
+          "rule": "Spec-11.11: the source failed, so the field is left without a choice set and the failure is reported as `E-IO-01`; Spec-10.31: an empty choice set accepts any value of the declared type, so the field is valid and the form is submittable."
         }
       ]
     }

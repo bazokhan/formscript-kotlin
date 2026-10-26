@@ -4,6 +4,7 @@ import io.trugraph.formscript.engine.Assignment
 import io.trugraph.formscript.engine.Engine
 import io.trugraph.formscript.engine.EngineOptions
 import io.trugraph.formscript.engine.RepeatMutation
+import io.trugraph.formscript.engine.SourceStatus
 import io.trugraph.formscript.engine.snapshotValue
 import io.trugraph.formscript.runtime.Value
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -48,7 +49,14 @@ class OracleTest {
         val failures = mutableListOf<String>()
         for (document in documents) {
             for (run in document.runs) {
-                val engine = Engine(FormScript.parse(document.source), EngineOptions(now = { now }))
+                val engine = Engine(
+                    FormScript.parse(document.source),
+                    EngineOptions(
+                        now = { now },
+                        sourceStatus = { name -> run.sources[name]?.let { statusOf(it.status) } },
+                        sourceValue = { name -> run.sources[name]?.value },
+                    ),
+                )
                 for (repeat in run.repeats) {
                     repeat(repeat.count) { engine.mutateRepeat(repeat.path, RepeatMutation.Add) }
                 }
@@ -173,6 +181,15 @@ class OracleTest {
         is Json.Flag -> Value.Flag(json.value)
         is Json.Num -> Value.Fraction(BigDecimal(json.text))
         else -> error("the oracle assigns a value that is not a string, a boolean or a number")
+    }
+
+    /** The status of a source, as the oracle names it (Spec-11.7). */
+    private fun statusOf(status: String): SourceStatus = when (status) {
+        "idle" -> SourceStatus.IDLE
+        "pending" -> SourceStatus.PENDING
+        "ready" -> SourceStatus.READY
+        "error" -> SourceStatus.ERROR
+        else -> error("the oracle names a source status that is not one: $status")
     }
 
     /**

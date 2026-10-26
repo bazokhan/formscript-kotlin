@@ -119,6 +119,51 @@ class ChoiceSetTest {
     }
 
     @Test
+    fun `carries the failure of a source that failed`() {
+        val engine = engineOf(
+            OPTIONS_FROM,
+            EngineOptions(
+                sourceStatus = { name -> if (name == "countries") SourceStatus.ERROR else null },
+            ),
+        )
+        val result = engine.applyInput(
+            listOf(io.trugraph.formscript.engine.Assignment(listOf("name"), Value.Text("Ada"))),
+        )
+        assertEquals(listOf("E-IO-01"), result.diagnostics.map { it.code })
+        assertTrue(result.committed)
+    }
+
+    @Test
+    fun `carries no failure for a source that yielded no values`() {
+        val engine = engineOf(
+            OPTIONS_FROM,
+            EngineOptions(
+                sourceValue = { name -> if (name == "countries") Value.Items(emptyList()) else null },
+                sourceStatus = { name -> if (name == "countries") SourceStatus.READY else null },
+            ),
+        )
+        val result = engine.applyInput(
+            listOf(io.trugraph.formscript.engine.Assignment(listOf("name"), Value.Text("Ada"))),
+        )
+        assertEquals(emptyList<String>(), result.diagnostics.map { it.code })
+        assertTrue(result.committed)
+    }
+
+    @Test
+    fun `the field of a failed source accepts any value of its type`() {
+        val engine = engineOf(
+            OPTIONS_FROM,
+            EngineOptions(
+                sourceStatus = { name -> if (name == "countries") SourceStatus.ERROR else null },
+            ),
+        )
+        val result = engine.applyInput(
+            listOf(io.trugraph.formscript.engine.Assignment(listOf("country"), Value.Text("ZZ"))),
+        )
+        assertEquals(emptyList<Any>(), result.violations)
+    }
+
+    @Test
     fun `reports a value outside the enum of the field as E-TYPE-04`() {
         val engine = engineOf(
             """

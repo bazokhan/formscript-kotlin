@@ -549,6 +549,10 @@ class Engine(
             }
         }
 
+        // A source that failed carries its failure (Spec-11.11); a source that
+        // yielded no values carries nothing.
+        allDiagnostics += sourceFailures()
+
         // Step 6: validity.
         val choiceFailure = checkChoiceSets()
         if (choiceFailure != null) {
@@ -578,6 +582,32 @@ class Engine(
             deferred = validity.deferred,
             validity = validity,
         )
+    }
+
+    /**
+     * The failures of the sources a field depends on (Spec-11.11).
+     *
+     * A source that failed carries its failure; a source that yielded no values
+     * carries nothing. The failure is a notice and not a failure of the
+     * transaction: the fields that depend on the source are left without a
+     * choice set, and the form still works (Spec-11.7). One failure is
+     * reported once, however many fields depend on the source.
+     */
+    private fun sourceFailures(): List<Diagnostic> {
+        val failures = mutableListOf<Diagnostic>()
+        val reported = mutableSetOf<String>()
+        for (entity in model.entities) {
+            if (entity.kind != EntityKind.FIELD && entity.kind != EntityKind.CHOICE) continue
+            val source = entity.optionsFrom ?: continue
+            if (options.sourceStatus(source) != SourceStatus.ERROR) continue
+            if (!reported.add(source)) continue
+            failures += Diagnostic(
+                "E-IO-01",
+                "the source '$source' could not be fetched",
+                "warning",
+            )
+        }
+        return failures
     }
 
     /** A value of a source outside the enum of the field it feeds is `E-TYPE-04` (Spec-4.28). */
