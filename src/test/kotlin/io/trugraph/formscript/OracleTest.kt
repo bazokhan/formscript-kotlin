@@ -107,15 +107,20 @@ class OracleTest {
                         "      the specification gives $expectedValidity"
                 }
 
-                // The validation error codes: what failed, and what was deferred.
-                val actualCodes = validity.violations.map { "${it.path.joinToString(".")}: ${it.code}" }
+                // The validation error codes: what failed, what was deferred, and how
+                // severe each of them is (Spec-10.18).
+                val actualCodes = validity.violations.map {
+                    "${it.path.joinToString(".")}: ${it.code}: ${it.severity}"
+                }
                 if (actualCodes != run.codes) {
                     failures += "${document.id}: ${run.name} — ${run.rule}\n" +
                         "    the error codes differ\n" +
                         "      this runtime gives $actualCodes\n" +
                         "      the specification gives ${run.codes}"
                 }
-                val actualDeferred = validity.deferred.map { "${it.path.joinToString(".")}: ${it.code}" }
+                val actualDeferred = validity.deferred.map {
+                    "${it.path.joinToString(".")}: ${it.code}: ${it.severity}"
+                }
                 if (actualDeferred != run.deferred) {
                     failures += "${document.id}: ${run.name} — ${run.rule}\n" +
                         "    the deferred constraints differ\n" +

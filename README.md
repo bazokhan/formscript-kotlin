@@ -17,9 +17,9 @@ written down rather than inferred:
 | | |
 |---|---|
 | Specification revision | 26 |
-| Specification SHA-256 | `88ef88c256b1bea62eef04b5e8e4eb6cc0f8b9cc1af874022aee74b3ca6c179f` |
+| Specification SHA-256 | `dc4eecf756243e0a1fecf0d99ebd46610049ba1aa6fe41d859c2eec4eab478e7` |
 | Repository | `bazokhan/formscript` |
-| Commit | `57c1594e4d9c8fb33f26927074cca46ee35e154c` |
+| Commit | `35c8477c9fbd97b6d943e48b927e76c05fb96c00` |
 
 The pin lives in
 [`SpecPin.kt`](src/main/kotlin/io/trugraph/formscript/SpecPin.kt). The test suite checks
@@ -52,7 +52,7 @@ The specification's repository is private, so the fixtures are copied here rathe
 fetched by the CI. To refresh them:
 
 ```bash
-commit=57c1594e4d9c8fb33f26927074cca46ee35e154c
+commit=35c8477c9fbd97b6d943e48b927e76c05fb96c00
 for name in manifest.json conformance.json corpus.json corpus-forms.json spec-oracle.json; do
   gh api "repos/bazokhan/formscript/contents/fixtures/$name?ref=$commit" --jq .content \
     | base64 -d > "fixtures/$name"

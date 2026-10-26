@@ -215,6 +215,13 @@ class CorpusValueDifferentialTest {
             if (codes != expectedCodes) {
                 problems.add("$path reports $codes here and $expectedCodes there")
             }
+            // The severity of a violation is part of what a runtime reports: a
+            // warning is guidance and an error stops the form (Spec-10.18).
+            val severities = other.result.violations.map { "${it.code}: ${it.severity}" }.sorted()
+            val expectedSeverities = field.violations.map { "${it.code}: ${it.severity}" }.sorted()
+            if (severities != expectedSeverities) {
+                problems.add("$path reports $severities here and $expectedSeverities there")
+            }
         }
         for (path in mine.keys) {
             if (path !in there) problems.add("$path has a judgement here and none there")

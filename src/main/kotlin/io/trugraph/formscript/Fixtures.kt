@@ -111,8 +111,8 @@ data class CorpusFieldValidity(
     val violations: List<CorpusViolation>,
 )
 
-/** A violation, by the code the specification names. */
-data class CorpusViolation(val code: String, val kind: String)
+/** A violation, by the code the specification names, and by the severity it carries. */
+data class CorpusViolation(val code: String, val kind: String, val severity: String)
 
 /** An error the first implementation reports for a converted form. */
 data class CorpusError(val code: String, val severity: String)
@@ -370,7 +370,11 @@ object Fixtures {
                     path = field.arr("path").map { (it as Json.Str).value },
                     validity = field.str("validity"),
                     violations = field.arr("violations").map { violation ->
-                        CorpusViolation(violation.str("code"), violation.str("kind"))
+                        CorpusViolation(
+                            violation.str("code"),
+                            violation.str("kind"),
+                            violation.str("severity"),
+                        )
                     },
                 )
             },

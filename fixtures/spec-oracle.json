@@ -170,7 +170,7 @@
             "pending": []
           },
           "codes": [
-            "int: E-EVAL-05"
+            "int: E-EVAL-05: error"
           ],
           "deferred": [],
           "diagnostics": [],
@@ -748,7 +748,7 @@
             "pending": []
           },
           "codes": [
-            "details.details_2.0.fruits: E-VAL-01"
+            "details.details_2.0.fruits: E-VAL-01: error"
           ],
           "deferred": [],
           "diagnostics": [],
@@ -1098,7 +1098,7 @@
             "pending": []
           },
           "codes": [
-            "c: E-VAL-02"
+            "c: E-VAL-02: error"
           ],
           "deferred": [],
           "diagnostics": [],
@@ -1241,7 +1241,7 @@
           },
           "codes": [],
           "deferred": [
-            "confirm_country: E-VAL-05"
+            "confirm_country: E-VAL-05: error"
           ],
           "diagnostics": [
             "E-VAL-05"
@@ -1297,7 +1297,7 @@
           },
           "codes": [],
           "deferred": [
-            "confirm_country: E-VAL-05"
+            "confirm_country: E-VAL-05: error"
           ],
           "diagnostics": [
             "E-VAL-05"
@@ -1354,10 +1354,10 @@
             ]
           },
           "codes": [
-            "country: E-VAL-02"
+            "country: E-VAL-02: error"
           ],
           "deferred": [
-            "confirm_country: E-VAL-05"
+            "confirm_country: E-VAL-05: error"
           ],
           "diagnostics": [
             "E-VAL-05"
@@ -1474,7 +1474,7 @@
             "pending": []
           },
           "codes": [
-            "confirm_country: E-VAL-03"
+            "confirm_country: E-VAL-03: error"
           ],
           "deferred": [],
           "diagnostics": [],
@@ -1530,10 +1530,10 @@
             ]
           },
           "codes": [
-            "age: E-VAL-02"
+            "age: E-VAL-02: error"
           ],
           "deferred": [
-            "confirm_country: E-VAL-05"
+            "confirm_country: E-VAL-05: error"
           ],
           "diagnostics": [
             "E-VAL-05"
@@ -1717,7 +1717,7 @@
             "pending": []
           },
           "codes": [
-            "income: E-VAL-02"
+            "income: E-VAL-02: warning"
           ],
           "deferred": [],
           "diagnostics": [],

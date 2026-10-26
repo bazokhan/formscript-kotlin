@@ -1064,7 +1064,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -1079,7 +1080,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -1129,7 +1131,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -1181,7 +1184,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -2511,7 +2515,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -2523,7 +2528,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -2535,7 +2541,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -2547,7 +2554,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -2559,7 +2567,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -2571,7 +2580,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -2583,7 +2593,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -2595,7 +2606,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -2607,7 +2619,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -2619,7 +2632,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           }
@@ -3448,7 +3462,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -3461,7 +3476,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -3474,7 +3490,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -3487,7 +3504,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -3526,7 +3544,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -3549,7 +3568,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -3563,7 +3583,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -3577,7 +3598,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -3837,7 +3859,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -4400,7 +4423,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -4526,7 +4550,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -4549,7 +4574,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -4563,7 +4589,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -4577,7 +4604,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -4622,7 +4650,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -5205,7 +5234,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "length"
+                  "kind": "length",
+                  "severity": "error"
                 }
               ]
             },
@@ -5263,7 +5293,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "length"
+                  "kind": "length",
+                  "severity": "error"
                 }
               ]
             },
@@ -5285,7 +5316,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "pattern"
+                  "kind": "pattern",
+                  "severity": "error"
                 }
               ]
             },
@@ -5298,7 +5330,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "pattern"
+                  "kind": "pattern",
+                  "severity": "error"
                 }
               ]
             },
@@ -5311,7 +5344,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "pattern"
+                  "kind": "pattern",
+                  "severity": "error"
                 }
               ]
             },
@@ -6253,7 +6287,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "length"
+                  "kind": "length",
+                  "severity": "error"
                 }
               ]
             },
@@ -6275,7 +6310,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "pattern"
+                  "kind": "pattern",
+                  "severity": "error"
                 }
               ]
             },
@@ -6288,7 +6324,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "pattern"
+                  "kind": "pattern",
+                  "severity": "error"
                 }
               ]
             },
@@ -8522,7 +8559,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -8570,7 +8608,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -8591,7 +8630,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -8612,7 +8652,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -8890,7 +8931,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -8909,7 +8951,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9019,7 +9062,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9060,7 +9104,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9081,7 +9126,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9110,7 +9156,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9123,7 +9170,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9136,7 +9184,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9687,7 +9736,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9699,7 +9749,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9711,7 +9762,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9730,7 +9782,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9742,7 +9795,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9790,7 +9844,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9803,7 +9858,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9832,7 +9888,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9853,7 +9910,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9882,7 +9940,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -9895,7 +9954,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10076,7 +10136,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -10109,7 +10170,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -10165,7 +10227,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -10210,7 +10273,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -10247,7 +10311,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -10316,7 +10381,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10328,7 +10394,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10341,7 +10408,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10354,7 +10422,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10367,7 +10436,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10380,7 +10450,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10393,7 +10464,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10406,7 +10478,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10420,7 +10493,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10434,7 +10508,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10703,7 +10778,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -10807,7 +10883,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10826,7 +10903,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10838,7 +10916,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10850,7 +10929,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10862,7 +10942,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10874,7 +10955,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10886,7 +10968,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -10898,7 +10981,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -14918,7 +15002,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -14930,7 +15015,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           }
@@ -15003,7 +15089,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -15015,7 +15102,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           }
@@ -30453,7 +30541,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -30465,7 +30554,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -30477,7 +30567,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -30489,7 +30580,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -30501,7 +30593,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -30513,7 +30606,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -30525,7 +30619,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -30537,7 +30632,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -30549,7 +30645,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -30561,7 +30658,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           }
@@ -34202,7 +34300,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -34223,7 +34322,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -34300,7 +34400,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -34329,7 +34430,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38582,7 +38684,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38601,7 +38704,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38613,7 +38717,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38632,7 +38737,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38651,7 +38757,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38685,7 +38792,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38698,7 +38806,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38710,7 +38819,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38729,7 +38839,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38748,7 +38859,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38760,7 +38872,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38772,7 +38885,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38898,7 +39012,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -38917,7 +39032,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39167,7 +39283,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39186,7 +39303,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39212,7 +39330,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39238,7 +39357,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39264,7 +39384,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39290,7 +39411,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39316,7 +39438,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39342,7 +39465,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39368,7 +39492,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39558,7 +39683,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39584,7 +39710,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39596,7 +39723,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39699,7 +39827,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39753,7 +39882,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39801,7 +39931,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39822,7 +39953,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39843,7 +39975,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39864,7 +39997,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39891,7 +40025,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39910,7 +40045,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -39929,7 +40065,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -40004,7 +40141,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40030,7 +40168,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40056,7 +40195,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40082,7 +40222,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40108,7 +40249,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40134,7 +40276,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40160,7 +40303,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40186,7 +40330,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40212,7 +40357,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40238,7 +40384,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40264,7 +40411,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40304,7 +40452,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40337,7 +40486,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40370,7 +40520,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40403,7 +40554,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -40436,7 +40588,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -45385,7 +45538,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -45490,7 +45644,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -45567,7 +45722,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -45707,7 +45863,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -45908,7 +46065,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -45923,7 +46081,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -46133,7 +46292,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -46853,7 +47013,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -46868,7 +47029,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -46987,7 +47149,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -47003,7 +47166,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -47156,7 +47320,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -47172,7 +47337,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -47773,7 +47939,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -47789,7 +47956,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -47964,7 +48132,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -47980,7 +48149,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48206,7 +48376,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48222,7 +48393,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48376,7 +48548,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48391,7 +48564,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48426,7 +48600,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48441,7 +48616,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48580,7 +48756,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -48644,7 +48821,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48659,7 +48837,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48694,7 +48873,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -48709,7 +48889,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -48724,7 +48905,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48739,7 +48921,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48774,7 +48957,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -48789,7 +48973,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -48804,7 +48989,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48819,7 +49005,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -48924,7 +49111,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -48961,7 +49149,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -50577,7 +50766,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -50594,7 +50784,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -51008,7 +51199,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51034,7 +51226,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51060,7 +51253,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51086,7 +51280,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51112,7 +51307,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51138,7 +51334,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51164,7 +51361,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51190,7 +51388,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51216,7 +51415,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51242,7 +51442,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51268,7 +51469,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51308,7 +51510,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51341,7 +51544,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51374,7 +51578,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51407,7 +51612,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -51440,7 +51646,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -53310,7 +53517,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           }
@@ -55031,7 +55239,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -56824,7 +57033,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -58330,7 +58540,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -61634,7 +61845,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -63046,7 +63258,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -63291,7 +63504,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           }
@@ -64313,7 +64527,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -64325,7 +64540,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           }
@@ -64388,7 +64604,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -64400,7 +64617,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             }
@@ -65319,7 +65537,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           }
@@ -65526,7 +65745,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           },
@@ -65672,7 +65892,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -65684,7 +65905,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             },
@@ -66207,7 +66429,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           }
@@ -66291,7 +66514,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             }
@@ -66805,7 +67029,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -66820,7 +67045,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -68970,7 +69196,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           }
@@ -69108,7 +69335,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -69268,7 +69496,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -69289,7 +69518,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -69302,7 +69532,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -69315,7 +69546,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -69328,7 +69560,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -69341,7 +69574,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -69354,7 +69588,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -69375,7 +69610,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -69396,7 +69632,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -69409,7 +69646,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -69422,7 +69660,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -73442,7 +73681,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -73454,7 +73694,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -73466,7 +73707,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -73478,7 +73720,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -73490,7 +73733,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -73502,7 +73746,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -73514,7 +73759,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -73526,7 +73772,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -73552,7 +73799,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -73585,7 +73833,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -77534,7 +77783,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -77555,7 +77805,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -77568,7 +77819,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -77581,7 +77833,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -77594,7 +77847,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -77607,7 +77861,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -77620,7 +77875,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -77641,7 +77897,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -77662,7 +77919,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -77675,7 +77933,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -77688,7 +77947,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -81708,7 +81968,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -81720,7 +81981,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -81732,7 +81994,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -81744,7 +82007,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -81756,7 +82020,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -81768,7 +82033,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -81780,7 +82046,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -81792,7 +82059,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -81818,7 +82086,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -81851,7 +82120,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -82828,7 +83098,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -82841,7 +83112,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -83710,7 +83982,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -83729,7 +84002,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -83839,7 +84113,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -83858,7 +84133,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             }
@@ -83905,7 +84181,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -83917,7 +84194,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -83929,7 +84207,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -83941,7 +84220,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -83953,7 +84233,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -83965,7 +84246,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -83977,7 +84259,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -83989,7 +84272,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -84008,7 +84292,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -84020,7 +84305,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -84060,7 +84346,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -84072,7 +84359,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -84084,7 +84372,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -84096,7 +84385,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           }
@@ -84397,7 +84687,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -84591,7 +84882,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -84603,7 +84895,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -84622,7 +84915,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -84641,7 +84935,8 @@
             "violations": [
               {
                 "code": "E-EVAL-05",
-                "kind": "type"
+                "kind": "type",
+                "severity": "error"
               }
             ]
           }
@@ -84737,7 +85032,8 @@
               "violations": [
                 {
                   "code": "E-EVAL-05",
-                  "kind": "type"
+                  "kind": "type",
+                  "severity": "error"
                 }
               ]
             }
@@ -85593,7 +85889,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -85714,7 +86011,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -86331,7 +86629,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -86636,7 +86935,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87142,7 +87442,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87154,7 +87455,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87166,7 +87468,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87178,7 +87481,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87190,7 +87494,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87202,7 +87507,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87214,7 +87520,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87226,7 +87533,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87245,7 +87553,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87257,7 +87566,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87297,7 +87607,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87309,7 +87620,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87321,7 +87633,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -87333,7 +87646,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           }
@@ -87637,7 +87951,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -88061,7 +88376,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -88921,7 +89237,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -88933,7 +89250,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -88945,7 +89263,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -88957,7 +89276,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -88976,7 +89296,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -88995,7 +89316,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -89065,7 +89387,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -89077,7 +89400,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -89089,7 +89413,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -89108,7 +89433,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -89127,7 +89453,8 @@
               "violations": [
                 {
                   "code": "E-VAL-01",
-                  "kind": "required"
+                  "kind": "required",
+                  "severity": "error"
                 }
               ]
             },
@@ -89422,7 +89749,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -89441,7 +89769,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -89551,7 +89880,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -89570,7 +89900,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             }
@@ -89617,7 +89948,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -89643,7 +89975,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -89655,7 +89988,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -89751,7 +90085,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -89763,7 +90098,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -89775,7 +90111,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -89787,7 +90124,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -89813,7 +90151,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -90105,7 +90444,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -90117,7 +90457,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -90129,7 +90470,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -90141,7 +90483,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -90153,7 +90496,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -90287,7 +90631,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -90424,7 +90769,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -90450,7 +90796,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             }
@@ -90482,7 +90829,8 @@
             "violations": [
               {
                 "code": "E-VAL-01",
-                "kind": "required"
+                "kind": "required",
+                "severity": "error"
               }
             ]
           },
@@ -93987,7 +94335,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
@@ -93999,7 +94348,8 @@
               "violations": [
                 {
                   "code": "E-VAL-02",
-                  "kind": "custom"
+                  "kind": "custom",
+                  "severity": "error"
                 }
               ]
             },
