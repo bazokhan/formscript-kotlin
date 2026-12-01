@@ -10,13 +10,13 @@
     },
     {
       "path": "fixtures/corpus-forms.json",
-      "bytes": 1940663,
-      "sha256": "eef9e1cbb1e965b5104a7859edb27de6f4231ce91eba5326477a8f9eb753ba53"
+      "bytes": 1279080,
+      "sha256": "63e3bc5856ca7e01c22db83b5e42953b11bc175c314091e3c7729509106f5ed2"
     },
     {
       "path": "fixtures/corpus.json",
-      "bytes": 3484542,
-      "sha256": "26389ef15d5c5656daef49f8b185f7b1549d704c8989ad552f9d668ac23c2077"
+      "bytes": 2290066,
+      "sha256": "c586f1c9800e690352b5a66621ee1bd96344d758d8c8ee65200f9ffdf402bd22"
     },
     {
       "path": "fixtures/includes.json",
@@ -25,8 +25,8 @@
     },
     {
       "path": "fixtures/spec-oracle.json",
-      "bytes": 65111,
-      "sha256": "a2b7a5a02641d702ea66bbcfb6d93313d7e058ba2bcb87b6b456d807602c30e9"
+      "bytes": 67932,
+      "sha256": "3140d5315b17e6be820721acff6096bf3008b92130c3ee45529b295a161a8965"
     }
   ]
 }

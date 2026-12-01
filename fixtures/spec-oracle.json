@@ -6,8 +6,8 @@
       "id": "enketo-number-input-widgets",
       "corpus": "xforms",
       "path": "corpus/forms/xforms/enketo-number-input-widgets.forms",
-      "sha256": "8c9b035893813961df46dd2ad58b03dc0899b3e8fd5318361505604c42c66290",
-      "source": "// title: Number input widgets\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/number-input-widgets.xml\n// converted-from: XForms\n\nform enketo_number_input_widgets version = \"1.0\", title = \"Number input widgets\" {\n  text {\n    \"int\": \"Integer\"\n    \"decimal\": \"Decimal\"\n  }\n  field int {\n    type = integer\n    label = t(\"int\")\n  }\n  field decimal {\n    type = number\n    label = t(\"decimal\")\n  }\n  output {\n    int: integer\n    decimal: number\n  }\n}\n",
+      "sha256": "204216272409f5f89ceb65e7a5b967c7503df8f42ee62e57eed4d20cc37634d4",
+      "source": "// title: Number input widgets\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/number-input-widgets.xml\n// converted-from: XForms\n// licence: Apache-2.0\n// copyright: Enketo project contributors (no holder named in LICENSE)\n// licence-evidence: https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE\n// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md\n\nform enketo_number_input_widgets version = \"1.0\", title = \"Number input widgets\" {\n  text {\n    \"int\": \"Integer\"\n    \"decimal\": \"Decimal\"\n  }\n  field int {\n    type = integer\n    label = t(\"int\")\n  }\n  field decimal {\n    type = number\n    label = t(\"decimal\")\n  }\n  output {\n    int: integer\n    decimal: number\n  }\n}\n",
       "runs": [
         {
           "name": "nothing answered",
@@ -183,8 +183,8 @@
       "id": "enketo-radio2",
       "corpus": "xforms",
       "path": "corpus/forms/xforms/enketo-radio2.forms",
-      "sha256": "543672b05c4d0777dd3b6b53168b82c662293e94bc9e0012e2e4a768876f8f57",
-      "source": "// title: radio\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/radio2.xml\n// converted-from: XForms\n\nform enketo_radio2 version = \"1.0\", title = \"radio\" {\n  text {\n    \"a\": \"Select One\"\n  }\n  choice a {\n    type = enum(\"0\" = \"Same Examiner\", \"1\" = \"Different Examiner\")\n    label = t(\"a\")\n  }\n  output {\n    a: enum(\"0\" = \"Same Examiner\", \"1\" = \"Different Examiner\")\n  }\n}\n",
+      "sha256": "e711df712d775e9d8b1e8ed6eb1c41386a7ee7ea3150e4e996278eb7da19e01b",
+      "source": "// title: radio\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/radio2.xml\n// converted-from: XForms\n// licence: Apache-2.0\n// copyright: Enketo project contributors (no holder named in LICENSE)\n// licence-evidence: https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE\n// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md\n\nform enketo_radio2 version = \"1.0\", title = \"radio\" {\n  text {\n    \"a\": \"Select One\"\n  }\n  choice a {\n    type = enum(\"0\" = \"Same Examiner\", \"1\" = \"Different Examiner\")\n    label = t(\"a\")\n  }\n  output {\n    a: enum(\"0\" = \"Same Examiner\", \"1\" = \"Different Examiner\")\n  }\n}\n",
       "runs": [
         {
           "name": "nothing chosen",
@@ -253,8 +253,8 @@
       "id": "enketo-repeat-irrelevant-date",
       "corpus": "xforms",
       "path": "corpus/forms/xforms/enketo-repeat-irrelevant-date.forms",
-      "sha256": "a140079599e55326faf0861aadcc315698017fb7f0a4d86718a9ace79d895e7e",
-      "source": "// title: repeat\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-irrelevant-date.xml\n// converted-from: XForms\n\nform enketo_repeat_irrelevant_date version = \"1.0\", title = \"repeat\" {\n  text {\n    \"rep.rep_2.a\": \"Enter text to make next question relevant\"\n    \"rep.rep_2.b\": \"Enter date\"\n  }\n  group rep {\n    repeat rep_2 {\n      field a {\n        type = string\n        label = t(\"rep.rep_2.a\")\n      }\n      field b {\n        type = date\n        label = t(\"rep.rep_2.b\")\n        when = len(a) > 0\n      }\n    }\n  }\n  output {\n    rep.rep_2: array\n  }\n}\n",
+      "sha256": "2ca30cf1670028a6c6c3fff755b9339a9d3cc5ca7f8eb13010d68c48e9dfaf56",
+      "source": "// title: repeat\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-irrelevant-date.xml\n// converted-from: XForms\n// licence: Apache-2.0\n// copyright: Enketo project contributors (no holder named in LICENSE)\n// licence-evidence: https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE\n// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md\n\nform enketo_repeat_irrelevant_date version = \"1.0\", title = \"repeat\" {\n  text {\n    \"rep.rep_2.a\": \"Enter text to make next question relevant\"\n    \"rep.rep_2.b\": \"Enter date\"\n  }\n  group rep {\n    repeat rep_2 {\n      field a {\n        type = string\n        label = t(\"rep.rep_2.a\")\n      }\n      field b {\n        type = date\n        label = t(\"rep.rep_2.b\")\n        when = len(a) > 0\n      }\n    }\n  }\n  output {\n    rep.rep_2: array\n  }\n}\n",
       "runs": [
         {
           "name": "no elements",
@@ -448,8 +448,8 @@
       "id": "WHO-smart-anc-b4",
       "corpus": "fhir",
       "path": "corpus/forms/fhir/WHO-smart-anc-b4.forms",
-      "sha256": "69dfc380ac3609f530ec9c99efac73198ac8e45f9c4fbb50ee56c2e57b876bf6",
-      "source": "// title: ANC.B4 Confirm pregnancy\n// source: http://smart.who.int/anc/Questionnaire/ANCB4\n// converted-from: FHIR Questionnaire (active)\n\nform ANCB4 version = \"1.0\", title = \"ANC.B4 Confirm pregnancy\" {\n  text {\n    \"f_1\": \"Pregnancy confirmed\"\n  }\n  field f_1 {\n    type = boolean\n    label = t(\"f_1\")\n  }\n  output {\n    f_1: boolean\n  }\n}\n",
+      "sha256": "16430bffd751aec9c7848c322bd5c3ad4b2dd7cd21f520f5002488735f919df6",
+      "source": "// title: ANC.B4 Confirm pregnancy\n// source: http://smart.who.int/anc/Questionnaire/ANCB4\n// converted-from: FHIR Questionnaire (active)\n// licence: CC0-1.0\n// copyright: World Health Organization\n// licence-evidence: https://github.com/WorldHealthOrganization/smart-anc/blob/9a4d92982113c7af28bb604ce96e5d8cbf9d6432/input/pagecontent/license.md\n// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md\n\nform ANCB4 version = \"1.0\", title = \"ANC.B4 Confirm pregnancy\" {\n  text {\n    \"f_1\": \"Pregnancy confirmed\"\n  }\n  field f_1 {\n    type = boolean\n    label = t(\"f_1\")\n  }\n  output {\n    f_1: boolean\n  }\n}\n",
       "runs": [
         {
           "name": "nothing answered",
@@ -518,8 +518,8 @@
       "id": "enketo-setvalue-triggered-by-calc",
       "corpus": "xforms",
       "path": "corpus/forms/xforms/enketo-setvalue-triggered-by-calc.forms",
-      "sha256": "f3efc46d06ccb510bea10bda4e54c18adbf2034f150127b1d33323e74efd27dd",
-      "source": "// title: triggered-by-calc\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-triggered-by-calc.xml\n// converted-from: XForms\n\nform enketo_setvalue_triggered_by_calc version = \"1.0\", title = \"triggered-by-calc\" {\n  text {\n    \"a\": \"Enter\"\n    \"a_copy\": \"Copy:\"\n    \"triggered\": \"Triggered:\"\n  }\n  field a {\n    type = string\n    label = t(\"a\")\n  }\n  field a_copy {\n    type = string\n    label = t(\"a_copy\")\n    value = a\n  }\n  field triggered {\n    type = string\n    label = t(\"triggered\")\n    readonly = true\n  }\n  output {\n    a: string\n    a_copy: string\n    triggered: string\n  }\n}\n",
+      "sha256": "af96b283e4ef2ef724a6e460d2fc833bd84436fc514c456d4f966a82d7d50fed",
+      "source": "// title: triggered-by-calc\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/setvalue-triggered-by-calc.xml\n// converted-from: XForms\n// licence: Apache-2.0\n// copyright: Enketo project contributors (no holder named in LICENSE)\n// licence-evidence: https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE\n// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md\n\nform enketo_setvalue_triggered_by_calc version = \"1.0\", title = \"triggered-by-calc\" {\n  text {\n    \"a\": \"Enter\"\n    \"a_copy\": \"Copy:\"\n    \"triggered\": \"Triggered:\"\n  }\n  field a {\n    type = string\n    label = t(\"a\")\n  }\n  field a_copy {\n    type = string\n    label = t(\"a_copy\")\n    value = a\n  }\n  field triggered {\n    type = string\n    label = t(\"triggered\")\n    readonly = true\n  }\n  output {\n    a: string\n    a_copy: string\n    triggered: string\n  }\n}\n",
       "runs": [
         {
           "name": "nothing answered",
@@ -672,8 +672,8 @@
       "id": "enketo-repeat-relevant-select1",
       "corpus": "xforms",
       "path": "corpus/forms/xforms/enketo-repeat-relevant-select1.forms",
-      "sha256": "2a120a1d430565b8e3bfee1cacc32541599b56495b210bcf85f9d6fc1f20e1b0",
-      "source": "// title: Enketo_tests\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-relevant-select1.xml\n// converted-from: XForms\n\nform enketo_repeat_relevant_select1 version = \"1.0\", title = \"Enketo_tests\" {\n  text {\n    \"details\": \"Details\"\n    \"details.details_2.fruits\": \"Fruits\"\n    \"details.details_2.location\": \"Location\"\n  }\n  group details {\n    label = t(\"details\")\n    repeat details_2 {\n      field fruits {\n        type = enum(\"mango\" = \"mango\", \"pear\" = \"pear\", \"banana\" = \"banana\", \"passion\" = \"passion\")\n        label = t(\"details.details_2.fruits\")\n        required = true\n      }\n      field location {\n        type = enum(\"nairobi\" = \"nairobi\", \"kisumu\" = \"kisumu\", \"kisii\" = \"kisii\", \"kakamega\" = \"kakamega\")\n        label = t(\"details.details_2.location\")\n        when = fruits == \"mango\"\n        required = true\n      }\n    }\n  }\n  field uuid {\n    type = string\n    value = \"65b585404b4c47cc921d142d219c5368\"\n  }\n  output {\n    details.details_2: array\n    uuid: string\n  }\n}\n",
+      "sha256": "fed9e82cf6ef9d66259c0e71f0bfa2de6b25540808eca4a28f10317132d74ef7",
+      "source": "// title: Enketo_tests\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-relevant-select1.xml\n// converted-from: XForms\n// licence: Apache-2.0\n// copyright: Enketo project contributors (no holder named in LICENSE)\n// licence-evidence: https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE\n// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md\n\nform enketo_repeat_relevant_select1 version = \"1.0\", title = \"Enketo_tests\" {\n  text {\n    \"details\": \"Details\"\n    \"details.details_2.fruits\": \"Fruits\"\n    \"details.details_2.location\": \"Location\"\n  }\n  group details {\n    label = t(\"details\")\n    repeat details_2 {\n      field fruits {\n        type = enum(\"mango\" = \"mango\", \"pear\" = \"pear\", \"banana\" = \"banana\", \"passion\" = \"passion\")\n        label = t(\"details.details_2.fruits\")\n        required = true\n      }\n      field location {\n        type = enum(\"nairobi\" = \"nairobi\", \"kisumu\" = \"kisumu\", \"kisii\" = \"kisii\", \"kakamega\" = \"kakamega\")\n        label = t(\"details.details_2.location\")\n        when = fruits == \"mango\"\n        required = true\n      }\n    }\n  }\n  field uuid {\n    type = string\n    value = \"65b585404b4c47cc921d142d219c5368\"\n  }\n  output {\n    details.details_2: array\n    uuid: string\n  }\n}\n",
       "runs": [
         {
           "name": "no elements",
@@ -908,8 +908,8 @@
       "id": "enketo-repeat-calc",
       "corpus": "xforms",
       "path": "corpus/forms/xforms/enketo-repeat-calc.forms",
-      "sha256": "fc3a60c5cf2d14132d162391ba9ff87445c40301e16d0e967e811ea629d52d25",
-      "source": "// title: Count() and Sum() demo\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-calc.xml\n// converted-from: XForms\n\nform enketo_repeat_calc version = \"1.0\", title = \"Count() and Sum() demo\" {\n  text {\n    \"rep.rep_2.num\": \"Enter a number\"\n  }\n  group rep {\n    repeat rep_2 {\n      field num {\n        type = integer\n        label = t(\"rep.rep_2.num\")\n        value = 1 + 1\n      }\n    }\n  }\n  output {\n    rep.rep_2: array\n  }\n}\n",
+      "sha256": "87ace9e4a3638e9792005ef1621b4b4f982a5bd68dc7a114b30a88b96280539f",
+      "source": "// title: Count() and Sum() demo\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/repeat-calc.xml\n// converted-from: XForms\n// licence: Apache-2.0\n// copyright: Enketo project contributors (no holder named in LICENSE)\n// licence-evidence: https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE\n// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md\n\nform enketo_repeat_calc version = \"1.0\", title = \"Count() and Sum() demo\" {\n  text {\n    \"rep.rep_2.num\": \"Enter a number\"\n  }\n  group rep {\n    repeat rep_2 {\n      field num {\n        type = integer\n        label = t(\"rep.rep_2.num\")\n        value = 1 + 1\n      }\n    }\n  }\n  output {\n    rep.rep_2: array\n  }\n}\n",
       "runs": [
         {
           "name": "no elements",
@@ -976,8 +976,8 @@
       "id": "enketo-constraint-dependency",
       "corpus": "enketo-constraint-dependency",
       "path": "corpus/forms/xforms/enketo-constraint-dependency.forms",
-      "sha256": "230fd25c17a4c5a64a5726e38018b42c3048ec5488522e258df18b2136c48df4",
-      "source": "// title: constraint depends on other value\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/constraint-dependency.xml\n// converted-from: XForms\n\nform enketo_constraint_dependency version = \"1.0\", title = \"constraint depends on other value\" {\n  text {\n    \"b\": \"enter text\"\n    \"c\": \"enter text\"\n  }\n  field b {\n    type = string\n    label = t(\"b\")\n  }\n  field c {\n    type = string\n    label = t(\"c\")\n    validate {\n      custom = b != \"a\"\n    }\n  }\n  output {\n    b: string\n    c: string\n  }\n}\n",
+      "sha256": "c34b097a58e037d0fedb49223f1bc5fd915e1c252c7c28689db112df3c9d9d8f",
+      "source": "// title: constraint depends on other value\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/constraint-dependency.xml\n// converted-from: XForms\n// licence: Apache-2.0\n// copyright: Enketo project contributors (no holder named in LICENSE)\n// licence-evidence: https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE\n// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md\n\nform enketo_constraint_dependency version = \"1.0\", title = \"constraint depends on other value\" {\n  text {\n    \"b\": \"enter text\"\n    \"c\": \"enter text\"\n  }\n  field b {\n    type = string\n    label = t(\"b\")\n  }\n  field c {\n    type = string\n    label = t(\"c\")\n    validate {\n      custom = b != \"a\"\n    }\n  }\n  output {\n    b: string\n    c: string\n  }\n}\n",
       "runs": [
         {
           "name": "nothing answered",
@@ -1114,8 +1114,8 @@
       "id": "enketo-pages-nolabel",
       "corpus": "enketo-pages-nolabel",
       "path": "corpus/forms/xforms/enketo-pages-nolabel.forms",
-      "sha256": "945907dfe180602c5258086ae154b23643af26096428f618ea3a12992d0ad767",
-      "source": "// title: test survey\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/pages-nolabel.xml\n// converted-from: XForms\n\nform enketo_pages_nolabel version = \"1.0\", title = \"test survey\" {\n  group page1 {\n    field note1 {\n      type = string\n      readonly = true\n    }\n  }\n  group page2 {\n    field text1 {\n      type = string\n    }\n  }\n  output {\n    page1.note1: string\n    page2.text1: string\n  }\n}\n",
+      "sha256": "0092cd1136d9fc2276cbd7774c397993575678a3c37cc5d065f062753ca174ed",
+      "source": "// title: test survey\n// source: https://raw.githubusercontent.com/enketo/enketo/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/test/forms/pages-nolabel.xml\n// converted-from: XForms\n// licence: Apache-2.0\n// copyright: Enketo project contributors (no holder named in LICENSE)\n// licence-evidence: https://github.com/enketo/enketo/blob/1d60d1fd44d6d3de7ed739a0addf62b702ef0923/packages/enketo-core/LICENSE\n// modified: converted from the upstream form to FormScript; see THIRD_PARTY_NOTICES.md\n\nform enketo_pages_nolabel version = \"1.0\", title = \"test survey\" {\n  group page1 {\n    field note1 {\n      type = string\n      readonly = true\n    }\n  }\n  group page2 {\n    field text1 {\n      type = string\n    }\n  }\n  output {\n    page1.note1: string\n    page2.text1: string\n  }\n}\n",
       "runs": [
         {
           "name": "nothing answered",
