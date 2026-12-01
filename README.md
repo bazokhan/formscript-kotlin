@@ -142,3 +142,14 @@ Two things are worth knowing about:
 
 JDK 21 and the Gradle wrapper are all that is needed; the build has no dependency
 beyond the Kotlin standard library and JUnit.
+
+## Licence
+
+Copyright (C) 2026 Mohamed Elbaz. This program is free software, licensed under the
+[GNU Affero General Public License, version 3](LICENSE) (AGPL-3.0-only).
+
+The files in `fixtures/` are copied from [`bazokhan/formscript`](https://github.com/bazokhan/formscript). The
+converted forms inside them come from third-party sources and keep the licences of those
+sources. Their licences, copyright holders and pinned commits are listed in that
+repository's [`LICENSING.md`](https://github.com/bazokhan/formscript/blob/master/LICENSING.md)
+and [`THIRD_PARTY_NOTICES.md`](https://github.com/bazokhan/formscript/blob/master/THIRD_PARTY_NOTICES.md).
