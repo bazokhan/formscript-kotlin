@@ -835,7 +835,9 @@ class Engine(
     private fun enclosingApplicable(entity: FieldModel?, index: Int): Boolean {
         var parent = entity?.parent
         while (parent != null) {
-            if (state.get(parent.key, index).applicability == Applicability.INAPPLICABLE) return false
+            // A repeat, and anything outside every repeat, has one state, at instance 0 (Spec-8.2).
+            val parentIndex = if (parent.kind == EntityKind.REPEAT || parent.repeatPath.isNullOrEmpty()) 0 else index
+            if (state.get(parent.key, parentIndex).applicability == Applicability.INAPPLICABLE) return false
             parent = parent.parent
         }
         return true
@@ -1048,7 +1050,11 @@ class Engine(
 
     /** The value an expression sees when it reads a field (Spec-5.8). */
     private fun readValue(entity: FieldModel, index: Int): Value {
-        if (entity.kind == EntityKind.REPEAT) return composeRepeat(entity)
+        if (entity.kind == EntityKind.REPEAT) {
+            // Spec-8.3: an inapplicable entity reads as `inapplicable` in every expression.
+            val repeatIndex = if (entity.repeatPath.isNullOrEmpty()) 0 else index
+            return if (isApplicable(entity, repeatIndex)) composeRepeat(entity) else Value.Inapplicable
+        }
 
         val runtime = state.get(entity.key, index)
         if (runtime.applicability == Applicability.INAPPLICABLE) return Value.Inapplicable
@@ -1241,7 +1247,8 @@ class Engine(
         return when (type) {
             is io.trugraph.formscript.ast.AnyType -> true to value
             is io.trugraph.formscript.ast.ScalarType -> when (type.name) {
-                "string" -> if (value is Value.Text) true to value else false to value
+                // Spec-5.34: every string that enters the data plane is normalised to NFC.
+                "string" -> if (value is Value.Text) true to Value.Text(java.text.Normalizer.normalize(value.value, java.text.Normalizer.Form.NFC)) else false to value
                 "boolean" -> if (value is Value.Flag) true to value else false to value
                 "number", "integer" -> {
                     val number = when (value) {
