@@ -6644,6 +6644,731 @@
           ]
         }
       ]
+    },
+    {
+      "id": "constraint-order",
+      "corpus": "authored",
+      "path": "fixtures/oracle-forms/constraint-order.forms",
+      "sha256": "ee512bfcf62e52ff328a9a9bde9d41607438a9cbbefe1c88576c015d6f606997",
+      "source": "// title: Which failure comes first, and which constraints run\n// source: written for the specification oracle\n//\n// The expected answers come from Spec-10.5 (every failing constraint is\n// reported), Spec-10.16 (the first failing field is the first in document\n// order, not the first one answered), §10.2 (a constraint whose\n// `when` is false does not run), Spec-10.6 and Spec-10.32 (`custom` returns a\n// string for an error, and an absent result is valid), Spec-10.33 (a\n// cross-field constraint over an absent value is deferred, and the field is\n// pending, not invalid) and Spec-10.13 (a pending field does not block).\n\nform constraint_order version = \"1.0\", title = \"Constraint order\" {\n  field strict_range { type = boolean }\n  field early {\n    type = string\n    validate {\n      equal = late\n    }\n  }\n  field late { type = string }\n  field level {\n    type = integer\n    validate {\n      min = 10\n      max = 20 when strict_range\n    }\n  }\n  field note {\n    type = string\n    validate {\n      custom = len(self) > 3 ? true : \"too short\"\n    }\n  }\n\n  output {\n    strict_range: boolean\n    early: string\n    late: string\n    level: integer\n    note: string\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "strict_range",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "early",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "late",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "level",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "early",
+              "level"
+            ]
+          },
+          "codes": [],
+          "deferred": [
+            "early: E-VAL-05: error",
+            "level: E-VAL-05: error"
+          ],
+          "diagnostics": [
+            "E-VAL-05",
+            "E-VAL-05"
+          ],
+          "output": {
+            "strict_range": null,
+            "early": null,
+            "late": null,
+            "level": null,
+            "note": null
+          },
+          "rule": "Spec-10.32: the bounds over an empty level are vacuous; Spec-10.6: custom over an absent note gives an absent result, which is valid; Spec-10.33: equal over two absent values is deferred, so early is pending and does not block (Spec-10.13); Spec-5.10: the guard of max is unknown, so that constraint is deferred as well and level is pending"
+        },
+        {
+          "name": "the later field is answered first, and the earlier one fails",
+          "assignments": [
+            {
+              "path": [
+                "level"
+              ],
+              "value": "5"
+            },
+            {
+              "path": [
+                "late"
+              ],
+              "value": "b"
+            },
+            {
+              "path": [
+                "early"
+              ],
+              "value": "a"
+            }
+          ],
+          "fields": [
+            {
+              "path": "strict_range",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "early",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "a"
+            },
+            {
+              "path": "late",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "b"
+            },
+            {
+              "path": "level",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "5"
+            },
+            {
+              "path": "note",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "early",
+            "invalid": [
+              "early",
+              "level"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "early: E-VAL-03: error",
+            "level: E-VAL-02: error"
+          ],
+          "deferred": [
+            "level: E-VAL-05: error"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "strict_range": null,
+            "early": "a",
+            "late": "b",
+            "level": "5",
+            "note": null
+          },
+          "rule": "Spec-10.16: early is the first failing field in document order although level was answered first; Spec-10.5: both failures are reported; the code of equal is E-VAL-03 and of min is E-VAL-02"
+        },
+        {
+          "name": "the comparison holds",
+          "assignments": [
+            {
+              "path": [
+                "late"
+              ],
+              "value": "a"
+            },
+            {
+              "path": [
+                "early"
+              ],
+              "value": "a"
+            }
+          ],
+          "fields": [
+            {
+              "path": "strict_range",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "early",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "a"
+            },
+            {
+              "path": "late",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "a"
+            },
+            {
+              "path": "level",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "level"
+            ]
+          },
+          "codes": [],
+          "deferred": [
+            "level: E-VAL-05: error"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "strict_range": null,
+            "early": "a",
+            "late": "a",
+            "level": null,
+            "note": null
+          },
+          "rule": "Spec-10.33: both values are present and equal, so the constraint passes and early is neither invalid nor pending; Spec-5.10: strict_range is unanswered, so the guard of max is unknown and that constraint is deferred, not skipped and not failed; level is pending (Spec-5.11) and the deferral is reported as E-VAL-05 (Spec-5.12), whether or not level holds a value."
+        },
+        {
+          "name": "only one side of the comparison is answered",
+          "assignments": [
+            {
+              "path": [
+                "late"
+              ],
+              "value": "a"
+            }
+          ],
+          "fields": [
+            {
+              "path": "strict_range",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "early",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "late",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "a"
+            },
+            {
+              "path": "level",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "early",
+              "level"
+            ]
+          },
+          "codes": [],
+          "deferred": [
+            "early: E-VAL-05: error",
+            "level: E-VAL-05: error"
+          ],
+          "diagnostics": [
+            "E-VAL-05",
+            "E-VAL-05"
+          ],
+          "output": {
+            "strict_range": null,
+            "early": null,
+            "late": "a",
+            "level": null,
+            "note": null
+          },
+          "rule": "Spec-10.33: early is empty, so the comparison is absent, the constraint is deferred and early is pending, not invalid; Spec-5.10: strict_range is unanswered, so the guard of max is unknown and that constraint is deferred, not skipped and not failed; level is pending (Spec-5.11) and the deferral is reported as E-VAL-05 (Spec-5.12), whether or not level holds a value."
+        },
+        {
+          "name": "a guard that is not true leaves the bound off",
+          "assignments": [
+            {
+              "path": [
+                "strict_range"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "level"
+              ],
+              "value": "25"
+            }
+          ],
+          "fields": [
+            {
+              "path": "strict_range",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": false
+            },
+            {
+              "path": "early",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "late",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "level",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "25"
+            },
+            {
+              "path": "note",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "early"
+            ]
+          },
+          "codes": [],
+          "deferred": [
+            "early: E-VAL-05: error"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "strict_range": false,
+            "early": null,
+            "late": null,
+            "level": "25",
+            "note": null
+          },
+          "rule": "§10.2: max is guarded by strict_range, which is false, so the max constraint does not run; min = 10 holds for 25"
+        },
+        {
+          "name": "a guard that is true turns the bound on",
+          "assignments": [
+            {
+              "path": [
+                "strict_range"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "level"
+              ],
+              "value": "25"
+            }
+          ],
+          "fields": [
+            {
+              "path": "strict_range",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": true
+            },
+            {
+              "path": "early",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "late",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "level",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "25"
+            },
+            {
+              "path": "note",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "level",
+            "invalid": [
+              "level"
+            ],
+            "pending": [
+              "early"
+            ]
+          },
+          "codes": [
+            "level: E-VAL-02: error"
+          ],
+          "deferred": [
+            "early: E-VAL-05: error"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "strict_range": true,
+            "early": null,
+            "late": null,
+            "level": "25",
+            "note": null
+          },
+          "rule": "§10.2: strict_range is exactly true, so max = 20 runs and 25 fails it; min = 10 holds; one failure is reported"
+        },
+        {
+          "name": "an unknown guard defers the constraint",
+          "assignments": [
+            {
+              "path": [
+                "level"
+              ],
+              "value": "25"
+            }
+          ],
+          "fields": [
+            {
+              "path": "strict_range",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "early",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "late",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "level",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "25"
+            },
+            {
+              "path": "note",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "early",
+              "level"
+            ]
+          },
+          "codes": [],
+          "deferred": [
+            "early: E-VAL-05: error",
+            "level: E-VAL-05: error"
+          ],
+          "diagnostics": [
+            "E-VAL-05",
+            "E-VAL-05"
+          ],
+          "output": {
+            "strict_range": null,
+            "early": null,
+            "late": null,
+            "level": "25",
+            "note": null
+          },
+          "rule": "Spec-5.10: a guard that is unknown defers the constraint, and strict_range is unanswered, so max = 20 is not evaluated, it is deferred (Spec-5.10); early is pending as before, and so is level"
+        },
+        {
+          "name": "custom returns a string",
+          "assignments": [
+            {
+              "path": [
+                "note"
+              ],
+              "value": "ab"
+            },
+            {
+              "path": [
+                "late"
+              ],
+              "value": "x"
+            },
+            {
+              "path": [
+                "early"
+              ],
+              "value": "x"
+            }
+          ],
+          "fields": [
+            {
+              "path": "strict_range",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "early",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "x"
+            },
+            {
+              "path": "late",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "x"
+            },
+            {
+              "path": "level",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ab"
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "note",
+            "invalid": [
+              "note"
+            ],
+            "pending": [
+              "level"
+            ]
+          },
+          "codes": [
+            "note: E-VAL-02: error"
+          ],
+          "deferred": [
+            "level: E-VAL-05: error"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "strict_range": null,
+            "early": "x",
+            "late": "x",
+            "level": null,
+            "note": "ab"
+          },
+          "rule": "Spec-10.6: len is 2, so the condition is false and custom returns the string \"too short\", which is an error reported as E-VAL-02; Spec-5.10: strict_range is unanswered, so the guard of max is unknown and that constraint is deferred, not skipped and not failed; level is pending (Spec-5.11) and the deferral is reported as E-VAL-05 (Spec-5.12), whether or not level holds a value."
+        },
+        {
+          "name": "custom returns true",
+          "assignments": [
+            {
+              "path": [
+                "note"
+              ],
+              "value": "abcd"
+            },
+            {
+              "path": [
+                "late"
+              ],
+              "value": "x"
+            },
+            {
+              "path": [
+                "early"
+              ],
+              "value": "x"
+            }
+          ],
+          "fields": [
+            {
+              "path": "strict_range",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "early",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "x"
+            },
+            {
+              "path": "late",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "x"
+            },
+            {
+              "path": "level",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "abcd"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "level"
+            ]
+          },
+          "codes": [],
+          "deferred": [
+            "level: E-VAL-05: error"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "strict_range": null,
+            "early": "x",
+            "late": "x",
+            "level": null,
+            "note": "abcd"
+          },
+          "rule": "Spec-10.6: len is 4, so custom returns true, which is valid; Spec-5.10: strict_range is unanswered, so the guard of max is unknown and that constraint is deferred, not skipped and not failed; level is pending (Spec-5.11) and the deferral is reported as E-VAL-05 (Spec-5.12), whether or not level holds a value."
+        }
+      ]
     }
   ],
   "now": "2026-03-04T05:06:07.890Z"
