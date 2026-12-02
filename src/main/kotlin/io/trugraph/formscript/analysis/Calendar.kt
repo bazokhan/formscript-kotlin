@@ -68,12 +68,7 @@ object Calendar {
      * zero. An unknown unit is null.
      */
     fun difference(from: Instant, to: Instant, unit: String): Long? = when (unit) {
-        "y" -> (to.atZone(ZoneOffset.UTC).year - from.atZone(ZoneOffset.UTC).year).toLong()
-        "mo" -> {
-            val left = from.atZone(ZoneOffset.UTC)
-            val right = to.atZone(ZoneOffset.UTC)
-            ((right.year - left.year) * 12L) + (right.monthValue - left.monthValue).toLong()
-        }
+        "y", "mo" -> wholeCalendarUnits(from, to, unit)
         "w" -> truncate(to.toEpochMilli() - from.toEpochMilli(), 7L * 86_400_000L)
         "d" -> truncate(to.toEpochMilli() - from.toEpochMilli(), 86_400_000L)
         "h" -> truncate(to.toEpochMilli() - from.toEpochMilli(), 3_600_000L)
@@ -82,11 +77,27 @@ object Calendar {
         else -> null
     }
 
-    /** The number of whole units, truncated toward zero. */
-    private fun truncate(millis: Long, unit: Long): Long {
-        val count = millis / unit
-        val remainder = millis % unit
-        return if (remainder != 0L && (count < 0) != (remainder < 0)) count - 1 else count
+    /** The number of whole units, truncated toward zero (Spec-5.38); integer division already truncates. */
+    private fun truncate(millis: Long, unit: Long): Long = millis / unit
+
+    /**
+     * The whole months or years from one instant to another (Spec-5.38): `n` fit when
+     * adding `n` of them to `from`, with the day clamped, does not pass `to`.
+     * Subtracting the calendar fields would count 31 January to 1 March as two months.
+     */
+    private fun wholeCalendarUnits(from: Instant, to: Instant, unit: String): Long {
+        val left = from.atZone(ZoneOffset.UTC)
+        val right = to.atZone(ZoneOffset.UTC)
+        val direction = if (to >= from) 1 else -1
+        val months = (right.year - left.year) * 12L + (right.monthValue - left.monthValue).toLong()
+        var count = if (unit == "y") months / 12L else months
+        fun fits(n: Long): Boolean {
+            val moved = add(from, n, unit) ?: return false
+            return moved.compareTo(to) * direction <= 0
+        }
+        while (count != 0L && !fits(count)) count -= direction
+        while (fits(count + direction)) count += direction
+        return count
     }
 
     /**

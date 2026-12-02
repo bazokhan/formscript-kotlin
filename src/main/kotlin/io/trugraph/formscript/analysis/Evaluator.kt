@@ -90,7 +90,7 @@ class Evaluator(
     // ---------------------------------------------------------------- literals
 
     private fun literalValue(literal: Literal): Value = when (literal) {
-        is Literal.Text -> Value.Text(literal.value)
+        is Literal.Text -> Value.Text(java.text.Normalizer.normalize(literal.value, java.text.Normalizer.Form.NFC))
         is Literal.Whole -> Value.Whole(literal.value)
         is Literal.Fraction -> Value.Fraction(literal.value)
         is Literal.Flag -> Value.Flag(literal.value)
@@ -251,13 +251,26 @@ class Evaluator(
         val absence = dominantAbsence(listOf(left, right))
         if (absence != null) return absence
         if (left is Value.Text && right is Value.Text) {
-            val order = left.value.compareTo(right.value)
-            return Value.Flag(orderMatches(operator, order))
+            return Value.Flag(orderMatches(operator, compareScalars(left.value, right.value)))
         }
         val a = numericValue(left) ?: return Value.Failure
         val b = numericValue(right) ?: return Value.Failure
         val order = a.compareTo(b)
         return Value.Flag(orderMatches(operator, order))
+    }
+
+    /**
+     * Strings order by the scalar values of their NFC forms (Spec-5.36).
+     * `String.compareTo` compares UTF-16 units, which puts a supplementary character
+     * before U+E000 to U+FFFF.
+     */
+    private fun compareScalars(left: String, right: String): Int {
+        val a = java.text.Normalizer.normalize(left, java.text.Normalizer.Form.NFC).codePoints().toArray()
+        val b = java.text.Normalizer.normalize(right, java.text.Normalizer.Form.NFC).codePoints().toArray()
+        for (index in 0 until minOf(a.size, b.size)) {
+            if (a[index] != b[index]) return if (a[index] < b[index]) -1 else 1
+        }
+        return a.size.compareTo(b.size)
     }
 
     private fun orderMatches(operator: String, order: Int): Boolean = when (operator) {
@@ -435,9 +448,22 @@ class Evaluator(
     private fun evaluateScoped(expression: ComprehensionExpression, element: Value, bound: Value): Value =
         evaluateIn(expression.body) { path ->
             if (path.size == 1 && path[0] == expression.variable) bound
+            else if (path.size > 1 && path[0] == expression.variable) member(bound, path.drop(1))
+            else if (path.size > 1 && path[0] == "this") member(element, path.drop(1))
             else if (path == listOf("this")) element
             else resolve(path)
         }
+
+    /** A member of the element a comprehension binds: `row.price` reads the `price` of `row`. */
+    private fun member(base: Value, names: List<String>): Value {
+        var current = base
+        for (name in names) {
+            if (current == Value.Unknown || current == Value.Inapplicable || current == Value.Failure) return current
+            val record = current as? Value.Record ?: return Value.Failure
+            current = record.entries[name] ?: return Value.Unknown
+        }
+        return current
+    }
 
     private fun evaluateIn(expression: Expression, scope: (List<String>) -> Value): Value = when (expression) {
         is ReferenceExpression -> scope(expression.path)
