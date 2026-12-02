@@ -192,8 +192,8 @@ class Evaluator(
 
         return when (expression.operator) {
             "+" -> add(left, right)
-            "-" -> arithmetic(left, right) { a, b -> a.subtract(b) }
-            "*" -> arithmetic(left, right) { a, b -> a.multiply(b) }
+            "-" -> arithmetic(left, right) { a, b, context -> a.subtract(b, context) }
+            "*" -> arithmetic(left, right) { a, b, context -> a.multiply(b, context) }
             "/" -> divide(left, right)
             "%" -> remainder(left, right)
             "==" -> Value.Flag(strictEquals(left, right))
@@ -214,14 +214,15 @@ class Evaluator(
         }
     }
 
-    private fun arithmetic(left: Value, right: Value, operation: (BigDecimal, BigDecimal) -> BigDecimal): Value {
+    private fun arithmetic(left: Value, right: Value, operation: (BigDecimal, BigDecimal, MathContext) -> BigDecimal): Value {
         if (left is Value.Whole && right is Value.Whole) {
-            val result = operation(left.value.toBigDecimal(), right.value.toBigDecimal())
+            val result = operation(left.value.toBigDecimal(), right.value.toBigDecimal(), MathContext.UNLIMITED)
             return Value.Whole(result.toBigIntegerExact())
         }
         val a = numericValue(left) ?: return Value.Failure
         val b = numericValue(right) ?: return Value.Failure
-        return Value.Fraction(operation(a, b))
+        // Spec-5.28: a number is decimal128, so each result is correctly rounded half-even to 34 digits.
+        return Value.Fraction(operation(a, b, CONTEXT))
     }
 
     private fun divide(left: Value, right: Value): Value {
