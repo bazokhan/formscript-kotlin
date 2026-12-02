@@ -1,6 +1,6 @@
 {
   "description": "The rows of §18 of the FormScript specification, read out of the specification itself. A second implementation is judged against these rows, not against the first implementation.",
-  "specRevision": 27,
+  "specRevision": 28,
   "mustParse": [
     {
       "source": "form minimal version = \"1.0\" { }"
@@ -151,6 +151,36 @@
     },
     {
       "source": "form a version = \"1.0\" { choice c { type = enum(\"a\" = \"A\"), readonly = true } }"
+    },
+    {
+      "source": "form a version = \"1.1\" { field x: string }"
+    },
+    {
+      "source": "form a version = \"1.1\" { field x: string required }"
+    },
+    {
+      "source": "form a version = \"1.1\" { field x: integer(0..130) required \"Age\" }"
+    },
+    {
+      "source": "form a version = \"1.1\" { field x: string hidden readonly \"Name\" }"
+    },
+    {
+      "source": "form a version = \"1.1\" { choice c: enum(yes, no) \"Pick one\" }"
+    },
+    {
+      "source": "form a version = \"1.1\" { choice c: enum(yes, \"other\" = \"Other (specify)\") }"
+    },
+    {
+      "source": "form a version = \"1.1\" { group g \"G\" { field x: string \"X\" } }"
+    },
+    {
+      "source": "form a version = \"1.1\" { repeat r \"Members\" { field x: string } }"
+    },
+    {
+      "source": "form a version = \"1.1\" { page \"p\" \"P\" { field x: string } }"
+    },
+    {
+      "source": "form a version = \"1.1\" { field x: string \"Name\" field y: integer \"Age\" }"
     }
   ],
   "mustReject": [
@@ -254,6 +284,44 @@
     {
       "input": "form a version = \"1.0\" { source s { url = $env.api } field x { type = number, optionsFrom = s } }",
       "code": "E-TYPE-02"
+    },
+    {
+      "input": "form a version = \"1.1\" { field x: string { type = string } }",
+      "code": "E-CONFLICT-07",
+      "note": "(header type and body `type`)"
+    },
+    {
+      "input": "form a version = \"1.1\" { group g: string }",
+      "code": "E-SYN-10",
+      "note": "(header type on a group)"
+    },
+    {
+      "input": "form a version = \"1.1\" { field x: string \"A\" \"B\" }",
+      "code": "E-SYN-11",
+      "note": "(two inline labels)"
+    },
+    {
+      "input": "form a version = \"1.1\" { field x: string nosuchflag }",
+      "code": "E-SYN-01",
+      "note": "(not a flag word; cannot start a statement)"
+    },
+    {
+      "input": "form a version = \"1.1\" { field x: string span }",
+      "code": "E-SYN-01",
+      "note": "(`span` is not a flag word)"
+    },
+    {
+      "input": "form a version = \"1.1\" { field x: string required { required = true } }",
+      "code": "E-CONFLICT-08"
+    },
+    {
+      "input": "form a version = \"1.1\" { field x: string \"A\" { label = \"B\" } }",
+      "code": "E-CONFLICT-08"
+    },
+    {
+      "input": "form a version = \"1.1\" { field x: string \"X\" text { \"x\": \"Y\" } }",
+      "code": "E-SYN-08",
+      "note": "(inline label key collides with a text entry)"
     }
   ],
   "evaluation": [

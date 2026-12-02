@@ -1,6 +1,6 @@
 {
   "description": "Expected values read out of the specification, for a sample of the corpus and for the specification's own examples. The expected values were written from the specification before any implementation was run, so a runtime that satisfies them satisfies the specification and not merely the first implementation. Each run names the statements that give its expected value. The corpus fixtures beside this one are the differential: they carry the first implementation's answers, and this file carries the specification's.",
-  "specRevision": 27,
+  "specRevision": 28,
   "documents": [
     {
       "id": "enketo-number-input-widgets",
@@ -1106,7 +1106,7 @@
             "b": "a",
             "c": "x"
           },
-          "rule": "Spec-10.6: the expression returns `false`, which is neither `true` nor a string nor `null`, so the constraint fails; §14.6: a violated constraint is reported under `E-VAL-02`, and the field is invalid (Spec-5.11); Spec-4.35: an invalid field is still projected - only `unparsed` or `failed` content withholds the document."
+          "rule": "Spec-10.6: the expression returns `false`, which is neither `true` nor a string nor `null`, so the constraint fails; \u00a714.6: a violated constraint is reported under `E-VAL-02`, and the field is invalid (Spec-5.11); Spec-4.35: an invalid field is still projected - only `unparsed` or `failed` content withholds the document."
         }
       ]
     },
@@ -1202,7 +1202,7 @@
       "corpus": "examples",
       "path": "examples/constraints.forms",
       "sha256": "995e3cb5836cdff9c4c7a429905383c4b62d501042af54a47e1f25a286a693d7",
-      "source": "// title: Choice set, cross-field and vacuity\n// source: written for the specification oracle\n//\n// The three rules of §10.7 and §10.8, in one form: a field with a choice set,\n// a field that compares itself with another, and a field with a bound.\n\nform constraints version = \"1.0\", title = \"Choice set, cross-field and vacuity\" {\n  field country {\n    type = string\n    options = [\"nl\" = \"Netherlands\", \"usa\" = \"United States\"]\n  }\n  field confirm_country {\n    type = string\n    validate {\n      equal = country\n    }\n  }\n  field age {\n    type = integer\n    validate {\n      min = 18\n    }\n  }\n  output {\n    country: string\n    confirm_country: string\n    age: integer\n  }\n}\n",
+      "source": "// title: Choice set, cross-field and vacuity\n// source: written for the specification oracle\n//\n// The three rules of \u00a710.7 and \u00a710.8, in one form: a field with a choice set,\n// a field that compares itself with another, and a field with a bound.\n\nform constraints version = \"1.0\", title = \"Choice set, cross-field and vacuity\" {\n  field country {\n    type = string\n    options = [\"nl\" = \"Netherlands\", \"usa\" = \"United States\"]\n  }\n  field confirm_country {\n    type = string\n    validate {\n      equal = country\n    }\n  }\n  field age {\n    type = integer\n    validate {\n      min = 18\n    }\n  }\n  output {\n    country: string\n    confirm_country: string\n    age: integer\n  }\n}\n",
       "runs": [
         {
           "name": "nothing answered",
@@ -1367,7 +1367,7 @@
             "confirm_country": null,
             "age": null
           },
-          "rule": "Spec-10.30: the value is not among the option keys, so it violates the choice set, and the field is invalid (Spec-5.11); §14.6: the violation is reported under `E-VAL-02`; Spec-4.35: the value keeps its content and is still projected - only `unparsed` or `failed` content withholds the document."
+          "rule": "Spec-10.30: the value is not among the option keys, so it violates the choice set, and the field is invalid (Spec-5.11); \u00a714.6: the violation is reported under `E-VAL-02`; Spec-4.35: the value keeps its content and is still projected - only `unparsed` or `failed` content withholds the document."
         },
         {
           "name": "the comparison holds",
@@ -1483,7 +1483,7 @@
             "confirm_country": "usa",
             "age": null
           },
-          "rule": "Spec-10.33: both values are present, so the comparison is made and it fails; §14.6: a cross-field constraint that fails is reported under `E-VAL-03`; Spec-10.16: the first failing field is reported in document order."
+          "rule": "Spec-10.33: both values are present, so the comparison is made and it fails; \u00a714.6: a cross-field constraint that fails is reported under `E-VAL-03`; Spec-10.16: the first failing field is reported in document order."
         },
         {
           "name": "the bound fails",
@@ -1543,7 +1543,7 @@
             "confirm_country": null,
             "age": "17"
           },
-          "rule": "Spec-10.32: the bound is judged because the field holds a value; §14.6: a violated constraint is reported under `E-VAL-02`; Spec-4.36: a number is serialised as a JSON string carrying the canonical decimal form."
+          "rule": "Spec-10.32: the bound is judged because the field holds a value; \u00a714.6: a violated constraint is reported under `E-VAL-02`; Spec-4.36: a number is serialised as a JSON string carrying the canonical decimal form."
         }
       ]
     },
@@ -1724,7 +1724,7 @@
           "output": {
             "income": "900000"
           },
-          "rule": "Spec-10.5: severity `warning` does not block submit; Spec-5.11: a constraint of severity `warning` that fails does not make the field `invalid`; §14.6: the violation is reported under `E-VAL-02`, the code the kind carries; Spec-4.36: the number is serialised as a JSON string carrying the canonical decimal form."
+          "rule": "Spec-10.5: severity `warning` does not block submit; Spec-5.11: a constraint of severity `warning` that fails does not make the field `invalid`; \u00a714.6: the violation is reported under `E-VAL-02`, the code the kind carries; Spec-4.36: the number is serialised as a JSON string carrying the canonical decimal form."
         }
       ]
     },
@@ -1835,7 +1835,7 @@
           "output": {
             "country": "de"
           },
-          "rule": "Spec-10.30: the value is not among the option keys, so it violates the choice set and the field is invalid (Spec-5.11); §14.6: the violation is reported under `E-VAL-02`; Spec-4.35: the value keeps its content and is still projected."
+          "rule": "Spec-10.30: the value is not among the option keys, so it violates the choice set and the field is invalid (Spec-5.11); \u00a714.6: the violation is reported under `E-VAL-02`; Spec-4.35: the value keeps its content and is still projected."
         },
         {
           "name": "the source has not resolved",
@@ -3085,7 +3085,7 @@
       "corpus": "authored",
       "path": "fixtures/oracle-forms/strings.forms",
       "sha256": "bcf8fe00c613c7501ccf7495101e266e90fc1e0cc0b95be3051dbb062502516d",
-      "source": "// title: Text is scalar values in NFC\n// source: written for the specification oracle\n//\n// A string is a sequence of Unicode scalar values, normalised to NFC on entry\n// (Spec-5.34). Length, maxLength and the ordering count and compare scalar\n// values (Spec-5.35, Spec-5.36), so a character outside the Basic Multilingual\n// Plane is one unit, not two. Case mapping is the default full mapping\n// (Spec-5.37), and `matches` finds a match anywhere (Spec-6.40).\n\nform strings version = \"1.0\", title = \"Text is scalar values in NFC\" {\n  field s { type = string }\n  field other { type = string }\n  field code {\n    type = string\n    validate { maxLength = 3 }\n  }\n\n  field size { type = integer  value = len(s) }\n  field clusters { type = integer  value = graphemeLen(s) }\n  field is_e_acute { type = boolean  value = s == \"é\" }\n  field upper_s { type = string  value = upper(s) }\n  field lower_s { type = string  value = lower(s) }\n  field lower_size { type = integer  value = len(lower(s)) }\n  field trimmed { type = string  value = trim(s) }\n  field slug { type = string  value = slugify(s) }\n  field comes_first { type = boolean  value = s < other }\n  field at_start { type = boolean  value = matches(s, \"^a\") }\n  field anywhere { type = boolean  value = matches(s, \"b\") }\n\n  output {\n    code: string\n    size: integer\n    clusters: integer\n    is_e_acute: boolean\n    upper_s: string\n    lower_s: string\n    lower_size: integer\n    trimmed: string\n    slug: string\n    comes_first: boolean\n    at_start: boolean\n    anywhere: boolean\n  }\n}\n",
+      "source": "// title: Text is scalar values in NFC\n// source: written for the specification oracle\n//\n// A string is a sequence of Unicode scalar values, normalised to NFC on entry\n// (Spec-5.34). Length, maxLength and the ordering count and compare scalar\n// values (Spec-5.35, Spec-5.36), so a character outside the Basic Multilingual\n// Plane is one unit, not two. Case mapping is the default full mapping\n// (Spec-5.37), and `matches` finds a match anywhere (Spec-6.40).\n\nform strings version = \"1.0\", title = \"Text is scalar values in NFC\" {\n  field s { type = string }\n  field other { type = string }\n  field code {\n    type = string\n    validate { maxLength = 3 }\n  }\n\n  field size { type = integer  value = len(s) }\n  field clusters { type = integer  value = graphemeLen(s) }\n  field is_e_acute { type = boolean  value = s == \"\u00e9\" }\n  field upper_s { type = string  value = upper(s) }\n  field lower_s { type = string  value = lower(s) }\n  field lower_size { type = integer  value = len(lower(s)) }\n  field trimmed { type = string  value = trim(s) }\n  field slug { type = string  value = slugify(s) }\n  field comes_first { type = boolean  value = s < other }\n  field at_start { type = boolean  value = matches(s, \"^a\") }\n  field anywhere { type = boolean  value = matches(s, \"b\") }\n\n  output {\n    code: string\n    size: integer\n    clusters: integer\n    is_e_acute: boolean\n    upper_s: string\n    lower_s: string\n    lower_size: integer\n    trimmed: string\n    slug: string\n    comes_first: boolean\n    at_start: boolean\n    anywhere: boolean\n  }\n}\n",
       "runs": [
         {
           "name": "nothing answered",
@@ -3223,7 +3223,7 @@
               "path": [
                 "s"
               ],
-              "value": "é"
+              "value": "e\u0301"
             }
           ],
           "fields": [
@@ -3232,7 +3232,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": true,
-              "value": "é"
+              "value": "\u00e9"
             },
             {
               "path": "other",
@@ -3274,14 +3274,14 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "É"
+              "value": "\u00c9"
             },
             {
               "path": "lower_s",
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "é"
+              "value": "\u00e9"
             },
             {
               "path": "lower_size",
@@ -3295,7 +3295,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "é"
+              "value": "\u00e9"
             },
             {
               "path": "slug",
@@ -3341,10 +3341,10 @@
             "size": "1",
             "clusters": "1",
             "is_e_acute": true,
-            "upper_s": "É",
-            "lower_s": "é",
+            "upper_s": "\u00c9",
+            "lower_s": "\u00e9",
             "lower_size": "1",
-            "trimmed": "é",
+            "trimmed": "\u00e9",
             "slug": "e",
             "comes_first": null,
             "at_start": false,
@@ -3359,7 +3359,7 @@
               "path": [
                 "s"
               ],
-              "value": "ß"
+              "value": "\u00df"
             }
           ],
           "fields": [
@@ -3368,7 +3368,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": true,
-              "value": "ß"
+              "value": "\u00df"
             },
             {
               "path": "other",
@@ -3417,7 +3417,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "ß"
+              "value": "\u00df"
             },
             {
               "path": "lower_size",
@@ -3431,7 +3431,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "ß"
+              "value": "\u00df"
             },
             {
               "path": "slug",
@@ -3478,9 +3478,9 @@
             "clusters": "1",
             "is_e_acute": false,
             "upper_s": "SS",
-            "lower_s": "ß",
+            "lower_s": "\u00df",
             "lower_size": "1",
-            "trimmed": "ß",
+            "trimmed": "\u00df",
             "slug": "",
             "comes_first": null,
             "at_start": false,
@@ -3495,7 +3495,7 @@
               "path": [
                 "s"
               ],
-              "value": "İ"
+              "value": "\u0130"
             }
           ],
           "fields": [
@@ -3504,7 +3504,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": true,
-              "value": "İ"
+              "value": "\u0130"
             },
             {
               "path": "other",
@@ -3546,14 +3546,14 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "İ"
+              "value": "\u0130"
             },
             {
               "path": "lower_s",
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "i̇"
+              "value": "i\u0307"
             },
             {
               "path": "lower_size",
@@ -3567,7 +3567,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "İ"
+              "value": "\u0130"
             },
             {
               "path": "slug",
@@ -3613,10 +3613,10 @@
             "size": "1",
             "clusters": "1",
             "is_e_acute": false,
-            "upper_s": "İ",
-            "lower_s": "i̇",
+            "upper_s": "\u0130",
+            "lower_s": "i\u0307",
             "lower_size": "2",
-            "trimmed": "İ",
+            "trimmed": "\u0130",
             "slug": "i",
             "comes_first": null,
             "at_start": false,
@@ -3903,7 +3903,7 @@
               "path": [
                 "s"
               ],
-              "value": "😀"
+              "value": "\ud83d\ude00"
             }
           ],
           "fields": [
@@ -3912,7 +3912,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": true,
-              "value": "😀"
+              "value": "\ud83d\ude00"
             },
             {
               "path": "other",
@@ -3954,14 +3954,14 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "😀"
+              "value": "\ud83d\ude00"
             },
             {
               "path": "lower_s",
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "😀"
+              "value": "\ud83d\ude00"
             },
             {
               "path": "lower_size",
@@ -3975,7 +3975,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "😀"
+              "value": "\ud83d\ude00"
             },
             {
               "path": "slug",
@@ -4021,10 +4021,10 @@
             "size": "1",
             "clusters": "1",
             "is_e_acute": false,
-            "upper_s": "😀",
-            "lower_s": "😀",
+            "upper_s": "\ud83d\ude00",
+            "lower_s": "\ud83d\ude00",
             "lower_size": "1",
-            "trimmed": "😀",
+            "trimmed": "\ud83d\ude00",
             "slug": "",
             "comes_first": null,
             "at_start": false,
@@ -4039,7 +4039,7 @@
               "path": [
                 "s"
               ],
-              "value": "👨‍👩‍👧"
+              "value": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67"
             }
           ],
           "fields": [
@@ -4048,7 +4048,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": true,
-              "value": "👨‍👩‍👧"
+              "value": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67"
             },
             {
               "path": "other",
@@ -4090,14 +4090,14 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "👨‍👩‍👧"
+              "value": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67"
             },
             {
               "path": "lower_s",
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "👨‍👩‍👧"
+              "value": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67"
             },
             {
               "path": "lower_size",
@@ -4111,7 +4111,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "👨‍👩‍👧"
+              "value": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67"
             },
             {
               "path": "slug",
@@ -4157,10 +4157,10 @@
             "size": "5",
             "clusters": "1",
             "is_e_acute": false,
-            "upper_s": "👨‍👩‍👧",
-            "lower_s": "👨‍👩‍👧",
+            "upper_s": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
+            "lower_s": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
             "lower_size": "5",
-            "trimmed": "👨‍👩‍👧",
+            "trimmed": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
             "slug": "",
             "comes_first": null,
             "at_start": false,
@@ -4317,7 +4317,7 @@
               "path": [
                 "s"
               ],
-              "value": "é"
+              "value": "\u00e9"
             },
             {
               "path": [
@@ -4332,7 +4332,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": true,
-              "value": "é"
+              "value": "\u00e9"
             },
             {
               "path": "other",
@@ -4374,14 +4374,14 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "É"
+              "value": "\u00c9"
             },
             {
               "path": "lower_s",
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "é"
+              "value": "\u00e9"
             },
             {
               "path": "lower_size",
@@ -4395,7 +4395,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "é"
+              "value": "\u00e9"
             },
             {
               "path": "slug",
@@ -4441,10 +4441,10 @@
             "size": "1",
             "clusters": "1",
             "is_e_acute": true,
-            "upper_s": "É",
-            "lower_s": "é",
+            "upper_s": "\u00c9",
+            "lower_s": "\u00e9",
             "lower_size": "1",
-            "trimmed": "é",
+            "trimmed": "\u00e9",
             "slug": "e",
             "comes_first": false,
             "at_start": false,
@@ -4459,13 +4459,13 @@
               "path": [
                 "s"
               ],
-              "value": "～"
+              "value": "\uff5e"
             },
             {
               "path": [
                 "other"
               ],
-              "value": "😀"
+              "value": "\ud83d\ude00"
             }
           ],
           "fields": [
@@ -4474,14 +4474,14 @@
               "content": "value",
               "applicability": "applicable",
               "touched": true,
-              "value": "～"
+              "value": "\uff5e"
             },
             {
               "path": "other",
               "content": "value",
               "applicability": "applicable",
               "touched": true,
-              "value": "😀"
+              "value": "\ud83d\ude00"
             },
             {
               "path": "code",
@@ -4516,14 +4516,14 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "～"
+              "value": "\uff5e"
             },
             {
               "path": "lower_s",
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "～"
+              "value": "\uff5e"
             },
             {
               "path": "lower_size",
@@ -4537,7 +4537,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "～"
+              "value": "\uff5e"
             },
             {
               "path": "slug",
@@ -4583,10 +4583,10 @@
             "size": "1",
             "clusters": "1",
             "is_e_acute": false,
-            "upper_s": "～",
-            "lower_s": "～",
+            "upper_s": "\uff5e",
+            "lower_s": "\uff5e",
             "lower_size": "1",
-            "trimmed": "～",
+            "trimmed": "\uff5e",
             "slug": "",
             "comes_first": true,
             "at_start": false,
@@ -4601,13 +4601,13 @@
               "path": [
                 "s"
               ],
-              "value": "😀"
+              "value": "\ud83d\ude00"
             },
             {
               "path": [
                 "other"
               ],
-              "value": "～"
+              "value": "\uff5e"
             }
           ],
           "fields": [
@@ -4616,14 +4616,14 @@
               "content": "value",
               "applicability": "applicable",
               "touched": true,
-              "value": "😀"
+              "value": "\ud83d\ude00"
             },
             {
               "path": "other",
               "content": "value",
               "applicability": "applicable",
               "touched": true,
-              "value": "～"
+              "value": "\uff5e"
             },
             {
               "path": "code",
@@ -4658,14 +4658,14 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "😀"
+              "value": "\ud83d\ude00"
             },
             {
               "path": "lower_s",
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "😀"
+              "value": "\ud83d\ude00"
             },
             {
               "path": "lower_size",
@@ -4679,7 +4679,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": false,
-              "value": "😀"
+              "value": "\ud83d\ude00"
             },
             {
               "path": "slug",
@@ -4725,10 +4725,10 @@
             "size": "1",
             "clusters": "1",
             "is_e_acute": false,
-            "upper_s": "😀",
-            "lower_s": "😀",
+            "upper_s": "\ud83d\ude00",
+            "lower_s": "\ud83d\ude00",
             "lower_size": "1",
-            "trimmed": "😀",
+            "trimmed": "\ud83d\ude00",
             "slug": "",
             "comes_first": false,
             "at_start": false,
@@ -4743,7 +4743,7 @@
               "path": [
                 "code"
               ],
-              "value": "😀😀😀"
+              "value": "\ud83d\ude00\ud83d\ude00\ud83d\ude00"
             }
           ],
           "fields": [
@@ -4766,7 +4766,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": true,
-              "value": "😀😀😀"
+              "value": "\ud83d\ude00\ud83d\ude00\ud83d\ude00"
             },
             {
               "path": "size",
@@ -4857,7 +4857,7 @@
           "deferred": [],
           "diagnostics": [],
           "output": {
-            "code": "😀😀😀",
+            "code": "\ud83d\ude00\ud83d\ude00\ud83d\ude00",
             "size": null,
             "clusters": null,
             "is_e_acute": null,
@@ -4879,7 +4879,7 @@
               "path": [
                 "code"
               ],
-              "value": "😀😀😀😀"
+              "value": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
             }
           ],
           "fields": [
@@ -4902,7 +4902,7 @@
               "content": "value",
               "applicability": "applicable",
               "touched": true,
-              "value": "😀😀😀😀"
+              "value": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00"
             },
             {
               "path": "size",
@@ -4997,7 +4997,7 @@
           "deferred": [],
           "diagnostics": [],
           "output": {
-            "code": "😀😀😀😀",
+            "code": "\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00",
             "size": null,
             "clusters": null,
             "is_e_acute": null,
@@ -6650,7 +6650,7 @@
       "corpus": "authored",
       "path": "fixtures/oracle-forms/constraint-order.forms",
       "sha256": "ee512bfcf62e52ff328a9a9bde9d41607438a9cbbefe1c88576c015d6f606997",
-      "source": "// title: Which failure comes first, and which constraints run\n// source: written for the specification oracle\n//\n// The expected answers come from Spec-10.5 (every failing constraint is\n// reported), Spec-10.16 (the first failing field is the first in document\n// order, not the first one answered), §10.2 (a constraint whose\n// `when` is false does not run), Spec-10.6 and Spec-10.32 (`custom` returns a\n// string for an error, and an absent result is valid), Spec-10.33 (a\n// cross-field constraint over an absent value is deferred, and the field is\n// pending, not invalid) and Spec-10.13 (a pending field does not block).\n\nform constraint_order version = \"1.0\", title = \"Constraint order\" {\n  field strict_range { type = boolean }\n  field early {\n    type = string\n    validate {\n      equal = late\n    }\n  }\n  field late { type = string }\n  field level {\n    type = integer\n    validate {\n      min = 10\n      max = 20 when strict_range\n    }\n  }\n  field note {\n    type = string\n    validate {\n      custom = len(self) > 3 ? true : \"too short\"\n    }\n  }\n\n  output {\n    strict_range: boolean\n    early: string\n    late: string\n    level: integer\n    note: string\n  }\n}\n",
+      "source": "// title: Which failure comes first, and which constraints run\n// source: written for the specification oracle\n//\n// The expected answers come from Spec-10.5 (every failing constraint is\n// reported), Spec-10.16 (the first failing field is the first in document\n// order, not the first one answered), \u00a710.2 (a constraint whose\n// `when` is false does not run), Spec-10.6 and Spec-10.32 (`custom` returns a\n// string for an error, and an absent result is valid), Spec-10.33 (a\n// cross-field constraint over an absent value is deferred, and the field is\n// pending, not invalid) and Spec-10.13 (a pending field does not block).\n\nform constraint_order version = \"1.0\", title = \"Constraint order\" {\n  field strict_range { type = boolean }\n  field early {\n    type = string\n    validate {\n      equal = late\n    }\n  }\n  field late { type = string }\n  field level {\n    type = integer\n    validate {\n      min = 10\n      max = 20 when strict_range\n    }\n  }\n  field note {\n    type = string\n    validate {\n      custom = len(self) > 3 ? true : \"too short\"\n    }\n  }\n\n  output {\n    strict_range: boolean\n    early: string\n    late: string\n    level: integer\n    note: string\n  }\n}\n",
       "runs": [
         {
           "name": "nothing answered",
@@ -7037,7 +7037,7 @@
             "level": "25",
             "note": null
           },
-          "rule": "§10.2: max is guarded by strict_range, which is false, so the max constraint does not run; min = 10 holds for 25"
+          "rule": "\u00a710.2: max is guarded by strict_range, which is false, so the max constraint does not run; min = 10 holds for 25"
         },
         {
           "name": "a guard that is true turns the bound on",
@@ -7119,7 +7119,7 @@
             "level": "25",
             "note": null
           },
-          "rule": "§10.2: strict_range is exactly true, so max = 20 runs and 25 fails it; min = 10 holds; one failure is reported"
+          "rule": "\u00a710.2: strict_range is exactly true, so max = 20 runs and 25 fails it; min = 10 holds; one failure is reported"
         },
         {
           "name": "an unknown guard defers the constraint",
