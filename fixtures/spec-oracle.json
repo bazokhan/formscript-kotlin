@@ -1918,6 +1918,1167 @@
           "rule": "Spec-11.11: the source failed, so the field is left without a choice set and the failure is reported as `E-IO-01`; Spec-10.31: an empty choice set accepts any value of the declared type, so the field is valid and the form is submittable."
         }
       ]
+    },
+    {
+      "id": "absence",
+      "corpus": "authored",
+      "path": "fixtures/oracle-forms/absence.forms",
+      "sha256": "bf11249c80933ec808e65c125aa0c3323c6a2084e92059d6f66675041939263e",
+      "source": "// title: Absence, three-valued logic and the empty-aware operators\n// source: written for the specification oracle\n//\n// The expected answers come from Spec-5.22 to Spec-5.25, Spec-6.8, Spec-6.10\n// to Spec-6.17: an unanswered number is absent, a strict operator on an absent\n// operand is absent, a condition that is absent selects no branch, `??` falls\n// through on absence only, and 0 is a value.\n\nform absence version = \"1.0\", title = \"Absence and three-valued logic\" {\n  field x { type = number }\n  field y { type = boolean }\n\n  field plus_one { type = number  value = x + 1 }\n  field label { type = string  value = x > 10 ? \"high\" : \"low\" }\n  field fallback { type = number  value = x ?? 5 }\n  field has_x { type = boolean  value = x is known }\n  field x_empty { type = boolean  value = x is empty }\n  field in_band { type = boolean  value = x is between 20 and 30 }\n  field in_list { type = boolean  value = x in [1, 2] }\n  field excluded_middle { type = boolean  value = y or !y }\n  field and_false { type = boolean  value = x > 5 and false }\n  field or_true { type = boolean  value = x > 5 or true }\n\n  output {\n    plus_one: number\n    label: string\n    fallback: number\n    has_x: boolean\n    x_empty: boolean\n    in_band: boolean\n    in_list: boolean\n    excluded_middle: boolean\n    and_false: boolean\n    or_true: boolean\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "x",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "y",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_one",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "label",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "fallback",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "5"
+            },
+            {
+              "path": "has_x",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "x_empty",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "in_band",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "in_list",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "excluded_middle",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "and_false",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "or_true",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "plus_one": null,
+            "label": null,
+            "fallback": "5",
+            "has_x": false,
+            "x_empty": true,
+            "in_band": null,
+            "in_list": null,
+            "excluded_middle": null,
+            "and_false": false,
+            "or_true": true
+          },
+          "rule": "Spec-6.8, Spec-6.10, Spec-6.11, Spec-6.12, Spec-6.14, Spec-6.15: strict operators on an absent number are absent, an absent condition selects no branch, ?? falls through, F absorbs and T absorbs, y or !y is not true for an unknown y"
+        },
+        {
+          "name": "zero answered",
+          "assignments": [
+            {
+              "path": [
+                "x"
+              ],
+              "value": "0"
+            }
+          ],
+          "fields": [
+            {
+              "path": "x",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "0"
+            },
+            {
+              "path": "y",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_one",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "label",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "low"
+            },
+            {
+              "path": "fallback",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "has_x",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "x_empty",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "in_band",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "in_list",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "excluded_middle",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "and_false",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "or_true",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "plus_one": "1",
+            "label": "low",
+            "fallback": "0",
+            "has_x": true,
+            "x_empty": false,
+            "in_band": false,
+            "in_list": false,
+            "excluded_middle": null,
+            "and_false": false,
+            "or_true": true
+          },
+          "rule": "Spec-6.11 and Spec-6.16: 0 is a value, known and not empty, so ?? keeps it; Spec-6.13: 0 is not between 20 and 30"
+        },
+        {
+          "name": "in the band, flag answered",
+          "assignments": [
+            {
+              "path": [
+                "x"
+              ],
+              "value": "25"
+            },
+            {
+              "path": [
+                "y"
+              ],
+              "value": true
+            }
+          ],
+          "fields": [
+            {
+              "path": "x",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "25"
+            },
+            {
+              "path": "y",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": true
+            },
+            {
+              "path": "plus_one",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "26"
+            },
+            {
+              "path": "label",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "high"
+            },
+            {
+              "path": "fallback",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "25"
+            },
+            {
+              "path": "has_x",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "x_empty",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "in_band",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "in_list",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "excluded_middle",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "and_false",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "or_true",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "plus_one": "26",
+            "label": "high",
+            "fallback": "25",
+            "has_x": true,
+            "x_empty": false,
+            "in_band": true,
+            "in_list": false,
+            "excluded_middle": true,
+            "and_false": false,
+            "or_true": true
+          },
+          "rule": "Spec-6.12: with y known, y or !y is T; Spec-6.13: 25 is between 20 and 30; Spec-6.14: 25 is in neither listed value"
+        },
+        {
+          "name": "listed value",
+          "assignments": [
+            {
+              "path": [
+                "x"
+              ],
+              "value": "2"
+            }
+          ],
+          "fields": [
+            {
+              "path": "x",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2"
+            },
+            {
+              "path": "y",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_one",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "3"
+            },
+            {
+              "path": "label",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "low"
+            },
+            {
+              "path": "fallback",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2"
+            },
+            {
+              "path": "has_x",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "x_empty",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "in_band",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "in_list",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "excluded_middle",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "and_false",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "or_true",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "plus_one": "3",
+            "label": "low",
+            "fallback": "2",
+            "has_x": true,
+            "x_empty": false,
+            "in_band": false,
+            "in_list": true,
+            "excluded_middle": null,
+            "and_false": false,
+            "or_true": true
+          },
+          "rule": "Spec-6.14: x in [1, 2] is (x == 1) or (x == 2) under Spec-6.12, which is T when x is 2"
+        }
+      ]
+    },
+    {
+      "id": "arithmetic",
+      "corpus": "authored",
+      "path": "fixtures/oracle-forms/arithmetic.forms",
+      "sha256": "a704e1ebf906e56218c10b6ba4318342684f68e48f329597e411cd15207ca5d9",
+      "source": "// title: Decimal arithmetic on the wire\n// source: written for the specification oracle\n//\n// The expected answers come from Spec-5.28 and Spec-5.30: number is decimal128,\n// every operation is correctly rounded half-even to 34 digits, 0.1 + 0.2 is 0.3,\n// / always yields a number, % is the truncated remainder, and == compares value.\n\nform arithmetic version = \"1.0\", title = \"Decimal arithmetic\" {\n  field a { type = number }\n  field b { type = number }\n\n  field tenths { type = number  value = 0.1 + 0.2 }\n  field tenths_equal { type = boolean  value = 0.1 + 0.2 == 0.3 }\n  field third { type = number  value = 1 / 3 }\n  field tie_to_odd { type = number  value = 1.000000000000000000000000000000001 * 1.5 }\n  field tie_to_even { type = number  value = 1.000000000000000000000000000000003 * 1.5 }\n  field same_value { type = boolean  value = 2.0 == 2 }\n  field quotient { type = number  value = a / b }\n  field floored { type = number  value = floor(a / b) }\n  field remainder { type = number  value = a % b }\n\n  output {\n    tenths: number\n    tenths_equal: boolean\n    third: number\n    tie_to_odd: number\n    tie_to_even: number\n    same_value: boolean\n    quotient: number\n    floored: number\n    remainder: number\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "a",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "b",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "tenths",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0.3"
+            },
+            {
+              "path": "tenths_equal",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "third",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0.3333333333333333333333333333333333"
+            },
+            {
+              "path": "tie_to_odd",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1.500000000000000000000000000000002"
+            },
+            {
+              "path": "tie_to_even",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1.500000000000000000000000000000004"
+            },
+            {
+              "path": "same_value",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "quotient",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "floored",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "remainder",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "tenths": "0.3",
+            "tenths_equal": true,
+            "third": "0.3333333333333333333333333333333333",
+            "tie_to_odd": "1.500000000000000000000000000000002",
+            "tie_to_even": "1.500000000000000000000000000000004",
+            "same_value": true,
+            "quotient": null,
+            "floored": null,
+            "remainder": null
+          },
+          "rule": "Spec-5.28 and Spec-5.30: the constants are exact decimal128 results, correctly rounded half-even to 34 digits; Spec-6.8: arithmetic on an unanswered number is absent"
+        },
+        {
+          "name": "seven over two",
+          "assignments": [
+            {
+              "path": [
+                "a"
+              ],
+              "value": "7"
+            },
+            {
+              "path": [
+                "b"
+              ],
+              "value": "2"
+            }
+          ],
+          "fields": [
+            {
+              "path": "a",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "7"
+            },
+            {
+              "path": "b",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2"
+            },
+            {
+              "path": "tenths",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0.3"
+            },
+            {
+              "path": "tenths_equal",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "third",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0.3333333333333333333333333333333333"
+            },
+            {
+              "path": "tie_to_odd",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1.500000000000000000000000000000002"
+            },
+            {
+              "path": "tie_to_even",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1.500000000000000000000000000000004"
+            },
+            {
+              "path": "same_value",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "quotient",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "3.5"
+            },
+            {
+              "path": "floored",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "3"
+            },
+            {
+              "path": "remainder",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "tenths": "0.3",
+            "tenths_equal": true,
+            "third": "0.3333333333333333333333333333333333",
+            "tie_to_odd": "1.500000000000000000000000000000002",
+            "tie_to_even": "1.500000000000000000000000000000004",
+            "same_value": true,
+            "quotient": "3.5",
+            "floored": "3",
+            "remainder": "1"
+          },
+          "rule": "Spec-5.30: 7 / 2 is 3.5, floor gives integer division, 7 % 2 is 1"
+        },
+        {
+          "name": "minus seven over two",
+          "assignments": [
+            {
+              "path": [
+                "a"
+              ],
+              "value": "-7"
+            },
+            {
+              "path": [
+                "b"
+              ],
+              "value": "2"
+            }
+          ],
+          "fields": [
+            {
+              "path": "a",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "-7"
+            },
+            {
+              "path": "b",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2"
+            },
+            {
+              "path": "tenths",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0.3"
+            },
+            {
+              "path": "tenths_equal",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "third",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0.3333333333333333333333333333333333"
+            },
+            {
+              "path": "tie_to_odd",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1.500000000000000000000000000000002"
+            },
+            {
+              "path": "tie_to_even",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1.500000000000000000000000000000004"
+            },
+            {
+              "path": "same_value",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "quotient",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "-3.5"
+            },
+            {
+              "path": "floored",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "-4"
+            },
+            {
+              "path": "remainder",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "-1"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "tenths": "0.3",
+            "tenths_equal": true,
+            "third": "0.3333333333333333333333333333333333",
+            "tie_to_odd": "1.500000000000000000000000000000002",
+            "tie_to_even": "1.500000000000000000000000000000004",
+            "same_value": true,
+            "quotient": "-3.5",
+            "floored": "-4",
+            "remainder": "-1"
+          },
+          "rule": "Spec-5.30: floor(-3.5) is -4, and % is the truncated remainder a - b * trunc(a / b) = -7 - 2 * (-3) = -1"
+        }
+      ]
+    },
+    {
+      "id": "applicability",
+      "corpus": "authored",
+      "path": "fixtures/oracle-forms/applicability.forms",
+      "sha256": "29a0b5d3a050facab65072431d4d349a7deec1e802a858bbe7570782fc2e4977",
+      "source": "// title: Applicability, requiredness, accepted and accumulating constraints\n// source: written for the specification oracle\n//\n// The expected answers come from Spec-8.2 and Spec-8.3 (a field is applicable\n// only when its `when` is exactly true; an inapplicable field has no\n// constraints, is omitted from the output and reads as inapplicable),\n// Spec-10.5 (every failing constraint is reported), Spec-10.9 (`accepted`\n// fails on empty and on false), Spec-10.13 and Spec-10.16 (submittability and\n// the first failing field in document order).\n\nform applicability version = \"1.0\", title = \"Applicability and validation\" {\n  field has_job { type = boolean }\n  field employer {\n    type = string\n    when = has_job\n    required = true\n  }\n  field agree {\n    type = boolean\n    validate { accepted }\n  }\n  field code {\n    type = string\n    validate {\n      minLength = 3\n      pattern = \"^[0-9]+$\"\n    }\n  }\n  field employer_state { type = boolean  value = employer is inapplicable }\n\n  output {\n    has_job: boolean\n    employer: string\n    agree: boolean\n    code: string\n    employer_state: boolean\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "has_job",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "employer",
+              "content": "empty",
+              "applicability": "inapplicable",
+              "touched": false,
+              "value": "inapplicable"
+            },
+            {
+              "path": "agree",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "employer_state",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "agree",
+            "invalid": [
+              "agree"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "agree: E-VAL-04: error"
+          ],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "has_job": null,
+            "agree": null,
+            "code": null,
+            "employer_state": true
+          },
+          "rule": "Spec-8.2: an unknown when leaves employer inapplicable, so Spec-8.3 gives it no constraint, no output entry, and it reads as inapplicable; Spec-10.9: accepted fails on an empty boolean; the empty code is vacuously valid"
+        },
+        {
+          "name": "employer applies and is missing, code breaks two rules",
+          "assignments": [
+            {
+              "path": [
+                "has_job"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "agree"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "code"
+              ],
+              "value": "ab"
+            }
+          ],
+          "fields": [
+            {
+              "path": "has_job",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": true
+            },
+            {
+              "path": "employer",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "agree",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": true
+            },
+            {
+              "path": "code",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ab"
+            },
+            {
+              "path": "employer_state",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "employer",
+            "invalid": [
+              "employer",
+              "code"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "employer: E-VAL-01: error",
+            "code: E-VAL-02: error",
+            "code: E-VAL-02: error"
+          ],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "has_job": true,
+            "employer": null,
+            "agree": true,
+            "code": "ab",
+            "employer_state": false
+          },
+          "rule": "Spec-8.2: when is exactly true so employer is applicable and required binds; Spec-10.5: both failing constraints of code are reported; Spec-10.16: the first failing field is the first in document order"
+        },
+        {
+          "name": "employer does not apply, everything else valid",
+          "assignments": [
+            {
+              "path": [
+                "has_job"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "agree"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "code"
+              ],
+              "value": "123"
+            }
+          ],
+          "fields": [
+            {
+              "path": "has_job",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": false
+            },
+            {
+              "path": "employer",
+              "content": "empty",
+              "applicability": "inapplicable",
+              "touched": false,
+              "value": "inapplicable"
+            },
+            {
+              "path": "agree",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": true
+            },
+            {
+              "path": "code",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "123"
+            },
+            {
+              "path": "employer_state",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "has_job": false,
+            "agree": true,
+            "code": "123",
+            "employer_state": true
+          },
+          "rule": "Spec-8.2 and Spec-8.3: when is false, so employer is inapplicable, not required, and omitted from the output; Spec-10.13: the form is submittable"
+        },
+        {
+          "name": "accepted refuses false, minLength refuses a short code",
+          "assignments": [
+            {
+              "path": [
+                "has_job"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "employer"
+              ],
+              "value": "Acme"
+            },
+            {
+              "path": [
+                "agree"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "code"
+              ],
+              "value": "12"
+            }
+          ],
+          "fields": [
+            {
+              "path": "has_job",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": true
+            },
+            {
+              "path": "employer",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "Acme"
+            },
+            {
+              "path": "agree",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": false
+            },
+            {
+              "path": "code",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "12"
+            },
+            {
+              "path": "employer_state",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "agree",
+            "invalid": [
+              "agree",
+              "code"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "agree: E-VAL-04: error",
+            "code: E-VAL-02: error"
+          ],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "has_job": true,
+            "employer": "Acme",
+            "agree": false,
+            "code": "12",
+            "employer_state": false
+          },
+          "rule": "Spec-10.9: accepted fails on false, unlike required (Spec-10.8); Spec-10.5: the pattern holds for 12 and only minLength fails; Spec-10.16: agree comes first in document order"
+        }
+      ]
     }
   ],
   "now": "2026-03-04T05:06:07.890Z"
