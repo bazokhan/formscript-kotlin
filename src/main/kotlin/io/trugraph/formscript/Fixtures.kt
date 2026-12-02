@@ -206,6 +206,8 @@ data class FixtureSet(
     val corpus: List<CorpusDocument>,
     val corpusForms: List<CorpusFormDocument>,
     val oracle: List<OracleDocument>,
+    /** The cross-runtime scenarios: warnings that fail and choice sets a source resolved. */
+    val scenarios: List<OracleDocument>,
     val oracleRevision: Int,
     /** The instant every oracle run is evaluated at. */
     val oracleNow: String,
@@ -254,6 +256,7 @@ object Fixtures {
             corpus = readCorpus(directory.resolve("corpus.json")),
             corpusForms = readCorpusForms(directory.resolve("corpus-forms.json")),
             oracle = oracle.documents,
+            scenarios = readOracle(directory.resolve("scenarios.json")).documents,
             oracleRevision = oracle.revision,
             oracleNow = oracle.now,
             includes = readIncludes(directory.resolve("includes.json")),
