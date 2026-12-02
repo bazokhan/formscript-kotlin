@@ -1,0 +1,1503 @@
+{
+  "description": "Runs the corpus never makes: constraints with the `warn` prefix that fail, and choice sets that a host resolved from a source. The violation codes of every run were written by hand from the specification and checked against the first implementation when this file was published; the rest of each run is the first implementation's answer. A second runtime has to reach the same four surfaces (Spec-15.6).",
+  "specRevision": 27,
+  "now": "2026-03-04T05:06:07.890Z",
+  "documents": [
+    {
+      "id": "warn-matrix",
+      "corpus": "authored",
+      "path": "fixtures/scenario-forms/warn-matrix.forms",
+      "sha256": "81bdc7ceddc1592918bb22d517b6db8ddc13c0fb77789721e4a493081a836bf5",
+      "source": "// title: Warnings next to errors, across the kinds of constraint\n// source: written for the cross-runtime scenarios\n//\n// A constraint with the `warn` prefix is reported and does not invalidate the\n// field or block submission (Spec-10.13, Spec-10.18). This form puts warnings\n// next to errors, on several kinds of constraint, inside a repeat, and behind a\n// `when`, so the two runtimes are compared on the path the corpus never takes.\n\nform warn_matrix version = \"1.0\", title = \"Warnings next to errors\" {\n  field income {\n    type = number\n    validate {\n      min = 0\n      warn max = 250_000\n    }\n  }\n  field handle {\n    type = string\n    validate {\n      warn minLength = 5\n      maxLength = 10\n    }\n  }\n  field mail {\n    type = string\n    validate {\n      warn email\n    }\n  }\n  field score {\n    type = integer\n    validate {\n      warn in = [1, 2, 3]\n    }\n  }\n  field note {\n    type = string\n    validate {\n      warn required\n    }\n  }\n  field strict_flag {\n    type = boolean\n  }\n  field guarded {\n    type = number\n    validate {\n      warn max = 10 when strict_flag == true\n    }\n  }\n  group items {\n    repeat line {\n      field amount {\n        type = number\n        validate {\n          warn max = 100\n        }\n      }\n    }\n  }\n  output {\n    income: number\n    handle: string\n    mail: string\n    score: integer\n    note: string\n    strict_flag: boolean\n    guarded: number\n    items.line: array\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "guarded",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "handle",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "income",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "mail",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "score",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "strict_flag",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "guarded"
+            ]
+          },
+          "codes": [
+            "note: E-VAL-01: warning"
+          ],
+          "deferred": [
+            "guarded: E-VAL-05: warning"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "income": null,
+            "handle": null,
+            "mail": null,
+            "score": null,
+            "note": null,
+            "strict_flag": null,
+            "guarded": null,
+            "items.line": []
+          },
+          "rule": "Spec-10.18 and Spec-10.13: an empty `warn required` is reported as a warning and the form stays submittable; the other constraints hold vacuously (Spec-10.7)"
+        },
+        {
+          "name": "a warning fails alone",
+          "assignments": [
+            {
+              "path": [
+                "income"
+              ],
+              "value": "900000"
+            },
+            {
+              "path": [
+                "note"
+              ],
+              "value": "ok"
+            }
+          ],
+          "fields": [
+            {
+              "path": "guarded",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "handle",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "income",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "900000"
+            },
+            {
+              "path": "mail",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ok"
+            },
+            {
+              "path": "score",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "strict_flag",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "guarded"
+            ]
+          },
+          "codes": [
+            "income: E-VAL-02: warning"
+          ],
+          "deferred": [
+            "guarded: E-VAL-05: warning"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "income": "900000",
+            "handle": null,
+            "mail": null,
+            "score": null,
+            "note": "ok",
+            "strict_flag": null,
+            "guarded": null,
+            "items.line": []
+          },
+          "rule": "Spec-10.18: a failing `warn` constraint is reported with severity warning and does not invalidate the field"
+        },
+        {
+          "name": "an error and a warning on different fields",
+          "assignments": [
+            {
+              "path": [
+                "income"
+              ],
+              "value": "-5"
+            },
+            {
+              "path": [
+                "handle"
+              ],
+              "value": "abc"
+            },
+            {
+              "path": [
+                "note"
+              ],
+              "value": "ok"
+            }
+          ],
+          "fields": [
+            {
+              "path": "guarded",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "handle",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "abc"
+            },
+            {
+              "path": "income",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "-5"
+            },
+            {
+              "path": "mail",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ok"
+            },
+            {
+              "path": "score",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "strict_flag",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "income",
+            "invalid": [
+              "income"
+            ],
+            "pending": [
+              "guarded"
+            ]
+          },
+          "codes": [
+            "income: E-VAL-02: error",
+            "handle: E-VAL-02: warning"
+          ],
+          "deferred": [
+            "guarded: E-VAL-05: warning"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "income": "-5",
+            "handle": "abc",
+            "mail": null,
+            "score": null,
+            "note": "ok",
+            "strict_flag": null,
+            "guarded": null,
+            "items.line": []
+          },
+          "rule": "Spec-10.13: the error blocks submission, and the warning on another field is reported beside it (Spec-10.18)"
+        },
+        {
+          "name": "an error and a warning on the same field",
+          "assignments": [
+            {
+              "path": [
+                "handle"
+              ],
+              "value": "abc-def-ghi"
+            },
+            {
+              "path": [
+                "note"
+              ],
+              "value": "ok"
+            }
+          ],
+          "fields": [
+            {
+              "path": "guarded",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "handle",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "abc-def-ghi"
+            },
+            {
+              "path": "income",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "mail",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ok"
+            },
+            {
+              "path": "score",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "strict_flag",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "handle",
+            "invalid": [
+              "handle"
+            ],
+            "pending": [
+              "guarded"
+            ]
+          },
+          "codes": [
+            "handle: E-VAL-02: error"
+          ],
+          "deferred": [
+            "guarded: E-VAL-05: warning"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "income": null,
+            "handle": "abc-def-ghi",
+            "mail": null,
+            "score": null,
+            "note": "ok",
+            "strict_flag": null,
+            "guarded": null,
+            "items.line": []
+          },
+          "rule": "Spec-10.5: maxLength fails as an error; the warn minLength holds for eleven characters, so only the error is reported"
+        },
+        {
+          "name": "both constraints of one field fail",
+          "assignments": [
+            {
+              "path": [
+                "handle"
+              ],
+              "value": "ab"
+            },
+            {
+              "path": [
+                "note"
+              ],
+              "value": "ok"
+            }
+          ],
+          "fields": [
+            {
+              "path": "guarded",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "handle",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ab"
+            },
+            {
+              "path": "income",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "mail",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ok"
+            },
+            {
+              "path": "score",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "strict_flag",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "guarded"
+            ]
+          },
+          "codes": [
+            "handle: E-VAL-02: warning"
+          ],
+          "deferred": [
+            "guarded: E-VAL-05: warning"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "income": null,
+            "handle": "ab",
+            "mail": null,
+            "score": null,
+            "note": "ok",
+            "strict_flag": null,
+            "guarded": null,
+            "items.line": []
+          },
+          "rule": "Spec-10.18: a failing `warn` constraint is reported with severity warning and does not invalidate the field"
+        },
+        {
+          "name": "a warning of another kind, and a warning on a value that is not a number",
+          "assignments": [
+            {
+              "path": [
+                "mail"
+              ],
+              "value": "not-an-address"
+            },
+            {
+              "path": [
+                "score"
+              ],
+              "value": "7"
+            },
+            {
+              "path": [
+                "note"
+              ],
+              "value": "ok"
+            }
+          ],
+          "fields": [
+            {
+              "path": "guarded",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "handle",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "income",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "mail",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "not-an-address"
+            },
+            {
+              "path": "note",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ok"
+            },
+            {
+              "path": "score",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "7"
+            },
+            {
+              "path": "strict_flag",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "guarded"
+            ]
+          },
+          "codes": [
+            "mail: E-VAL-02: warning",
+            "score: E-VAL-02: warning"
+          ],
+          "deferred": [
+            "guarded: E-VAL-05: warning"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "income": null,
+            "handle": null,
+            "mail": "not-an-address",
+            "score": "7",
+            "note": "ok",
+            "strict_flag": null,
+            "guarded": null,
+            "items.line": []
+          },
+          "rule": "Spec-10.18: `email` and `in` carry E-VAL-02 (the table of §14.6); both fail as warnings and neither blocks"
+        },
+        {
+          "name": "a warning behind a when that holds",
+          "assignments": [
+            {
+              "path": [
+                "strict_flag"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "guarded"
+              ],
+              "value": "50"
+            },
+            {
+              "path": [
+                "note"
+              ],
+              "value": "ok"
+            }
+          ],
+          "fields": [
+            {
+              "path": "guarded",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "50"
+            },
+            {
+              "path": "handle",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "income",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "mail",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ok"
+            },
+            {
+              "path": "score",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "strict_flag",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": true
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [
+            "guarded: E-VAL-02: warning"
+          ],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "income": null,
+            "handle": null,
+            "mail": null,
+            "score": null,
+            "note": "ok",
+            "strict_flag": true,
+            "guarded": "50",
+            "items.line": []
+          },
+          "rule": "Spec-10.18: the `when` is exactly true, so the constraint is active, and it fails as a warning"
+        },
+        {
+          "name": "a warning behind a when that does not hold",
+          "assignments": [
+            {
+              "path": [
+                "strict_flag"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "guarded"
+              ],
+              "value": "50"
+            },
+            {
+              "path": [
+                "note"
+              ],
+              "value": "ok"
+            }
+          ],
+          "fields": [
+            {
+              "path": "guarded",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "50"
+            },
+            {
+              "path": "handle",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "income",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "mail",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ok"
+            },
+            {
+              "path": "score",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "strict_flag",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "income": null,
+            "handle": null,
+            "mail": null,
+            "score": null,
+            "note": "ok",
+            "strict_flag": false,
+            "guarded": "50",
+            "items.line": []
+          },
+          "rule": "Spec-10.18: the `when` is false, so the constraint is not active and reports nothing"
+        },
+        {
+          "name": "warnings in two elements of a repeat",
+          "assignments": [
+            {
+              "path": [
+                "items",
+                "line",
+                "0",
+                "amount"
+              ],
+              "value": "500"
+            },
+            {
+              "path": [
+                "items",
+                "line",
+                "1",
+                "amount"
+              ],
+              "value": "50"
+            },
+            {
+              "path": [
+                "items",
+                "line",
+                "2",
+                "amount"
+              ],
+              "value": "101"
+            },
+            {
+              "path": [
+                "note"
+              ],
+              "value": "ok"
+            }
+          ],
+          "repeats": [
+            {
+              "path": [
+                "items",
+                "line"
+              ],
+              "count": 3
+            }
+          ],
+          "fields": [
+            {
+              "path": "guarded",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "handle",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "income",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "items.line.0.amount",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "500"
+            },
+            {
+              "path": "items.line.1.amount",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "50"
+            },
+            {
+              "path": "items.line.2.amount",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "101"
+            },
+            {
+              "path": "mail",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "note",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ok"
+            },
+            {
+              "path": "score",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "strict_flag",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": [
+              "guarded"
+            ]
+          },
+          "codes": [
+            "items.line.0.amount: E-VAL-02: warning",
+            "items.line.2.amount: E-VAL-02: warning"
+          ],
+          "deferred": [
+            "guarded: E-VAL-05: warning"
+          ],
+          "diagnostics": [
+            "E-VAL-05"
+          ],
+          "output": {
+            "income": null,
+            "handle": null,
+            "mail": null,
+            "score": null,
+            "note": "ok",
+            "strict_flag": null,
+            "guarded": null,
+            "items.line": [
+              {
+                "amount": "500"
+              },
+              {
+                "amount": "50"
+              },
+              {
+                "amount": "101"
+              }
+            ]
+          },
+          "rule": "Spec-10.4 and Spec-10.18: each element is judged under its own address, and a warning in an element does not block"
+        }
+      ]
+    },
+    {
+      "id": "source-matrix",
+      "corpus": "authored",
+      "path": "fixtures/scenario-forms/source-matrix.forms",
+      "sha256": "c6e0f22410c24f9bb9dc4d6dc4bf3b03c7885db8ba85e98f1c6f55bfebc2e52e",
+      "source": "// title: Choice sets that come from sources, in several states\n// source: written for the cross-runtime scenarios\n//\n// The choice set of a field that declares `optionsFrom` is what its source\n// yielded, and the host resolves the source (Spec-4.26, Spec-10.30). Two\n// sources, one field inside a repeat, and a field that depends on another.\n\nform source_matrix version = \"1.0\", title = \"Choice sets from sources\" {\n  source countries {\n    url   = \"https://example.org/countries\"\n    cache = \"1h\"\n    type  = array of object { value: string, label: string }\n  }\n  source cities {\n    url   = \"https://example.org/cities\"\n    cache = \"1h\"\n    type  = array of object { value: string, label: string }\n  }\n\n  field country {\n    type = string\n    optionsFrom = countries\n  }\n  field city {\n    type = string\n    optionsFrom = cities\n    validate {\n      required\n    }\n  }\n  group trips {\n    repeat trip {\n      field destination {\n        type = string\n        optionsFrom = countries\n      }\n    }\n  }\n  field summary {\n    type = string\n    value = country ?? \"none\"\n  }\n  output {\n    country: string\n    city: string\n    summary: string\n    trips.trip: array\n  }\n}\n",
+      "runs": [
+        {
+          "name": "both sources have resolved, and every value is among the options",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "nl"
+            },
+            {
+              "path": [
+                "city"
+              ],
+              "value": "ams"
+            },
+            {
+              "path": [
+                "trips",
+                "trip",
+                "0",
+                "destination"
+              ],
+              "value": "usa"
+            }
+          ],
+          "repeats": [
+            {
+              "path": [
+                "trips",
+                "trip"
+              ],
+              "count": 1
+            }
+          ],
+          "fields": [
+            {
+              "path": "city",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ams"
+            },
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "nl"
+            },
+            {
+              "path": "summary",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "nl"
+            },
+            {
+              "path": "trips.trip.0.destination",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "usa"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "sources": {
+            "countries": {
+              "status": "ready",
+              "value": [
+                {
+                  "value": "nl",
+                  "label": "Netherlands"
+                },
+                {
+                  "value": "usa",
+                  "label": "United States"
+                }
+              ]
+            },
+            "cities": {
+              "status": "ready",
+              "value": [
+                {
+                  "value": "ams",
+                  "label": "Amsterdam"
+                },
+                {
+                  "value": "nyc",
+                  "label": "New York"
+                }
+              ]
+            }
+          },
+          "output": {
+            "country": "nl",
+            "city": "ams",
+            "summary": "nl",
+            "trips.trip": [
+              {
+                "destination": "usa"
+              }
+            ]
+          },
+          "rule": "Spec-10.30: a value among the options of a resolved source satisfies the choice set"
+        },
+        {
+          "name": "a resolved source, and a value outside its options in a repeat",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "nl"
+            },
+            {
+              "path": [
+                "city"
+              ],
+              "value": "ams"
+            },
+            {
+              "path": [
+                "trips",
+                "trip",
+                "0",
+                "destination"
+              ],
+              "value": "usa"
+            },
+            {
+              "path": [
+                "trips",
+                "trip",
+                "1",
+                "destination"
+              ],
+              "value": "de"
+            }
+          ],
+          "repeats": [
+            {
+              "path": [
+                "trips",
+                "trip"
+              ],
+              "count": 2
+            }
+          ],
+          "fields": [
+            {
+              "path": "city",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ams"
+            },
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "nl"
+            },
+            {
+              "path": "summary",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "nl"
+            },
+            {
+              "path": "trips.trip.0.destination",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "usa"
+            },
+            {
+              "path": "trips.trip.1.destination",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "de"
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "trips.trip.1.destination",
+            "invalid": [
+              "trips.trip.1.destination"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "trips.trip.1.destination: E-VAL-02: error"
+          ],
+          "deferred": [],
+          "diagnostics": [],
+          "sources": {
+            "countries": {
+              "status": "ready",
+              "value": [
+                {
+                  "value": "nl",
+                  "label": "Netherlands"
+                },
+                {
+                  "value": "usa",
+                  "label": "United States"
+                }
+              ]
+            },
+            "cities": {
+              "status": "ready",
+              "value": [
+                {
+                  "value": "ams",
+                  "label": "Amsterdam"
+                },
+                {
+                  "value": "nyc",
+                  "label": "New York"
+                }
+              ]
+            }
+          },
+          "output": {
+            "country": "nl",
+            "city": "ams",
+            "summary": "nl",
+            "trips.trip": [
+              {
+                "destination": "usa"
+              },
+              {
+                "destination": "de"
+              }
+            ]
+          },
+          "rule": "Spec-10.30: de is not among the options the source yielded, in the element that holds it only"
+        },
+        {
+          "name": "the two sources are in different states",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "de"
+            },
+            {
+              "path": [
+                "city"
+              ],
+              "value": "zzz"
+            }
+          ],
+          "fields": [
+            {
+              "path": "city",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "zzz"
+            },
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "de"
+            },
+            {
+              "path": "summary",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "de"
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "city",
+            "invalid": [
+              "city"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "city: E-VAL-02: error"
+          ],
+          "deferred": [],
+          "diagnostics": [],
+          "sources": {
+            "countries": {
+              "status": "pending"
+            },
+            "cities": {
+              "status": "ready",
+              "value": [
+                {
+                  "value": "ams",
+                  "label": "Amsterdam"
+                },
+                {
+                  "value": "nyc",
+                  "label": "New York"
+                }
+              ]
+            }
+          },
+          "output": {
+            "country": "de",
+            "city": "zzz",
+            "summary": "de",
+            "trips.trip": []
+          },
+          "rule": "Spec-10.30: the choice set of a source that has not resolved is empty and does not constrain; the resolved source does"
+        },
+        {
+          "name": "a source that failed, and one that never started",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "de"
+            },
+            {
+              "path": [
+                "city"
+              ],
+              "value": "zzz"
+            }
+          ],
+          "fields": [
+            {
+              "path": "city",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "zzz"
+            },
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "de"
+            },
+            {
+              "path": "summary",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "de"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [
+            "E-IO-01"
+          ],
+          "sources": {
+            "countries": {
+              "status": "error"
+            },
+            "cities": {
+              "status": "idle"
+            }
+          },
+          "output": {
+            "country": "de",
+            "city": "zzz",
+            "summary": "de",
+            "trips.trip": []
+          },
+          "rule": "Spec-10.30: a failed or idle source leaves the choice set empty, so neither value is constrained"
+        },
+        {
+          "name": "a source that resolved to no options",
+          "assignments": [
+            {
+              "path": [
+                "country"
+              ],
+              "value": "nl"
+            },
+            {
+              "path": [
+                "city"
+              ],
+              "value": "ams"
+            }
+          ],
+          "fields": [
+            {
+              "path": "city",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ams"
+            },
+            {
+              "path": "country",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "nl"
+            },
+            {
+              "path": "summary",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "nl"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "sources": {
+            "countries": {
+              "status": "ready",
+              "value": []
+            },
+            "cities": {
+              "status": "ready",
+              "value": []
+            }
+          },
+          "output": {
+            "country": "nl",
+            "city": "ams",
+            "summary": "nl",
+            "trips.trip": []
+          },
+          "rule": "Spec-4.28 and Spec-10.31: a source that yields no values leaves an empty choice set, which accepts any value; it is not an error"
+        },
+        {
+          "name": "nothing answered while the sources are ready",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "city",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "country",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "summary",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "none"
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "city",
+            "invalid": [
+              "city"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "city: E-VAL-01: error"
+          ],
+          "deferred": [],
+          "diagnostics": [],
+          "sources": {
+            "countries": {
+              "status": "ready",
+              "value": [
+                {
+                  "value": "nl",
+                  "label": "Netherlands"
+                },
+                {
+                  "value": "usa",
+                  "label": "United States"
+                }
+              ]
+            },
+            "cities": {
+              "status": "ready",
+              "value": [
+                {
+                  "value": "ams",
+                  "label": "Amsterdam"
+                },
+                {
+                  "value": "nyc",
+                  "label": "New York"
+                }
+              ]
+            }
+          },
+          "output": {
+            "country": null,
+            "city": null,
+            "summary": "none",
+            "trips.trip": []
+          },
+          "rule": "Spec-10.7: an empty choice field is vacuously within its options; `required` on city fails (Spec-10.8)"
+        }
+      ]
+    }
+  ]
+}
