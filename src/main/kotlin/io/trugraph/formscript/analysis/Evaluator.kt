@@ -63,11 +63,12 @@ class Evaluator(
 
     fun evaluate(expression: Expression): Value = when (expression) {
         is LiteralExpression -> literalValue(expression.literal)
-        is ReferenceExpression -> resolve(expression.path)
-        is RuntimeExpression -> resolveNamespace(
-            expression.path.firstOrNull() ?: "",
-            expression.path.drop(1),
-        )
+        is ReferenceExpression -> resolveScoped(expression.path)
+        is RuntimeExpression -> if (expression.path.firstOrNull() == "this" && scopes.isNotEmpty()) {
+            resolveScoped(expression.path)
+        } else {
+            resolveNamespace(expression.path.firstOrNull() ?: "", expression.path.drop(1))
+        }
         is SelfExpression -> subject()
         is CallExpression -> call(expression.callee, expression.args)
         is SelectorExpression -> selector(expression.target, expression.name)
@@ -444,15 +445,30 @@ class Evaluator(
         }
     }
 
+    /** The names a comprehension binds, innermost last: its variable, and `$this` (Spec-6.41). */
+    private val scopes = mutableListOf<Map<String, Value>>()
+
     /** Evaluates a comprehension body with the bound name and `$this` in scope. */
-    private fun evaluateScoped(expression: ComprehensionExpression, element: Value, bound: Value): Value =
-        evaluateIn(expression.body) { path ->
-            if (path.size == 1 && path[0] == expression.variable) bound
-            else if (path.size > 1 && path[0] == expression.variable) member(bound, path.drop(1))
-            else if (path.size > 1 && path[0] == "this") member(element, path.drop(1))
-            else if (path == listOf("this")) element
-            else resolve(path)
+    private fun evaluateScoped(expression: ComprehensionExpression, element: Value, bound: Value): Value {
+        scopes.add(mapOf(expression.variable to bound, "this" to element))
+        try {
+            return evaluate(expression.body)
+        } finally {
+            scopes.removeAt(scopes.size - 1)
         }
+    }
+
+    /** A reference, read through the names a comprehension binds before the form's own. */
+    private fun resolveScoped(path: List<String>): Value {
+        val head = path.firstOrNull()
+        if (head != null) {
+            for (scope in scopes.asReversed()) {
+                val bound = scope[head] ?: continue
+                return if (path.size == 1) bound else member(bound, path.drop(1))
+            }
+        }
+        return resolve(path)
+    }
 
     /** A member of the element a comprehension binds: `row.price` reads the `price` of `row`. */
     private fun member(base: Value, names: List<String>): Value {
@@ -463,12 +479,6 @@ class Evaluator(
             current = record.entries[name] ?: return Value.Unknown
         }
         return current
-    }
-
-    private fun evaluateIn(expression: Expression, scope: (List<String>) -> Value): Value = when (expression) {
-        is ReferenceExpression -> scope(expression.path)
-        is RuntimeExpression -> scope(expression.path)
-        else -> evaluate(expression)
     }
 
     // ---------------------------------------------------------------- builtins
