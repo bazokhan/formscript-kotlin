@@ -19,6 +19,12 @@ class Parser(private val tokens: List<Token>) {
     /** Inside a `match` arm pattern, `is` may be followed by a literal (§4.3). */
     private var patternMode = false
 
+    /** The data path of the blocks the parser is inside, for the inline-label keys (Spec-4.65). */
+    private val dataPath = mutableListOf<String>()
+
+    /** The text entries the inline labels synthesise, joined into one block at the top of the form body. */
+    private val synthesizedText = mutableListOf<TextEntry>()
+
     fun parseDocument(): Document {
         val topLevel = mutableListOf<TopLevel>()
         while (!atEof() && !current.isWord("form")) {
@@ -98,7 +104,14 @@ class Parser(private val tokens: List<Token>) {
             expect(TokenType.EQUALS, "`=`")
             metadata += key to expectString("a form metadata value")
         }
-        return FormDefinition(name, version, metadata, parseBlock(true))
+        val body = parseBlock(true)
+        // Spec-4.65: the text entries the inline labels synthesised join the
+        // document's catalogue as one text block at the top of the form body.
+        // A synthesised key colliding with a written one is the duplicate text
+        // key of Spec-4.38, which checkTextKeys reports as E-SYN-08.
+        val statements = if (synthesizedText.isEmpty()) body.statements
+            else listOf(TextStatement(synthesizedText.toList())) + body.statements
+        return FormDefinition(name, version, metadata, Block(statements))
     }
 
     // ---------------------------------------------------------------- blocks
@@ -181,7 +194,71 @@ class Parser(private val tokens: List<Token>) {
             if (current.type == TokenType.STRING) fail("E-SYN-01", "a block name as an identifier")
             expectName("a block name")
         }
-        return BlockDefinition(kind, name, parseBlock())
+
+        // §4.17 shorthand header: a positional `: type_ref`, boolean flags, and
+        // at most one inline label, each expanded to ordinary body statements.
+        val expanded = mutableListOf<Statement>()
+        if (at(TokenType.COLON)) {
+            if (kind != BlockKind.FIELD && kind != BlockKind.CHOICE) {
+                fail("E-SYN-10", "a `${kind.name.lowercase()}` block cannot declare a header type")
+            }
+            advance()
+            expanded += TypedAttribute(parseType())
+        }
+
+        // Header items are greedy over the flag words and one string literal;
+        // the header ends at the first token that is neither (Spec-4.64).
+        var inlineLabel: String? = null
+        while (!atEof() && !at(TokenType.LBRACE)) {
+            val token = current
+            if (token.isName() && token.text in BOOLEAN_FLAGS) {
+                advance()
+                expanded += Attribute(token.text, LiteralExpression(Literal.Flag(true)))
+                continue
+            }
+            if (token.type == TokenType.STRING) {
+                if (inlineLabel != null) fail("E-SYN-11", "a block header carries at most one inline label")
+                advance()
+                inlineLabel = (token.literal as Literal.Text).value
+                continue
+            }
+            break
+        }
+
+        // Spec-4.65: the inline label's text key is the entity's own data path.
+        val dataBearing = kind != BlockKind.SECTION && kind != BlockKind.PAGE && kind != BlockKind.STATE
+        if (inlineLabel != null) {
+            val key = (dataPath + name).joinToString(".")
+            expanded += Attribute("label", CallExpression("t", listOf(LiteralExpression(Literal.Text(key)))))
+            synthesizedText += TextEntry(key, inlineLabel, emptyMap())
+        }
+
+        // A block with a non-empty header MAY omit the braces; its body is then
+        // empty (§4.17). A block with no header keeps the old grammar: the
+        // braces are required.
+        val hasHeader = expanded.isNotEmpty()
+        if (dataBearing) dataPath += name
+        val body = if (hasHeader && !at(TokenType.LBRACE)) Block(emptyList()) else parseBlock()
+        if (dataBearing) dataPath.removeAt(dataPath.lastIndex)
+
+        // A body statement that repeats a header declaration is a conflict
+        // (Spec-4.63 - Spec-4.65).
+        for (statement in expanded) {
+            val duplicate = body.statements.any { inner ->
+                when (statement) {
+                    is TypedAttribute -> inner is TypedAttribute
+                    is Attribute -> inner is Attribute && inner.name == statement.name
+                    else -> false
+                }
+            }
+            if (duplicate) when (statement) {
+                is TypedAttribute -> fail("E-CONFLICT-07", "the header and the body both declare a type")
+                is Attribute -> fail("E-CONFLICT-08", "the header and the body both declare `${statement.name}`")
+                else -> Unit
+            }
+        }
+
+        return BlockDefinition(kind, name, Block(expanded + body.statements))
     }
 
     private fun parseMatch(): Statement {
@@ -440,6 +517,13 @@ class Parser(private val tokens: List<Token>) {
         expect(TokenType.LPAREN, "`(`")
         val options = mutableListOf<EnumOption>()
         while (!at(TokenType.RPAREN)) {
+            // Spec-4.66: a bare identifier expands to "key" = "key".
+            if (current.isName()) {
+                val key = advance().text
+                options += EnumOption(key, key)
+                if (at(TokenType.COMMA)) advance()
+                continue
+            }
             val key = expectString("an option key")
             var label: String? = null
             if (at(TokenType.EQUALS)) {
@@ -880,6 +964,9 @@ class Parser(private val tokens: List<Token>) {
             "state" to BlockKind.STATE,
             "page" to BlockKind.PAGE,
         )
+
+        /** §4.17: the boolean flags a shorthand header may carry. */
+        val BOOLEAN_FLAGS = setOf("required", "hidden", "readonly", "overridable", "inline")
 
         /** §4.6: the heads of a comprehension. */
         val COMPREHENSION_HEADS = setOf("map", "filter", "count", "sum", "any", "all", "reduce")

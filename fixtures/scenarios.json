@@ -1,6 +1,6 @@
 {
   "description": "Runs the corpus never makes: constraints with the `warn` prefix that fail, and choice sets that a host resolved from a source. The violation codes of every run were written by hand from the specification and checked against the first implementation when this file was published; the rest of each run is the first implementation's answer. A second runtime has to reach the same four surfaces (Spec-15.6).",
-  "specRevision": 27,
+  "specRevision": 28,
   "now": "2026-03-04T05:06:07.890Z",
   "documents": [
     {

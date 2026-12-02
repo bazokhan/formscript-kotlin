@@ -224,9 +224,24 @@ fun buildFormModel(document: Document): FormModel {
     }
     val byKey = entities.associateBy { it.key }
 
-    val output = document.form.body.statements
+    val outputStatements = document.form.body.statements
         .filterIsInstance<io.trugraph.formscript.ast.OutputStatement>()
-        .flatMap { it.entries }
+
+    // Spec-4.67: a form with no `output` block submits everything — every
+    // declared field, choice, and repeat, in declaration order, each at its
+    // own data path and with its declared type (a repeat's entry is `array`).
+    val output = if (outputStatements.isNotEmpty()) {
+        outputStatements.flatMap { it.entries }
+    } else {
+        entities.sortedBy { it.order }
+            .filter { it.kind == EntityKind.FIELD || it.kind == EntityKind.CHOICE || it.kind == EntityKind.REPEAT }
+            .map {
+                OutputEntry(
+                    it.path,
+                    it.type ?: io.trugraph.formscript.ast.ArrayType(null, io.trugraph.formscript.ast.AnyType),
+                )
+            }
+    }
 
     return FormModel(
         document = document,
