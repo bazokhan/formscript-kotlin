@@ -1201,8 +1201,8 @@
       "id": "constraints",
       "corpus": "examples",
       "path": "examples/constraints.forms",
-      "sha256": "995e3cb5836cdff9c4c7a429905383c4b62d501042af54a47e1f25a286a693d7",
-      "source": "// title: Choice set, cross-field and vacuity\n// source: written for the specification oracle\n//\n// The three rules of \u00a710.7 and \u00a710.8, in one form: a field with a choice set,\n// a field that compares itself with another, and a field with a bound.\n\nform constraints version = \"1.0\", title = \"Choice set, cross-field and vacuity\" {\n  field country {\n    type = string\n    options = [\"nl\" = \"Netherlands\", \"usa\" = \"United States\"]\n  }\n  field confirm_country {\n    type = string\n    validate {\n      equal = country\n    }\n  }\n  field age {\n    type = integer\n    validate {\n      min = 18\n    }\n  }\n  output {\n    country: string\n    confirm_country: string\n    age: integer\n  }\n}\n",
+      "sha256": "547808ff48a31b2a3ff08b84aacc00ae2ad4c132e5cb7ef9fc8b7a23fa0cc72f",
+      "source": "// title: Choice set, cross-field and vacuity\n// source: written for the specification oracle\n//\n// The three rules of \u00a710.7 and \u00a710.8, in one form: a field with a choice set,\n// a field that compares itself with another, and a field with a bound.\n\nform constraints version = \"1.0\", title = \"Choice set, cross-field and vacuity\" {\n  field country: string {\n    options = [\"nl\" = \"Netherlands\", \"usa\" = \"United States\"]\n  }\n  field confirm_country: string {\n    validate {\n      equal = country\n    }\n  }\n  field age: integer {\n    validate {\n      min = 18\n    }\n  }\n  output {\n    country: string\n    confirm_country: string\n    age: integer\n  }\n}\n",
       "runs": [
         {
           "name": "nothing answered",
@@ -1551,8 +1551,8 @@
       "id": "dates",
       "corpus": "examples",
       "path": "examples/dates.forms",
-      "sha256": "3a560d5d65a3a50b325d7f3ee3ed75653065a1a66bc06d49d1515dbf35ccd534",
-      "source": "// title: Dates on the wire\n// source: written for the specification oracle\n//\n// A date or a datetime the runtime computed is a moment and is serialised as\n// the instant; a date that was entered keeps its text. Both forms appear in\n// one output document, and the specification says which is which.\n\nform dates version = \"1.0\", title = \"Dates on the wire\" {\n  field computed_date {\n    type = date\n    value = today()\n  }\n  field computed_datetime {\n    type = datetime\n    value = now()\n  }\n  field entered_date {\n    type = date\n  }\n  output {\n    computed_date: date\n    computed_datetime: datetime\n    entered_date: date\n  }\n}\n",
+      "sha256": "48eb25ca6f12979ec56bf2770ab97a1d03d96d70bff28e204e338253586a6a8f",
+      "source": "// title: Dates on the wire\n// source: written for the specification oracle\n//\n// A date or a datetime the runtime computed is a moment and is serialised as\n// the instant; a date that was entered keeps its text. Both forms appear in\n// one output document, and the specification says which is which.\n\nform dates version = \"1.0\", title = \"Dates on the wire\" {\n  field computed_date: date {\n    value = today()\n  }\n  field computed_datetime: datetime {\n    value = now()\n  }\n  field entered_date: date\n  output {\n    computed_date: date\n    computed_datetime: datetime\n    entered_date: date\n  }\n}\n",
       "runs": [
         {
           "name": "nothing answered",
@@ -1653,8 +1653,8 @@
       "id": "warnings",
       "corpus": "examples",
       "path": "examples/warnings.forms",
-      "sha256": "166fef958494be4ec94588607b2bd4c86163b47bfca84157b83891dd0f837ea0",
-      "source": "// title: A warning does not block the form\n// source: written for the specification oracle\n//\n// A constraint with the `warn` prefix is guidance: it is reported, and it\n// does not make the field invalid or the form unsubmittable.\n\nform warnings version = \"1.0\", title = \"A warning does not block the form\" {\n  field income {\n    type = number\n    validate { warn max = 250_000 }\n  }\n  output { income: number }\n}\n",
+      "sha256": "4130c12aad8b0a7897c38f7c0f6e28a78badb374f2e7121b1d4d7bf77314b674",
+      "source": "// title: A warning does not block the form\n// source: written for the specification oracle\n//\n// A constraint with the `warn` prefix is guidance: it is reported, and it\n// does not make the field invalid or the form unsubmittable.\n\nform warnings version = \"1.0\", title = \"A warning does not block the form\" {\n  field income: number {\n    validate { warn max = 250_000 }\n  }\n  output { income: number }\n}\n",
       "runs": [
         {
           "name": "the warning is not reached",
@@ -1732,8 +1732,8 @@
       "id": "sources",
       "corpus": "examples",
       "path": "examples/sources.forms",
-      "sha256": "e89071c12122fba773b487ed7d493a07aecca9dd4a8f8a6f186efb62fdd94949",
-      "source": "// title: A choice set that comes from a source\n// source: written for the specification oracle\n//\n// The choice set of a field that declares `optionsFrom` is what the source\n// yielded, and the source is resolved by the host, not by the document. Three\n// states are specified: it has resolved, it has not resolved yet, and it\n// failed. The first constrains the value, and the other two leave the choice\n// set empty.\n\nform sources version = \"1.0\", title = \"A choice set that comes from a source\" {\n  source countries {\n    url   = \"https://example.org/countries\"\n    cache = \"1h\"\n    type  = array of object { value: string, label: string }\n  }\n\n  field country {\n    type = string\n    label = \"Country\"\n    optionsFrom = countries\n  }\n\n  output { country: string }\n}\n",
+      "sha256": "9208f8718823c0ef530ef84b680e930cdf0b8d781ebe4d04ea084ae38f0bdfde",
+      "source": "// title: A choice set that comes from a source\n// source: written for the specification oracle\n//\n// The choice set of a field that declares `optionsFrom` is what the source\n// yielded, and the source is resolved by the host, not by the document. Three\n// states are specified: it has resolved, it has not resolved yet, and it\n// failed. The first constrains the value, and the other two leave the choice\n// set empty.\n\nform sources version = \"1.0\", title = \"A choice set that comes from a source\" {\n  source countries {\n    url   = \"https://example.org/countries\"\n    cache = \"1h\"\n    type  = array of object { value: string, label: string }\n  }\n\n  field country: string {\n    label = \"Country\"\n    optionsFrom = countries\n  }\n\n  output { country: string }\n}\n",
       "runs": [
         {
           "name": "the source has resolved and the value is among the options",
