@@ -39,9 +39,21 @@ class OracleTest {
 
     @Test
     fun `every run of the oracle gives the four surfaces the specification gives`() {
+        checkRuns(Fixtures.load().oracle, "oracle")
+    }
+
+    @Test
+    fun `every scenario gives the four surfaces the first implementation gives`() {
+        val documents = Fixtures.load().scenarios
+        checkRuns(documents, "scenario")
+        val codes = documents.flatMap { it.runs }.flatMap { it.codes }
+        assertTrue(codes.any { it.endsWith(": warning") }, "no scenario reaches a warning that fails")
+        assertTrue(documents.flatMap { it.runs }.any { it.sources.isNotEmpty() }, "no scenario resolves a source")
+    }
+
+    private fun checkRuns(documents: List<OracleDocument>, label: String) {
         val fixtures = Fixtures.load()
-        val documents = fixtures.oracle
-        assertTrue(documents.isNotEmpty(), "the fixture carries no oracle documents")
+        assertTrue(documents.isNotEmpty(), "the fixture carries no $label documents")
         // Every run is evaluated at the instant the fixture names, so a value the
         // runtime computed can be pinned and the two runtimes cannot disagree
         // about it by being run at a different moment.
@@ -155,7 +167,7 @@ class OracleTest {
             }
         }
         failures.forEach { println("ORACLE $it") }
-        assertTrue(failures.isEmpty(), "the oracle is not satisfied:\n${failures.joinToString("\n")}")
+        assertTrue(failures.isEmpty(), "the $label is not satisfied:\n${failures.joinToString("\n")}")
     }
 
     @Test
