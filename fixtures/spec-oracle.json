@@ -3079,6 +3079,3571 @@
           "rule": "Spec-10.9: accepted fails on false, unlike required (Spec-10.8); Spec-10.5: the pattern holds for 12 and only minLength fails; Spec-10.16: agree comes first in document order"
         }
       ]
+    },
+    {
+      "id": "strings",
+      "corpus": "authored",
+      "path": "fixtures/oracle-forms/strings.forms",
+      "sha256": "bcf8fe00c613c7501ccf7495101e266e90fc1e0cc0b95be3051dbb062502516d",
+      "source": "// title: Text is scalar values in NFC\n// source: written for the specification oracle\n//\n// A string is a sequence of Unicode scalar values, normalised to NFC on entry\n// (Spec-5.34). Length, maxLength and the ordering count and compare scalar\n// values (Spec-5.35, Spec-5.36), so a character outside the Basic Multilingual\n// Plane is one unit, not two. Case mapping is the default full mapping\n// (Spec-5.37), and `matches` finds a match anywhere (Spec-6.40).\n\nform strings version = \"1.0\", title = \"Text is scalar values in NFC\" {\n  field s { type = string }\n  field other { type = string }\n  field code {\n    type = string\n    validate { maxLength = 3 }\n  }\n\n  field size { type = integer  value = len(s) }\n  field clusters { type = integer  value = graphemeLen(s) }\n  field is_e_acute { type = boolean  value = s == \"é\" }\n  field upper_s { type = string  value = upper(s) }\n  field lower_s { type = string  value = lower(s) }\n  field lower_size { type = integer  value = len(lower(s)) }\n  field trimmed { type = string  value = trim(s) }\n  field slug { type = string  value = slugify(s) }\n  field comes_first { type = boolean  value = s < other }\n  field at_start { type = boolean  value = matches(s, \"^a\") }\n  field anywhere { type = boolean  value = matches(s, \"b\") }\n\n  output {\n    code: string\n    size: integer\n    clusters: integer\n    is_e_acute: boolean\n    upper_s: string\n    lower_s: string\n    lower_size: integer\n    trimmed: string\n    slug: string\n    comes_first: boolean\n    at_start: boolean\n    anywhere: boolean\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "s",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "other",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "size",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "clusters",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "is_e_acute",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "upper_s",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "lower_s",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "lower_size",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "trimmed",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "slug",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "comes_first",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "at_start",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "anywhere",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": null,
+            "size": null,
+            "clusters": null,
+            "is_e_acute": null,
+            "upper_s": null,
+            "lower_s": null,
+            "lower_size": null,
+            "trimmed": null,
+            "slug": null,
+            "comes_first": null,
+            "at_start": null,
+            "anywhere": null
+          },
+          "rule": "Spec-6.8: every derived value over an unanswered string is absent, and an absent applicable field is an explicit null (Spec-4.35)"
+        },
+        {
+          "name": "a decomposed e with an acute accent",
+          "assignments": [
+            {
+              "path": [
+                "s"
+              ],
+              "value": "é"
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "é"
+            },
+            {
+              "path": "other",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "clusters",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "is_e_acute",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "upper_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "É"
+            },
+            {
+              "path": "lower_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "é"
+            },
+            {
+              "path": "lower_size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "trimmed",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "é"
+            },
+            {
+              "path": "slug",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "e"
+            },
+            {
+              "path": "comes_first",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "at_start",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "anywhere",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": null,
+            "size": "1",
+            "clusters": "1",
+            "is_e_acute": true,
+            "upper_s": "É",
+            "lower_s": "é",
+            "lower_size": "1",
+            "trimmed": "é",
+            "slug": "e",
+            "comes_first": null,
+            "at_start": false,
+            "anywhere": false
+          },
+          "rule": "Spec-5.34: input is normalised to NFC on entry, so e + U+0301 is one scalar, equals the literal U+00E9, and has length 1; Spec-5.37: upper is U+00C9; slugify removes the combining mark"
+        },
+        {
+          "name": "sharp s",
+          "assignments": [
+            {
+              "path": [
+                "s"
+              ],
+              "value": "ß"
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "ß"
+            },
+            {
+              "path": "other",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "clusters",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "is_e_acute",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "upper_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "SS"
+            },
+            {
+              "path": "lower_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "ß"
+            },
+            {
+              "path": "lower_size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "trimmed",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "ß"
+            },
+            {
+              "path": "slug",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": ""
+            },
+            {
+              "path": "comes_first",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "at_start",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "anywhere",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": null,
+            "size": "1",
+            "clusters": "1",
+            "is_e_acute": false,
+            "upper_s": "SS",
+            "lower_s": "ß",
+            "lower_size": "1",
+            "trimmed": "ß",
+            "slug": "",
+            "comes_first": null,
+            "at_start": false,
+            "anywhere": false
+          },
+          "rule": "Spec-5.37: the default full case mapping of U+00DF upper-cases to SS, so the result is longer than its argument; lower leaves it alone; slugify keeps nothing in [a-z0-9]"
+        },
+        {
+          "name": "dotted capital I",
+          "assignments": [
+            {
+              "path": [
+                "s"
+              ],
+              "value": "İ"
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "İ"
+            },
+            {
+              "path": "other",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "clusters",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "is_e_acute",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "upper_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "İ"
+            },
+            {
+              "path": "lower_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "i̇"
+            },
+            {
+              "path": "lower_size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2"
+            },
+            {
+              "path": "trimmed",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "İ"
+            },
+            {
+              "path": "slug",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "i"
+            },
+            {
+              "path": "comes_first",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "at_start",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "anywhere",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": null,
+            "size": "1",
+            "clusters": "1",
+            "is_e_acute": false,
+            "upper_s": "İ",
+            "lower_s": "i̇",
+            "lower_size": "2",
+            "trimmed": "İ",
+            "slug": "i",
+            "comes_first": null,
+            "at_start": false,
+            "anywhere": false
+          },
+          "rule": "Spec-5.37: the full lower mapping of U+0130 is i + U+0307, two scalars, and the Turkish rule is not applied; slugify decomposes and drops the mark"
+        },
+        {
+          "name": "spaces and punctuation",
+          "assignments": [
+            {
+              "path": [
+                "s"
+              ],
+              "value": "  Hello,  World! "
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "  Hello,  World! "
+            },
+            {
+              "path": "other",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "17"
+            },
+            {
+              "path": "clusters",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "17"
+            },
+            {
+              "path": "is_e_acute",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "upper_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "  HELLO,  WORLD! "
+            },
+            {
+              "path": "lower_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "  hello,  world! "
+            },
+            {
+              "path": "lower_size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "17"
+            },
+            {
+              "path": "trimmed",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "Hello,  World!"
+            },
+            {
+              "path": "slug",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "hello-world"
+            },
+            {
+              "path": "comes_first",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "at_start",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "anywhere",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": null,
+            "size": "17",
+            "clusters": "17",
+            "is_e_acute": false,
+            "upper_s": "  HELLO,  WORLD! ",
+            "lower_s": "  hello,  world! ",
+            "lower_size": "17",
+            "trimmed": "Hello,  World!",
+            "slug": "hello-world",
+            "comes_first": null,
+            "at_start": false,
+            "anywhere": false
+          },
+          "rule": "Spec-5.37: trim removes White_Space at both ends only; slugify turns each maximal run outside [a-z0-9] into one hyphen and strips the ends"
+        },
+        {
+          "name": "a match at the start and in the middle",
+          "assignments": [
+            {
+              "path": [
+                "s"
+              ],
+              "value": "abc"
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "abc"
+            },
+            {
+              "path": "other",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "3"
+            },
+            {
+              "path": "clusters",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "3"
+            },
+            {
+              "path": "is_e_acute",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "upper_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "ABC"
+            },
+            {
+              "path": "lower_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "abc"
+            },
+            {
+              "path": "lower_size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "3"
+            },
+            {
+              "path": "trimmed",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "abc"
+            },
+            {
+              "path": "slug",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "abc"
+            },
+            {
+              "path": "comes_first",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "at_start",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "anywhere",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": null,
+            "size": "3",
+            "clusters": "3",
+            "is_e_acute": false,
+            "upper_s": "ABC",
+            "lower_s": "abc",
+            "lower_size": "3",
+            "trimmed": "abc",
+            "slug": "abc",
+            "comes_first": null,
+            "at_start": true,
+            "anywhere": true
+          },
+          "rule": "Spec-6.40: matches is true when the pattern matches anywhere, so ^a and b both match abc"
+        },
+        {
+          "name": "a character outside the Basic Multilingual Plane",
+          "assignments": [
+            {
+              "path": [
+                "s"
+              ],
+              "value": "😀"
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "😀"
+            },
+            {
+              "path": "other",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "clusters",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "is_e_acute",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "upper_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "😀"
+            },
+            {
+              "path": "lower_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "😀"
+            },
+            {
+              "path": "lower_size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "trimmed",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "😀"
+            },
+            {
+              "path": "slug",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": ""
+            },
+            {
+              "path": "comes_first",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "at_start",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "anywhere",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": null,
+            "size": "1",
+            "clusters": "1",
+            "is_e_acute": false,
+            "upper_s": "😀",
+            "lower_s": "😀",
+            "lower_size": "1",
+            "trimmed": "😀",
+            "slug": "",
+            "comes_first": null,
+            "at_start": false,
+            "anywhere": false
+          },
+          "rule": "Spec-5.35: length counts scalar values, so U+1F600 is 1, not the 2 of its UTF-16 form"
+        },
+        {
+          "name": "a family emoji joined with zero width joiners",
+          "assignments": [
+            {
+              "path": [
+                "s"
+              ],
+              "value": "👨‍👩‍👧"
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "👨‍👩‍👧"
+            },
+            {
+              "path": "other",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "5"
+            },
+            {
+              "path": "clusters",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "is_e_acute",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "upper_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "👨‍👩‍👧"
+            },
+            {
+              "path": "lower_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "👨‍👩‍👧"
+            },
+            {
+              "path": "lower_size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "5"
+            },
+            {
+              "path": "trimmed",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "👨‍👩‍👧"
+            },
+            {
+              "path": "slug",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": ""
+            },
+            {
+              "path": "comes_first",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "at_start",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "anywhere",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": null,
+            "size": "5",
+            "clusters": "1",
+            "is_e_acute": false,
+            "upper_s": "👨‍👩‍👧",
+            "lower_s": "👨‍👩‍👧",
+            "lower_size": "5",
+            "trimmed": "👨‍👩‍👧",
+            "slug": "",
+            "comes_first": null,
+            "at_start": false,
+            "anywhere": false
+          },
+          "rule": "Spec-5.35: five scalar values (three people and two joiners), and graphemeLen counts one extended grapheme cluster; trim does not remove U+200D, which is not White_Space"
+        },
+        {
+          "name": "ordering by scalar value, capital before small",
+          "assignments": [
+            {
+              "path": [
+                "s"
+              ],
+              "value": "Z"
+            },
+            {
+              "path": [
+                "other"
+              ],
+              "value": "a"
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "Z"
+            },
+            {
+              "path": "other",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "a"
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "clusters",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "is_e_acute",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "upper_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "Z"
+            },
+            {
+              "path": "lower_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "z"
+            },
+            {
+              "path": "lower_size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "trimmed",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "Z"
+            },
+            {
+              "path": "slug",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "z"
+            },
+            {
+              "path": "comes_first",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "at_start",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "anywhere",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": null,
+            "size": "1",
+            "clusters": "1",
+            "is_e_acute": false,
+            "upper_s": "Z",
+            "lower_s": "z",
+            "lower_size": "1",
+            "trimmed": "Z",
+            "slug": "z",
+            "comes_first": true,
+            "at_start": false,
+            "anywhere": false
+          },
+          "rule": "Spec-5.36: U+005A is less than U+0061"
+        },
+        {
+          "name": "ordering by scalar value, accented after plain",
+          "assignments": [
+            {
+              "path": [
+                "s"
+              ],
+              "value": "é"
+            },
+            {
+              "path": [
+                "other"
+              ],
+              "value": "z"
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "é"
+            },
+            {
+              "path": "other",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "z"
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "clusters",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "is_e_acute",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "upper_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "É"
+            },
+            {
+              "path": "lower_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "é"
+            },
+            {
+              "path": "lower_size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "trimmed",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "é"
+            },
+            {
+              "path": "slug",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "e"
+            },
+            {
+              "path": "comes_first",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "at_start",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "anywhere",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": null,
+            "size": "1",
+            "clusters": "1",
+            "is_e_acute": true,
+            "upper_s": "É",
+            "lower_s": "é",
+            "lower_size": "1",
+            "trimmed": "é",
+            "slug": "e",
+            "comes_first": false,
+            "at_start": false,
+            "anywhere": false
+          },
+          "rule": "Spec-5.36: U+00E9 is greater than U+007A"
+        },
+        {
+          "name": "ordering puts a supplementary scalar after a full-width one",
+          "assignments": [
+            {
+              "path": [
+                "s"
+              ],
+              "value": "～"
+            },
+            {
+              "path": [
+                "other"
+              ],
+              "value": "😀"
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "～"
+            },
+            {
+              "path": "other",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "😀"
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "clusters",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "is_e_acute",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "upper_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "～"
+            },
+            {
+              "path": "lower_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "～"
+            },
+            {
+              "path": "lower_size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "trimmed",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "～"
+            },
+            {
+              "path": "slug",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": ""
+            },
+            {
+              "path": "comes_first",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "at_start",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "anywhere",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": null,
+            "size": "1",
+            "clusters": "1",
+            "is_e_acute": false,
+            "upper_s": "～",
+            "lower_s": "～",
+            "lower_size": "1",
+            "trimmed": "～",
+            "slug": "",
+            "comes_first": true,
+            "at_start": false,
+            "anywhere": false
+          },
+          "rule": "Spec-5.36: U+FF5E is less than U+1F600 by scalar value, which UTF-16 code unit order would reverse"
+        },
+        {
+          "name": "ordering, the other way round",
+          "assignments": [
+            {
+              "path": [
+                "s"
+              ],
+              "value": "😀"
+            },
+            {
+              "path": [
+                "other"
+              ],
+              "value": "～"
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "😀"
+            },
+            {
+              "path": "other",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "～"
+            },
+            {
+              "path": "code",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "clusters",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "is_e_acute",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "upper_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "😀"
+            },
+            {
+              "path": "lower_s",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "😀"
+            },
+            {
+              "path": "lower_size",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "trimmed",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "😀"
+            },
+            {
+              "path": "slug",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": ""
+            },
+            {
+              "path": "comes_first",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "at_start",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "anywhere",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": null,
+            "size": "1",
+            "clusters": "1",
+            "is_e_acute": false,
+            "upper_s": "😀",
+            "lower_s": "😀",
+            "lower_size": "1",
+            "trimmed": "😀",
+            "slug": "",
+            "comes_first": false,
+            "at_start": false,
+            "anywhere": false
+          },
+          "rule": "Spec-5.36: U+1F600 is greater than U+FF5E by scalar value"
+        },
+        {
+          "name": "maxLength counts scalar values: three emoji fit",
+          "assignments": [
+            {
+              "path": [
+                "code"
+              ],
+              "value": "😀😀😀"
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "other",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "code",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "😀😀😀"
+            },
+            {
+              "path": "size",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "clusters",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "is_e_acute",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "upper_s",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "lower_s",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "lower_size",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "trimmed",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "slug",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "comes_first",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "at_start",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "anywhere",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": "😀😀😀",
+            "size": null,
+            "clusters": null,
+            "is_e_acute": null,
+            "upper_s": null,
+            "lower_s": null,
+            "lower_size": null,
+            "trimmed": null,
+            "slug": null,
+            "comes_first": null,
+            "at_start": null,
+            "anywhere": null
+          },
+          "rule": "Spec-5.35: maxLength = 3 counts scalar values, so three scalars of two UTF-16 units each satisfy it"
+        },
+        {
+          "name": "maxLength counts scalar values: four emoji do not",
+          "assignments": [
+            {
+              "path": [
+                "code"
+              ],
+              "value": "😀😀😀😀"
+            }
+          ],
+          "fields": [
+            {
+              "path": "s",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "other",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "code",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "😀😀😀😀"
+            },
+            {
+              "path": "size",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "clusters",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "is_e_acute",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "upper_s",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "lower_s",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "lower_size",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "trimmed",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "slug",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "comes_first",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "at_start",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "anywhere",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": false,
+            "submittable": false,
+            "firstFailing": "code",
+            "invalid": [
+              "code"
+            ],
+            "pending": []
+          },
+          "codes": [
+            "code: E-VAL-02: error"
+          ],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "code": "😀😀😀😀",
+            "size": null,
+            "clusters": null,
+            "is_e_acute": null,
+            "upper_s": null,
+            "lower_s": null,
+            "lower_size": null,
+            "trimmed": null,
+            "slug": null,
+            "comes_first": null,
+            "at_start": null,
+            "anywhere": null
+          },
+          "rule": "Spec-5.35 and Spec-10.5: four scalars exceed maxLength = 3, reported as E-VAL-02 of severity error, and the form is not submittable (Spec-10.13)"
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "corpus": "authored",
+      "path": "fixtures/oracle-forms/calendar.forms",
+      "sha256": "255736034486a0b23cf0860b95bd1902eced29f26a6cf736dbb5fd369abcc9b6",
+      "source": "// title: Dates are calendar dates, and months clamp\n// source: written for the specification oracle\n//\n// The calendar is proleptic Gregorian (Spec-5.38). `dateAdd` adds months and\n// years first and clamps the day to the last valid day. `dateDiff` counts whole\n// units and truncates toward zero. `age` counts whole calendar years to the\n// transaction date, and a 29 February birth date reaches its anniversary on\n// 1 March (Spec-5.38, Spec-6.34). The transaction date is fixed by the oracle.\n\nform calendar version = \"1.0\", title = \"Dates are calendar dates, and months clamp\" {\n  field d { type = date }\n  field e { type = date }\n  field at { type = datetime }\n\n  field plus_month { type = date  value = dateAdd(d, 1, \"mo\") }\n  field plus_year { type = date  value = dateAdd(d, 1, \"y\") }\n  field plus_week { type = date  value = dateAdd(d, 1, \"w\") }\n  field days_between { type = integer  value = dateDiff(d, e, \"d\") }\n  field weeks_between { type = integer  value = dateDiff(d, e, \"w\") }\n  field months_between { type = integer  value = dateDiff(d, e, \"mo\") }\n  field months_back { type = integer  value = dateDiff(e, d, \"mo\") }\n  field days_back { type = integer  value = dateDiff(e, d, \"d\") }\n  field weekday_of { type = integer  value = weekday(d) }\n  field years_old { type = integer  value = age(d) }\n  field utc_day { type = integer  value = day(at) }\n  field utc_weekday { type = integer  value = weekday(at) }\n\n  output {\n    plus_month: date\n    plus_year: date\n    plus_week: date\n    days_between: integer\n    weeks_between: integer\n    months_between: integer\n    months_back: integer\n    days_back: integer\n    weekday_of: integer\n    years_old: integer\n    utc_day: integer\n    utc_weekday: integer\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "d",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "e",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "at",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_month",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_year",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_week",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "days_between",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "weeks_between",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "months_between",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "months_back",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "days_back",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "weekday_of",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "years_old",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "utc_day",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "utc_weekday",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "plus_month": null,
+            "plus_year": null,
+            "plus_week": null,
+            "days_between": null,
+            "weeks_between": null,
+            "months_between": null,
+            "months_back": null,
+            "days_back": null,
+            "weekday_of": null,
+            "years_old": null,
+            "utc_day": null,
+            "utc_weekday": null
+          },
+          "rule": "Spec-6.8: every date computation over an unanswered date is absent, and an absent applicable field is an explicit null (Spec-4.35)"
+        },
+        {
+          "name": "the last day of a month plus a month",
+          "assignments": [
+            {
+              "path": [
+                "d"
+              ],
+              "value": "2026-01-31"
+            },
+            {
+              "path": [
+                "e"
+              ],
+              "value": "2026-03-01"
+            }
+          ],
+          "fields": [
+            {
+              "path": "d",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2026-01-31"
+            },
+            {
+              "path": "e",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2026-03-01"
+            },
+            {
+              "path": "at",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_month",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2026-02-28T00:00:00.000Z"
+            },
+            {
+              "path": "plus_year",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2027-01-31T00:00:00.000Z"
+            },
+            {
+              "path": "plus_week",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2026-02-07T00:00:00.000Z"
+            },
+            {
+              "path": "days_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "29"
+            },
+            {
+              "path": "weeks_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "4"
+            },
+            {
+              "path": "months_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "months_back",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "-1"
+            },
+            {
+              "path": "days_back",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "-29"
+            },
+            {
+              "path": "weekday_of",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "6"
+            },
+            {
+              "path": "years_old",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "utc_day",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "utc_weekday",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "plus_month": "2026-02-28T00:00:00.000Z",
+            "plus_year": "2027-01-31T00:00:00.000Z",
+            "plus_week": "2026-02-07T00:00:00.000Z",
+            "days_between": "29",
+            "weeks_between": "4",
+            "months_between": "1",
+            "months_back": "-1",
+            "days_back": "-29",
+            "weekday_of": "6",
+            "years_old": "0",
+            "utc_day": null,
+            "utc_weekday": null
+          },
+          "rule": "Spec-5.38: months are added first and the day is clamped to the last valid day, so 31 January plus a month is 28 February 2026; dateDiff counts whole units truncated toward zero: 29 days, 4 whole weeks, 1 whole month (31 January plus 2 months is 31 March, after 1 March), and the same count with the opposite sign backwards; Spec-5.46: 31 January 2026 is a Saturday, 6; Spec-6.34: the transaction date is 4 March 2026, so the age is 0"
+        },
+        {
+          "name": "a leap day",
+          "assignments": [
+            {
+              "path": [
+                "d"
+              ],
+              "value": "2024-02-29"
+            },
+            {
+              "path": [
+                "e"
+              ],
+              "value": "2025-03-01"
+            }
+          ],
+          "fields": [
+            {
+              "path": "d",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2024-02-29"
+            },
+            {
+              "path": "e",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2025-03-01"
+            },
+            {
+              "path": "at",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_month",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2024-03-29T00:00:00.000Z"
+            },
+            {
+              "path": "plus_year",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2025-02-28T00:00:00.000Z"
+            },
+            {
+              "path": "plus_week",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2024-03-07T00:00:00.000Z"
+            },
+            {
+              "path": "days_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "366"
+            },
+            {
+              "path": "weeks_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "52"
+            },
+            {
+              "path": "months_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "12"
+            },
+            {
+              "path": "months_back",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "-12"
+            },
+            {
+              "path": "days_back",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "-366"
+            },
+            {
+              "path": "weekday_of",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "4"
+            },
+            {
+              "path": "years_old",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2"
+            },
+            {
+              "path": "utc_day",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "utc_weekday",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "plus_month": "2024-03-29T00:00:00.000Z",
+            "plus_year": "2025-02-28T00:00:00.000Z",
+            "plus_week": "2024-03-07T00:00:00.000Z",
+            "days_between": "366",
+            "weeks_between": "52",
+            "months_between": "12",
+            "months_back": "-12",
+            "days_back": "-366",
+            "weekday_of": "4",
+            "years_old": "2",
+            "utc_day": null,
+            "utc_weekday": null
+          },
+          "rule": "Spec-5.38: a year added to 29 February lands on a day that does not exist and is clamped to 28 February; 29 February 2024 to 1 March 2025 is 366 days, 52 whole weeks and 12 whole months; Spec-6.34: the anniversary of 29 February 2026 is 1 March, which has passed on 4 March, so the age is 2; Spec-5.46: 29 February 2024 is a Thursday, 4"
+        },
+        {
+          "name": "the day after, and the day before an anniversary",
+          "assignments": [
+            {
+              "path": [
+                "d"
+              ],
+              "value": "2000-03-05"
+            },
+            {
+              "path": [
+                "e"
+              ],
+              "value": "2000-03-04"
+            }
+          ],
+          "fields": [
+            {
+              "path": "d",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2000-03-05"
+            },
+            {
+              "path": "e",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2000-03-04"
+            },
+            {
+              "path": "at",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_month",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2000-04-05T00:00:00.000Z"
+            },
+            {
+              "path": "plus_year",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2001-03-05T00:00:00.000Z"
+            },
+            {
+              "path": "plus_week",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2000-03-12T00:00:00.000Z"
+            },
+            {
+              "path": "days_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "-1"
+            },
+            {
+              "path": "weeks_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "months_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "months_back",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "days_back",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "weekday_of",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "years_old",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "25"
+            },
+            {
+              "path": "utc_day",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "utc_weekday",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "plus_month": "2000-04-05T00:00:00.000Z",
+            "plus_year": "2001-03-05T00:00:00.000Z",
+            "plus_week": "2000-03-12T00:00:00.000Z",
+            "days_between": "-1",
+            "weeks_between": "0",
+            "months_between": "0",
+            "months_back": "0",
+            "days_back": "1",
+            "weekday_of": "0",
+            "years_old": "25",
+            "utc_day": null,
+            "utc_weekday": null
+          },
+          "rule": "Spec-5.38: dateDiff truncates toward zero, so minus one day is zero whole weeks and zero whole months; Spec-6.34: 5 March 2000 has not reached its 2026 anniversary on 4 March, so the age is 25; Spec-5.46: 5 March 2000 is a Sunday, 0"
+        },
+        {
+          "name": "on the anniversary",
+          "assignments": [
+            {
+              "path": [
+                "d"
+              ],
+              "value": "2000-03-04"
+            },
+            {
+              "path": [
+                "e"
+              ],
+              "value": "2000-03-04"
+            }
+          ],
+          "fields": [
+            {
+              "path": "d",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2000-03-04"
+            },
+            {
+              "path": "e",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2000-03-04"
+            },
+            {
+              "path": "at",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_month",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2000-04-04T00:00:00.000Z"
+            },
+            {
+              "path": "plus_year",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2001-03-04T00:00:00.000Z"
+            },
+            {
+              "path": "plus_week",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2000-03-11T00:00:00.000Z"
+            },
+            {
+              "path": "days_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "weeks_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "months_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "months_back",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "days_back",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "weekday_of",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "6"
+            },
+            {
+              "path": "years_old",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "26"
+            },
+            {
+              "path": "utc_day",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "utc_weekday",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "plus_month": "2000-04-04T00:00:00.000Z",
+            "plus_year": "2001-03-04T00:00:00.000Z",
+            "plus_week": "2000-03-11T00:00:00.000Z",
+            "days_between": "0",
+            "weeks_between": "0",
+            "months_between": "0",
+            "months_back": "0",
+            "days_back": "0",
+            "weekday_of": "6",
+            "years_old": "26",
+            "utc_day": null,
+            "utc_weekday": null
+          },
+          "rule": "Spec-6.34: the transaction date is the anniversary itself, so the whole year is complete and the age is 26; Spec-5.46: 4 March 2000 is a Saturday, 6"
+        },
+        {
+          "name": "born on a leap day",
+          "assignments": [
+            {
+              "path": [
+                "d"
+              ],
+              "value": "2000-02-29"
+            },
+            {
+              "path": [
+                "e"
+              ],
+              "value": "2026-03-04"
+            }
+          ],
+          "fields": [
+            {
+              "path": "d",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2000-02-29"
+            },
+            {
+              "path": "e",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2026-03-04"
+            },
+            {
+              "path": "at",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_month",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2000-03-29T00:00:00.000Z"
+            },
+            {
+              "path": "plus_year",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2001-02-28T00:00:00.000Z"
+            },
+            {
+              "path": "plus_week",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2000-03-07T00:00:00.000Z"
+            },
+            {
+              "path": "days_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "9500"
+            },
+            {
+              "path": "weeks_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1357"
+            },
+            {
+              "path": "months_between",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "312"
+            },
+            {
+              "path": "months_back",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "-312"
+            },
+            {
+              "path": "days_back",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "-9500"
+            },
+            {
+              "path": "weekday_of",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "2"
+            },
+            {
+              "path": "years_old",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "26"
+            },
+            {
+              "path": "utc_day",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "utc_weekday",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "plus_month": "2000-03-29T00:00:00.000Z",
+            "plus_year": "2001-02-28T00:00:00.000Z",
+            "plus_week": "2000-03-07T00:00:00.000Z",
+            "days_between": "9500",
+            "weeks_between": "1357",
+            "months_between": "312",
+            "months_back": "-312",
+            "days_back": "-9500",
+            "weekday_of": "2",
+            "years_old": "26",
+            "utc_day": null,
+            "utc_weekday": null
+          },
+          "rule": "Spec-5.38: 29 February 2000 to 4 March 2026 is 312 whole months, and 312 backwards; Spec-6.34: the anniversary of a 29 February birth date is 1 March in a non-leap year, which has passed on 4 March 2026, so the age is 26; Spec-5.46: 29 February 2000 is a Tuesday, 2"
+        },
+        {
+          "name": "an instant late in the evening west of Greenwich",
+          "assignments": [
+            {
+              "path": [
+                "at"
+              ],
+              "value": "2026-03-04T23:30:00-05:00"
+            }
+          ],
+          "fields": [
+            {
+              "path": "d",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "e",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "at",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "2026-03-04T23:30:00-05:00"
+            },
+            {
+              "path": "plus_month",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_year",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "plus_week",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "days_between",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "weeks_between",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "months_between",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "months_back",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "days_back",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "weekday_of",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "years_old",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "utc_day",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "5"
+            },
+            {
+              "path": "utc_weekday",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "4"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "plus_month": null,
+            "plus_year": null,
+            "plus_week": null,
+            "days_between": null,
+            "weeks_between": null,
+            "months_between": null,
+            "months_back": null,
+            "days_back": null,
+            "weekday_of": null,
+            "years_old": null,
+            "utc_day": "5",
+            "utc_weekday": "4"
+          },
+          "rule": "Spec-5.38: a datetime is an instant normalised to UTC, so 23:30 at UTC-5 on 4 March is 04:30 on 5 March; Spec-5.46: day() and weekday() read the UTC date, which is a Thursday, 4"
+        }
+      ]
+    },
+    {
+      "id": "repeats",
+      "corpus": "authored",
+      "path": "fixtures/oracle-forms/repeats.forms",
+      "sha256": "d72ab7f9a5a3d18fa854acbe8b0c4d7cb3ecfbd4f4cd62e59bce86ba16ff2d76",
+      "source": "// title: Aggregates over repeats, and a repeat that does not apply\n// source: written for the specification oracle\n//\n// A repeat with no elements reads as the empty collection, so `sum` is 0,\n// `count` is 0, `any` is false and `all` is true (Spec-6.42). `sum` is strict\n// and `any` and `all` fold three-valued (Spec-6.44). A repeat whose `when` is\n// not true is inapplicable, and is absent from the output (Spec-8.2, Spec-8.3).\n\nform repeats version = \"1.0\", title = \"Aggregates over repeats\" {\n  group basket {\n    repeat lines {\n      max = 5\n      field price { type = number }\n    }\n  }\n  field total { type = number  value = sum(row in basket.lines, row.price) }\n  field dear { type = integer  value = count(row in basket.lines, row.price > 10) }\n  field any_big { type = boolean  value = any(row in basket.lines, row.price > 100) }\n  field all_pos { type = boolean  value = all(row in basket.lines, row.price >= 0) }\n\n  output {\n    total: number\n    dear: integer\n    any_big: boolean\n    all_pos: boolean\n    basket.lines: array\n  }\n}\n",
+      "runs": [
+        {
+          "name": "no elements",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "total",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "dear",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "any_big",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "all_pos",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "total": "0",
+            "dear": "0",
+            "any_big": false,
+            "all_pos": true,
+            "basket.lines": []
+          },
+          "rule": "Spec-6.42: a repeat with no elements reads as the empty collection, so sum is 0, count is 0, any is false and all is true; Spec-4.45: an empty repeat projects an empty array"
+        },
+        {
+          "name": "two elements",
+          "assignments": [
+            {
+              "path": [
+                "basket",
+                "lines",
+                "0",
+                "price"
+              ],
+              "value": "5"
+            },
+            {
+              "path": [
+                "basket",
+                "lines",
+                "1",
+                "price"
+              ],
+              "value": "50"
+            }
+          ],
+          "fields": [
+            {
+              "path": "basket.lines.0.price",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "5"
+            },
+            {
+              "path": "basket.lines.1.price",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "50"
+            },
+            {
+              "path": "total",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "55"
+            },
+            {
+              "path": "dear",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "any_big",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "all_pos",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "total": "55",
+            "dear": "1",
+            "any_big": false,
+            "all_pos": true,
+            "basket.lines": [
+              {
+                "price": "5"
+              },
+              {
+                "price": "50"
+              }
+            ]
+          },
+          "rule": "Spec-6.44: sum adds the bodies, count counts the elements for which the predicate is exactly true (50 only), any is false and all is true",
+          "repeats": [
+            {
+              "path": [
+                "basket",
+                "lines"
+              ],
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "one price unanswered",
+          "assignments": [
+            {
+              "path": [
+                "basket",
+                "lines",
+                "0",
+                "price"
+              ],
+              "value": "7"
+            }
+          ],
+          "fields": [
+            {
+              "path": "basket.lines.0.price",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "7"
+            },
+            {
+              "path": "basket.lines.1.price",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "total",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "dear",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "0"
+            },
+            {
+              "path": "any_big",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "all_pos",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "total": null,
+            "dear": "0",
+            "any_big": null,
+            "all_pos": null,
+            "basket.lines": [
+              {
+                "price": "7"
+              },
+              {
+                "price": null
+              }
+            ]
+          },
+          "rule": "Spec-6.44: sum is strict, so one absent body makes the total absent; count keeps an element only when the predicate is exactly true, so the absent one is not counted; any and all fold three-valued: false or absent is absent, and true and absent is absent",
+          "repeats": [
+            {
+              "path": [
+                "basket",
+                "lines"
+              ],
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "a dear price and a negative one",
+          "assignments": [
+            {
+              "path": [
+                "basket",
+                "lines",
+                "0",
+                "price"
+              ],
+              "value": "500"
+            },
+            {
+              "path": [
+                "basket",
+                "lines",
+                "1",
+                "price"
+              ],
+              "value": "-1"
+            }
+          ],
+          "fields": [
+            {
+              "path": "basket.lines.0.price",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "500"
+            },
+            {
+              "path": "basket.lines.1.price",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "-1"
+            },
+            {
+              "path": "total",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "499"
+            },
+            {
+              "path": "dear",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": "1"
+            },
+            {
+              "path": "any_big",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "all_pos",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "total": "499",
+            "dear": "1",
+            "any_big": true,
+            "all_pos": false,
+            "basket.lines": [
+              {
+                "price": "500"
+              },
+              {
+                "price": "-1"
+              }
+            ]
+          },
+          "rule": "Spec-6.44: any is true when one body is true, all is false when one body is false",
+          "repeats": [
+            {
+              "path": [
+                "basket",
+                "lines"
+              ],
+              "count": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repeat-relevance",
+      "corpus": "authored",
+      "path": "fixtures/oracle-forms/repeat-relevance.forms",
+      "sha256": "5e6fdcf03322b93bcf38e523481f7be3c45dbce7e33d62047f2aac718837d6f2",
+      "source": "// title: A repeat that is not relevant\n// source: written for the specification oracle\n//\n// A repeat whose `when` is exactly true applies. Otherwise it is inapplicable\n// (Spec-8.2), it has no output entry (Spec-8.3), and it reads as inapplicable\n// (Spec-6.15, Spec-6.43), whatever elements it held.\n\nform repeat_relevance version = \"1.0\", title = \"A repeat that is not relevant\" {\n  field show { type = boolean }\n  group box {\n    repeat rows {\n      max = 3\n      when = show\n      field label { type = string }\n    }\n  }\n  field gone { type = boolean  value = box.rows is inapplicable }\n\n  output {\n    show: boolean\n    gone: boolean\n    box.rows: array\n  }\n}\n",
+      "runs": [
+        {
+          "name": "nothing answered",
+          "assignments": [],
+          "fields": [
+            {
+              "path": "show",
+              "content": "empty",
+              "applicability": "applicable",
+              "touched": false,
+              "value": null
+            },
+            {
+              "path": "gone",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "show": null,
+            "gone": true
+          },
+          "rule": "Spec-8.2: an unknown when is not exactly true, so the repeat is inapplicable; Spec-8.3: it has no output entry; Spec-6.15: it reads as inapplicable"
+        },
+        {
+          "name": "the repeat applies and is empty",
+          "assignments": [
+            {
+              "path": [
+                "show"
+              ],
+              "value": true
+            }
+          ],
+          "fields": [
+            {
+              "path": "show",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": true
+            },
+            {
+              "path": "gone",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "show": true,
+            "gone": false,
+            "box.rows": []
+          },
+          "rule": "Spec-8.2: when is exactly true, so the repeat applies; Spec-4.45: with no elements it projects an empty array"
+        },
+        {
+          "name": "the repeat applies and holds two elements",
+          "assignments": [
+            {
+              "path": [
+                "show"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "box",
+                "rows",
+                "0",
+                "label"
+              ],
+              "value": "a"
+            },
+            {
+              "path": [
+                "box",
+                "rows",
+                "1",
+                "label"
+              ],
+              "value": "b"
+            }
+          ],
+          "fields": [
+            {
+              "path": "show",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": true
+            },
+            {
+              "path": "gone",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": false
+            },
+            {
+              "path": "box.rows.0.label",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "a"
+            },
+            {
+              "path": "box.rows.1.label",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": "b"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "show": true,
+            "gone": false,
+            "box.rows": [
+              {
+                "label": "a"
+              },
+              {
+                "label": "b"
+              }
+            ]
+          },
+          "rule": "Spec-4.45: a repeat projects its elements as objects",
+          "repeats": [
+            {
+              "path": [
+                "box",
+                "rows"
+              ],
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "the repeat does not apply, and held two elements",
+          "assignments": [
+            {
+              "path": [
+                "show"
+              ],
+              "value": false
+            }
+          ],
+          "fields": [
+            {
+              "path": "show",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": true,
+              "value": false
+            },
+            {
+              "path": "gone",
+              "content": "value",
+              "applicability": "applicable",
+              "touched": false,
+              "value": true
+            },
+            {
+              "path": "box.rows.0.label",
+              "content": "empty",
+              "applicability": "inapplicable",
+              "touched": false,
+              "value": "inapplicable"
+            },
+            {
+              "path": "box.rows.1.label",
+              "content": "empty",
+              "applicability": "inapplicable",
+              "touched": false,
+              "value": "inapplicable"
+            }
+          ],
+          "validity": {
+            "valid": true,
+            "submittable": true,
+            "firstFailing": null,
+            "invalid": [],
+            "pending": []
+          },
+          "codes": [],
+          "deferred": [],
+          "diagnostics": [],
+          "output": {
+            "show": false,
+            "gone": true
+          },
+          "rule": "Spec-8.2: when is false, so the repeat and the fields of its elements are inapplicable, whatever elements were added; Spec-8.3: none of them reaches the output; Spec-6.15: the repeat reads as inapplicable",
+          "repeats": [
+            {
+              "path": [
+                "box",
+                "rows"
+              ],
+              "count": 2
+            }
+          ]
+        }
+      ]
     }
   ],
   "now": "2026-03-04T05:06:07.890Z"
