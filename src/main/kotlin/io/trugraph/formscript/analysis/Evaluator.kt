@@ -63,11 +63,12 @@ class Evaluator(
 
     fun evaluate(expression: Expression): Value = when (expression) {
         is LiteralExpression -> literalValue(expression.literal)
-        is ReferenceExpression -> resolve(expression.path)
-        is RuntimeExpression -> resolveNamespace(
-            expression.path.firstOrNull() ?: "",
-            expression.path.drop(1),
-        )
+        is ReferenceExpression -> resolveScoped(expression.path)
+        is RuntimeExpression -> if (expression.path.firstOrNull() == "this" && scopes.isNotEmpty()) {
+            resolveScoped(expression.path)
+        } else {
+            resolveNamespace(expression.path.firstOrNull() ?: "", expression.path.drop(1))
+        }
         is SelfExpression -> subject()
         is CallExpression -> call(expression.callee, expression.args)
         is SelectorExpression -> selector(expression.target, expression.name)
@@ -90,7 +91,7 @@ class Evaluator(
     // ---------------------------------------------------------------- literals
 
     private fun literalValue(literal: Literal): Value = when (literal) {
-        is Literal.Text -> Value.Text(literal.value)
+        is Literal.Text -> Value.Text(java.text.Normalizer.normalize(literal.value, java.text.Normalizer.Form.NFC))
         is Literal.Whole -> Value.Whole(literal.value)
         is Literal.Fraction -> Value.Fraction(literal.value)
         is Literal.Flag -> Value.Flag(literal.value)
@@ -251,13 +252,26 @@ class Evaluator(
         val absence = dominantAbsence(listOf(left, right))
         if (absence != null) return absence
         if (left is Value.Text && right is Value.Text) {
-            val order = left.value.compareTo(right.value)
-            return Value.Flag(orderMatches(operator, order))
+            return Value.Flag(orderMatches(operator, compareScalars(left.value, right.value)))
         }
         val a = numericValue(left) ?: return Value.Failure
         val b = numericValue(right) ?: return Value.Failure
         val order = a.compareTo(b)
         return Value.Flag(orderMatches(operator, order))
+    }
+
+    /**
+     * Strings order by the scalar values of their NFC forms (Spec-5.36).
+     * `String.compareTo` compares UTF-16 units, which puts a supplementary character
+     * before U+E000 to U+FFFF.
+     */
+    private fun compareScalars(left: String, right: String): Int {
+        val a = java.text.Normalizer.normalize(left, java.text.Normalizer.Form.NFC).codePoints().toArray()
+        val b = java.text.Normalizer.normalize(right, java.text.Normalizer.Form.NFC).codePoints().toArray()
+        for (index in 0 until minOf(a.size, b.size)) {
+            if (a[index] != b[index]) return if (a[index] < b[index]) -1 else 1
+        }
+        return a.size.compareTo(b.size)
     }
 
     private fun orderMatches(operator: String, order: Int): Boolean = when (operator) {
@@ -431,18 +445,40 @@ class Evaluator(
         }
     }
 
-    /** Evaluates a comprehension body with the bound name and `$this` in scope. */
-    private fun evaluateScoped(expression: ComprehensionExpression, element: Value, bound: Value): Value =
-        evaluateIn(expression.body) { path ->
-            if (path.size == 1 && path[0] == expression.variable) bound
-            else if (path == listOf("this")) element
-            else resolve(path)
-        }
+    /** The names a comprehension binds, innermost last: its variable, and `$this` (Spec-6.41). */
+    private val scopes = mutableListOf<Map<String, Value>>()
 
-    private fun evaluateIn(expression: Expression, scope: (List<String>) -> Value): Value = when (expression) {
-        is ReferenceExpression -> scope(expression.path)
-        is RuntimeExpression -> scope(expression.path)
-        else -> evaluate(expression)
+    /** Evaluates a comprehension body with the bound name and `$this` in scope. */
+    private fun evaluateScoped(expression: ComprehensionExpression, element: Value, bound: Value): Value {
+        scopes.add(mapOf(expression.variable to bound, "this" to element))
+        try {
+            return evaluate(expression.body)
+        } finally {
+            scopes.removeAt(scopes.size - 1)
+        }
+    }
+
+    /** A reference, read through the names a comprehension binds before the form's own. */
+    private fun resolveScoped(path: List<String>): Value {
+        val head = path.firstOrNull()
+        if (head != null) {
+            for (scope in scopes.asReversed()) {
+                val bound = scope[head] ?: continue
+                return if (path.size == 1) bound else member(bound, path.drop(1))
+            }
+        }
+        return resolve(path)
+    }
+
+    /** A member of the element a comprehension binds: `row.price` reads the `price` of `row`. */
+    private fun member(base: Value, names: List<String>): Value {
+        var current = base
+        for (name in names) {
+            if (current == Value.Unknown || current == Value.Inapplicable || current == Value.Failure) return current
+            val record = current as? Value.Record ?: return Value.Failure
+            current = record.entries[name] ?: return Value.Unknown
+        }
+        return current
     }
 
     // ---------------------------------------------------------------- builtins

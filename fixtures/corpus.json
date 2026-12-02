@@ -49185,7 +49185,7 @@
                 "1",
                 "S6Q2_1_a"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49205,7 +49205,7 @@
                 "1",
                 "S6Q2_2"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49227,7 +49227,7 @@
                 "S6Q2_A",
                 "S6Q2_2_a_county"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49249,7 +49249,7 @@
                 "S6Q2_A",
                 "S6Q2_2_a_moh"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49271,7 +49271,7 @@
                 "S6Q2_A",
                 "S6Q2_2_a_nhif"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49293,7 +49293,7 @@
                 "S6Q2_A",
                 "S6Q2_2_a_fees"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49315,7 +49315,7 @@
                 "S6Q2_A",
                 "S6Q2_2_a_private"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49337,7 +49337,7 @@
                 "S6Q2_A",
                 "S6Q2_2_a_pepfar"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49359,7 +49359,7 @@
                 "S6Q2_A",
                 "S6Q2_2_a_other"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49381,7 +49381,7 @@
                 "S6Q2_A",
                 "S6Q2_2_a_ngo"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49401,7 +49401,7 @@
                 "1",
                 "S6Q2_2_a_note2"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49671,7 +49671,7 @@
                 "1",
                 "S6Q3_1_a_note"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49693,7 +49693,7 @@
                 "S6Q3_A",
                 "S6Q3_1_a_salary"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49715,7 +49715,7 @@
                 "S6Q3_A",
                 "S6Q3_1_a_bonus"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49737,7 +49737,7 @@
                 "S6Q3_A",
                 "S6Q3_1_a_allowance"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49759,7 +49759,7 @@
                 "S6Q3_A",
                 "S6Q3_1_a_utilities"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49781,7 +49781,7 @@
                 "S6Q3_A",
                 "S6Q3_1_a_maintenance"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49803,7 +49803,7 @@
                 "S6Q3_A",
                 "S6Q3_1_a_drugs"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49825,7 +49825,7 @@
                 "S6Q3_A",
                 "S6Q3_1_a_equipment"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49847,7 +49847,7 @@
                 "S6Q3_A",
                 "S6Q3_1_a_supplies"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49869,7 +49869,7 @@
                 "S6Q3_A",
                 "S6Q3_1_a_taxes"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49891,7 +49891,7 @@
                 "S6Q3_A",
                 "S6Q3_1_a_food"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49913,7 +49913,7 @@
                 "S6Q3_A",
                 "S6Q3_1_a_invest"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49935,7 +49935,7 @@
                 "S6Q3_A",
                 "S6Q3_1_a_other"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -49955,7 +49955,7 @@
                 "1",
                 "S6Q3_1_a_note2"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -55622,7 +55622,7 @@
                 "1",
                 "now__2"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -60608,7 +60608,7 @@
                 "1",
                 "kids_name"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -60630,7 +60630,7 @@
                 "1",
                 "kids_age"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -60656,7 +60656,7 @@
                 "1",
                 "vaccine"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -60682,7 +60682,7 @@
                 "1",
                 "date"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92047,7 +92047,7 @@
                 "group_test",
                 "required_text"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92071,7 +92071,7 @@
                 "group_test",
                 "select_multiple_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92095,7 +92095,7 @@
                 "labeled_select_group",
                 "label_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92119,7 +92119,7 @@
                 "labeled_select_group",
                 "list_nolabel_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92143,7 +92143,7 @@
                 "name",
                 "reserved_name_for_field_list_labels_25"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92167,7 +92167,7 @@
                 "name",
                 "table_list_question"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92189,7 +92189,7 @@
                 "1",
                 "compact_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -92211,7 +92211,7 @@
                 "1",
                 "compact_2_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95396,7 +95396,7 @@
                 "group_test",
                 "required_text"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95420,7 +95420,7 @@
                 "group_test",
                 "select_multiple_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95444,7 +95444,7 @@
                 "labeled_select_group",
                 "label_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95468,7 +95468,7 @@
                 "labeled_select_group",
                 "list_nolabel_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95492,7 +95492,7 @@
                 "name",
                 "reserved_name_for_field_list_labels_25"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95516,7 +95516,7 @@
                 "name",
                 "table_list_question"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95538,7 +95538,7 @@
                 "1",
                 "compact_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {
@@ -95560,7 +95560,7 @@
                 "1",
                 "compact_2_test"
               ],
-              "validity": "valid",
+              "validity": "not_applicable",
               "violations": []
             },
             {

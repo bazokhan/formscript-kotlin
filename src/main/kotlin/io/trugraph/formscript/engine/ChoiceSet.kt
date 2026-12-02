@@ -32,12 +32,15 @@ fun materialiseOptions(value: Value): List<ChoiceOption> {
     val options = mutableListOf<ChoiceOption>()
     for (entry in items.items) {
         if (entry is Value.Text) {
-            options += ChoiceOption(entry.value)
+            options += ChoiceOption(java.text.Normalizer.normalize(entry.value, java.text.Normalizer.Form.NFC))
             continue
         }
         val record = entry as? Value.Record ?: continue
         val key = (record.entries["value"] as? Value.Text)?.value ?: continue
-        options += ChoiceOption(key, (record.entries["label"] as? Value.Text)?.value)
+        options += ChoiceOption(
+            java.text.Normalizer.normalize(key, java.text.Normalizer.Form.NFC),
+            (record.entries["label"] as? Value.Text)?.value?.let { java.text.Normalizer.normalize(it, java.text.Normalizer.Form.NFC) },
+        )
     }
     return options
 }
