@@ -17,5 +17,5 @@ object SpecPin {
 
     const val FORMSCRIPT_REPOSITORY: String = "bazokhan/formscript"
 
-    const val FORMSCRIPT_COMMIT: String = "e046d5794f8b6d07c2d34adc54f65fd0943025bd"
+    const val FORMSCRIPT_COMMIT: String = "6ebb63acd969c80e1b37fbed92daf4bea44ac490"
 }
