@@ -1,12 +1,12 @@
 {
-  "description": "Generated cases with the values the verified core computes. Only the field values and the output document are constrained; validity, error codes, diagnostics, content, applicability and touched are unconstrained because the core has no model of them, and a runtime must not be judged on them from this file.",
+  "description": "Generated cases with the output document the verified core computes. Only the output document is constrained. Validity, error codes, diagnostics, content, applicability and touched are unconstrained because the core has no model of them. The host API representation of a field value is unconstrained because the published specification does not settle it: Spec-5.8 says what an expression reads and Spec-4.36 says how a number crosses the wire, and neither says what a host is handed. Numbers in the output document are canonical decimal strings, as Spec-4.36 requires.",
   "specRevision": 28,
   "now": "2026-03-04T05:06:07.890Z",
   "surfaces": [
-    "fieldValues",
     "output"
   ],
   "unconstrained": [
+    "fieldValues",
     "validity",
     "codes",
     "diagnostics",
@@ -43,24 +43,10 @@
             }
           ],
           "output": {
-            "total": 30,
+            "total": "30",
             "above": true,
             "either": true
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 30
-            },
-            {
-              "path": "above",
-              "value": true
-            },
-            {
-              "path": "either",
-              "value": true
-            }
-          ]
+          }
         }
       ]
     },
@@ -94,17 +80,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -136,24 +112,10 @@
             }
           ],
           "output": {
-            "total": 11,
+            "total": "11",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 11
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -185,24 +147,10 @@
             }
           ],
           "output": {
-            "total": 4,
+            "total": "4",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 4
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -236,17 +184,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -278,24 +216,10 @@
             }
           ],
           "output": {
-            "total": 30,
+            "total": "30",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 30
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -323,17 +247,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -361,17 +275,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -399,17 +303,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -443,17 +337,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -487,17 +371,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -525,17 +399,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -567,24 +431,10 @@
             }
           ],
           "output": {
-            "total": 0,
+            "total": "0",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 0
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -610,24 +460,10 @@
             }
           ],
           "output": {
-            "total": 4,
+            "total": "4",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 4
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -653,24 +489,10 @@
             }
           ],
           "output": {
-            "total": 2,
+            "total": "2",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 2
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -702,24 +524,10 @@
             }
           ],
           "output": {
-            "total": 4,
+            "total": "4",
             "above": true,
             "either": true
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 4
-            },
-            {
-              "path": "above",
-              "value": true
-            },
-            {
-              "path": "either",
-              "value": true
-            }
-          ]
+          }
         }
       ]
     },
@@ -751,24 +559,10 @@
             }
           ],
           "output": {
-            "total": 5,
+            "total": "5",
             "above": true,
             "either": true
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 5
-            },
-            {
-              "path": "above",
-              "value": true
-            },
-            {
-              "path": "either",
-              "value": true
-            }
-          ]
+          }
         }
       ]
     },
@@ -796,17 +590,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -834,17 +618,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -876,24 +650,10 @@
             }
           ],
           "output": {
-            "total": 20,
+            "total": "20",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 20
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -919,24 +679,10 @@
             }
           ],
           "output": {
-            "total": 8,
+            "total": "8",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 8
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -968,24 +714,10 @@
             }
           ],
           "output": {
-            "total": 6,
+            "total": "6",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 6
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1011,24 +743,10 @@
             }
           ],
           "output": {
-            "total": 9,
+            "total": "9",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 9
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1056,17 +774,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1100,17 +808,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1144,17 +842,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1180,24 +868,10 @@
             }
           ],
           "output": {
-            "total": 8,
+            "total": "8",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 8
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1225,17 +899,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1261,24 +925,10 @@
             }
           ],
           "output": {
-            "total": 0,
+            "total": "0",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 0
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1310,24 +960,10 @@
             }
           ],
           "output": {
-            "total": -7,
+            "total": "-7",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": -7
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1359,24 +995,10 @@
             }
           ],
           "output": {
-            "total": 0,
+            "total": "0",
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "total",
-              "value": 0
-            },
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1404,17 +1026,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1448,17 +1060,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1492,17 +1094,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1530,17 +1122,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1574,17 +1156,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1618,17 +1190,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1662,17 +1224,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1700,17 +1252,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     },
@@ -1744,17 +1286,7 @@
           "output": {
             "above": false,
             "either": false
-          },
-          "fields": [
-            {
-              "path": "above",
-              "value": false
-            },
-            {
-              "path": "either",
-              "value": false
-            }
-          ]
+          }
         }
       ]
     }

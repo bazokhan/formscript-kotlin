@@ -18,9 +18,11 @@ import java.time.Instant
  *
  * `fixtures/generated-oracle.json` is written by `npm run fixture:oracle` in the
  * TypeScript repository from the generator and the Dafny-verified core. It
- * constrains field values and the output document, and it lists validity, error
- * codes, diagnostics, content, applicability and touched as unconstrained, because
- * the core has no model of them.
+ * constrains the output document and nothing else. Validity, error codes,
+ * diagnostics, content, applicability and touched are unconstrained because the
+ * core has no model of them; the host API's representation of a field value is
+ * unconstrained because the published specification does not settle it (Spec-5.8
+ * speaks of what an expression reads, Spec-4.36 of how a number crosses the wire).
  *
  * This test honours that split in both directions: it compares what the fixture
  * constrains and refuses to compare what it does not, so it cannot pass by
@@ -42,11 +44,13 @@ class GeneratedOracleTest {
     @Test
     fun `the fixture constrains only what the oracle derives, and constrains something`() {
         val surfaces = (fixture.field("surfaces") as Json.Arr).items.map { (it as Json.Str).value }
-        assertEquals(listOf("fieldValues", "output"), surfaces, "the fixture constrains a surface it should not")
+        assertEquals(listOf("output"), surfaces, "the fixture constrains a surface it should not")
 
         val unconstrained = (fixture.field("unconstrained") as Json.Arr).items.map { (it as Json.Str).value }
         assertTrue(
-            unconstrained.containsAll(listOf("validity", "codes", "diagnostics", "content", "applicability", "touched")),
+            unconstrained.containsAll(
+                listOf("fieldValues", "validity", "codes", "diagnostics", "content", "applicability", "touched"),
+            ),
             "the fixture no longer names every surface the oracle cannot derive: $unconstrained",
         )
 
@@ -65,9 +69,8 @@ class GeneratedOracleTest {
                     )
                 }
                 val output = run.field("output") as Json.Obj
-                val fields = run.field("fields") as Json.Arr
                 assertTrue(
-                    output.entries.isNotEmpty() || fields.items.isNotEmpty(),
+                    output.entries.isNotEmpty(),
                     "$id: this case constrains nothing, so passing it proves nothing",
                 )
             }
@@ -97,17 +100,6 @@ class GeneratedOracleTest {
                 if (!result.committed) {
                     failures += "$id: the transaction did not commit"
                     continue
-                }
-
-                // The field values, on the two surfaces the fixture constrains.
-                for (entry in (run.field("fields") as Json.Arr).items) {
-                    val field = entry as Json.Obj
-                    val path = (field.field("path") as Json.Str).value
-                    val expected = plainOf(field.field("value"))
-                    val actual = readValueOf(engine.valueAt(path.split(".")))
-                    if (!sameValue(actual, expected)) {
-                        failures += "$id: $path — this runtime gives ${describeOne(actual)}, the oracle gives ${describeOne(expected)}"
-                    }
                 }
 
                 // The output document.
