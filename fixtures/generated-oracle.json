@@ -1,0 +1,1762 @@
+{
+  "description": "Generated cases with the values the verified core computes. Only the field values and the output document are constrained; validity, error codes, diagnostics, content, applicability and touched are unconstrained because the core has no model of them, and a runtime must not be judged on them from this file.",
+  "specRevision": 28,
+  "now": "2026-03-04T05:06:07.890Z",
+  "surfaces": [
+    "fieldValues",
+    "output"
+  ],
+  "unconstrained": [
+    "validity",
+    "codes",
+    "diagnostics",
+    "content",
+    "applicability",
+    "touched"
+  ],
+  "documents": [
+    {
+      "id": "generated-1",
+      "seed": 1,
+      "source": "form oracle_1 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = boolean }\n  field f_3 { type = integer }\n  field total { type = integer, value = (f_1) * (f_3) }\n  field above { type = boolean, value = (total) > (20) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "5"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": "6"
+            }
+          ],
+          "output": {
+            "total": 30,
+            "above": true,
+            "either": true
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 30
+            },
+            {
+              "path": "above",
+              "value": true
+            },
+            {
+              "path": "either",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-2",
+      "seed": 2,
+      "source": "form oracle_2 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = boolean }\n  field f_3 { type = boolean }\n  field above { type = boolean, value = (f_1) == (3) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "2"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": false
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-3",
+      "seed": 3,
+      "source": "form oracle_3 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field f_3 { type = integer }\n  field total { type = integer, value = (f_1) + (f_2) }\n  field above { type = boolean, value = (total) < (11) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "4"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "7"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": "4"
+            }
+          ],
+          "output": {
+            "total": 11,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 11
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-4",
+      "seed": 4,
+      "source": "form oracle_4 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field f_3 { type = boolean }\n  field total { type = integer, value = (f_1) * (f_2) }\n  field above { type = boolean, value = (total) > (14) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "2"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "2"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": false
+            }
+          ],
+          "output": {
+            "total": 4,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 4
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-5",
+      "seed": 5,
+      "source": "form oracle_5 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = boolean }\n  field f_3 { type = boolean }\n  field above { type = boolean, value = (f_1) == (4) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": true
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-6",
+      "seed": 6,
+      "source": "form oracle_6 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field f_3 { type = integer }\n  field total { type = integer, value = (f_1) * (f_2) }\n  field above { type = boolean, value = (total) == (4) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "6"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "5"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": "0"
+            }
+          ],
+          "output": {
+            "total": 30,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 30
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-7",
+      "seed": 7,
+      "source": "form oracle_7 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = boolean }\n  field above { type = boolean, value = (f_1) == (4) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "9"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": true
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-8",
+      "seed": 8,
+      "source": "form oracle_8 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = boolean }\n  field above { type = boolean, value = (f_1) == (4) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": true
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-9",
+      "seed": 9,
+      "source": "form oracle_9 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = boolean }\n  field above { type = boolean, value = (f_1) == (6) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": true
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-10",
+      "seed": 10,
+      "source": "form oracle_10 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = boolean }\n  field f_3 { type = integer }\n  field above { type = boolean, value = (f_1) == (0) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": "2"
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-11",
+      "seed": 11,
+      "source": "form oracle_11 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = boolean }\n  field f_3 { type = boolean }\n  field above { type = boolean, value = (f_1) == (5) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": false
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-12",
+      "seed": 12,
+      "source": "form oracle_12 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = boolean }\n  field above { type = boolean, value = (f_1) == (0) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "5"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": false
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-13",
+      "seed": 13,
+      "source": "form oracle_13 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field f_3 { type = integer }\n  field total { type = integer, value = (f_1) - (f_2) }\n  field above { type = boolean, value = (total) > (18) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "0"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "0"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": "0"
+            }
+          ],
+          "output": {
+            "total": 0,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 0
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-14",
+      "seed": 14,
+      "source": "form oracle_14 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field total { type = integer, value = (f_1) - (f_2) }\n  field above { type = boolean, value = (total) == (0) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "5"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "1"
+            }
+          ],
+          "output": {
+            "total": 4,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 4
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-15",
+      "seed": 15,
+      "source": "form oracle_15 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field total { type = integer, value = (f_1) - (f_2) }\n  field above { type = boolean, value = (total) == (6) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "4"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "2"
+            }
+          ],
+          "output": {
+            "total": 2,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 2
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-16",
+      "seed": 16,
+      "source": "form oracle_16 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field f_3 { type = integer }\n  field total { type = integer, value = (f_1) - (f_2) }\n  field above { type = boolean, value = (total) < (19) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "7"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "3"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": "9"
+            }
+          ],
+          "output": {
+            "total": 4,
+            "above": true,
+            "either": true
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 4
+            },
+            {
+              "path": "above",
+              "value": true
+            },
+            {
+              "path": "either",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-17",
+      "seed": 17,
+      "source": "form oracle_17 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field f_3 { type = boolean }\n  field total { type = integer, value = (f_1) - (f_2) }\n  field above { type = boolean, value = (total) < (14) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "5"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "0"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": false
+            }
+          ],
+          "output": {
+            "total": 5,
+            "above": true,
+            "either": true
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 5
+            },
+            {
+              "path": "above",
+              "value": true
+            },
+            {
+              "path": "either",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-18",
+      "seed": 18,
+      "source": "form oracle_18 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = integer }\n  field above { type = boolean, value = (f_1) == (5) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "8"
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-19",
+      "seed": 19,
+      "source": "form oracle_19 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = boolean }\n  field above { type = boolean, value = (f_1) == (3) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "4"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": true
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-20",
+      "seed": 20,
+      "source": "form oracle_20 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field f_3 { type = integer }\n  field total { type = integer, value = (f_1) * (f_2) }\n  field above { type = boolean, value = (total) > (20) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "5"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "4"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": "7"
+            }
+          ],
+          "output": {
+            "total": 20,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 20
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-21",
+      "seed": 21,
+      "source": "form oracle_21 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field total { type = integer, value = (f_1) * (f_2) }\n  field above { type = boolean, value = (total) == (7) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "2"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "4"
+            }
+          ],
+          "output": {
+            "total": 8,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 8
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-22",
+      "seed": 22,
+      "source": "form oracle_22 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field f_3 { type = boolean }\n  field total { type = integer, value = (f_1) * (f_2) }\n  field above { type = boolean, value = (total) == (0) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "2"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "3"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": false
+            }
+          ],
+          "output": {
+            "total": 6,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 6
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-23",
+      "seed": 23,
+      "source": "form oracle_23 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field total { type = integer, value = (f_1) + (f_2) }\n  field above { type = boolean, value = (total) > (20) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "6"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "3"
+            }
+          ],
+          "output": {
+            "total": 9,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 9
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-24",
+      "seed": 24,
+      "source": "form oracle_24 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = integer }\n  field above { type = boolean, value = (f_1) == (1) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "5"
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-25",
+      "seed": 25,
+      "source": "form oracle_25 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = boolean }\n  field f_3 { type = integer }\n  field above { type = boolean, value = (f_1) == (4) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": "4"
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-26",
+      "seed": 26,
+      "source": "form oracle_26 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = integer }\n  field f_3 { type = boolean }\n  field above { type = boolean, value = (f_1) == (7) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "8"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": true
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-27",
+      "seed": 27,
+      "source": "form oracle_27 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field total { type = integer, value = (f_1) + (f_2) }\n  field above { type = boolean, value = (total) < (1) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "0"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "8"
+            }
+          ],
+          "output": {
+            "total": 8,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 8
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-28",
+      "seed": 28,
+      "source": "form oracle_28 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = boolean }\n  field above { type = boolean, value = (f_1) == (2) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": false
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-29",
+      "seed": 29,
+      "source": "form oracle_29 version = \"1.0\" {\n  field f_1 { type = integer }\n  field f_2 { type = integer }\n  field total { type = integer, value = (f_1) - (f_2) }\n  field above { type = boolean, value = (total) > (6) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": "3"
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "3"
+            }
+          ],
+          "output": {
+            "total": 0,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 0
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-30",
+      "seed": 30,
+      "source": "form oracle_30 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = integer }\n  field f_3 { type = integer }\n  field total { type = integer, value = (f_2) - (f_3) }\n  field above { type = boolean, value = (total) == (7) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "1"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": "8"
+            }
+          ],
+          "output": {
+            "total": -7,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": -7
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-31",
+      "seed": 31,
+      "source": "form oracle_31 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = integer }\n  field f_3 { type = integer }\n  field total { type = integer, value = (f_2) * (f_3) }\n  field above { type = boolean, value = (total) == (13) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    total: integer\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "4"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": "0"
+            }
+          ],
+          "output": {
+            "total": 0,
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "total",
+              "value": 0
+            },
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-32",
+      "seed": 32,
+      "source": "form oracle_32 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = boolean }\n  field above { type = boolean, value = (f_1) == (4) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": true
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-33",
+      "seed": 33,
+      "source": "form oracle_33 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = integer }\n  field f_3 { type = boolean }\n  field above { type = boolean, value = (f_1) == (5) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "4"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": false
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-34",
+      "seed": 34,
+      "source": "form oracle_34 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = integer }\n  field f_3 { type = boolean }\n  field above { type = boolean, value = (f_1) == (7) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "1"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": false
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-35",
+      "seed": 35,
+      "source": "form oracle_35 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = boolean }\n  field above { type = boolean, value = (f_1) == (2) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": false
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-36",
+      "seed": 36,
+      "source": "form oracle_36 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = integer }\n  field f_3 { type = boolean }\n  field above { type = boolean, value = (f_1) == (9) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "8"
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": true
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-37",
+      "seed": 37,
+      "source": "form oracle_37 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = boolean }\n  field f_3 { type = boolean }\n  field above { type = boolean, value = (f_1) == (9) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": false
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-38",
+      "seed": 38,
+      "source": "form oracle_38 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = boolean }\n  field f_3 { type = integer }\n  field above { type = boolean, value = (f_1) == (1) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": "4"
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-39",
+      "seed": 39,
+      "source": "form oracle_39 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = integer }\n  field above { type = boolean, value = (f_1) == (6) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": true
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": "8"
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "generated-40",
+      "seed": 40,
+      "source": "form oracle_40 version = \"1.0\" {\n  field f_1 { type = boolean }\n  field f_2 { type = boolean }\n  field f_3 { type = boolean }\n  field above { type = boolean, value = (f_1) == (1) }\n  field either { type = boolean, value = (above) and (above) }\n  output {\n    above: boolean\n    either: boolean\n  }\n}",
+      "runs": [
+        {
+          "name": "the generated script",
+          "assignments": [
+            {
+              "path": [
+                "f_1"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_2"
+              ],
+              "value": false
+            },
+            {
+              "path": [
+                "f_3"
+              ],
+              "value": true
+            }
+          ],
+          "output": {
+            "above": false,
+            "either": false
+          },
+          "fields": [
+            {
+              "path": "above",
+              "value": false
+            },
+            {
+              "path": "either",
+              "value": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
