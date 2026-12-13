@@ -1,6 +1,6 @@
 {
   "description": "Generated cases with the output document the verified core computes. Only the output document is constrained. Validity, error codes, diagnostics, content, applicability and touched are unconstrained because the core has no model of them. The host API representation of a field value is unconstrained because the published specification does not settle it: Spec-5.8 says what an expression reads and Spec-4.36 says how a number crosses the wire, and neither says what a host is handed. Numbers in the output document are canonical decimal strings, as Spec-4.36 requires.",
-  "specRevision": 28,
+  "specRevision": 29,
   "now": "2026-03-04T05:06:07.890Z",
   "surfaces": [
     "output"

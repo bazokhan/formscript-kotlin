@@ -21,7 +21,7 @@
     {
       "path": "fixtures/generated-oracle.json",
       "bytes": 38596,
-      "sha256": "46e3b754f9aad613444970ff2804b2d2152d9fe7fed2b5f53a2869e1c2d76fc0"
+      "sha256": "19f607691351b764132452fe64134b858763dc29c5f3b48bc971d5cbbcaeec19"
     },
     {
       "path": "fixtures/includes.json",
