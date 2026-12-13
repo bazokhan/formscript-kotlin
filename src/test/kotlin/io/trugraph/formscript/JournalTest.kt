@@ -56,6 +56,10 @@ class JournalTest {
         engine.mutateRepeat(listOf("household"), RepeatMutation.Add)
         acting = null
         engine.applyInput(listOf(Assignment(listOf("household", "0", "member"), Value.Text("Bob"))))
+        acting = "clerk@example.org"
+        engine.applyInput(listOf(Assignment(listOf("hasNickname"), Value.Flag(true))))
+        engine.applyInput(listOf(Assignment(listOf("nickname"), Value.Text("Ada"))))
+        engine.applyInput(listOf(Assignment(listOf("hasNickname"), Value.Flag(false))))
         return engine.exportJournal() ?: error("the engine recorded no journal")
     }
 
@@ -89,6 +93,9 @@ class JournalTest {
     @Test
     fun `a transaction nobody was named for records a null actor`() {
         val journal = record(fixture())
-        assertEquals(listOf("clerk@example.org", "clerk@example.org", null), journal.entries.map { it.actor })
+        assertEquals(
+            listOf("clerk@example.org", "clerk@example.org", null, "clerk@example.org", "clerk@example.org", "clerk@example.org"),
+            journal.entries.map { it.actor },
+        )
     }
 }

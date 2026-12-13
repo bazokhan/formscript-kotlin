@@ -30,8 +30,8 @@
     },
     {
       "path": "fixtures/journal.json",
-      "bytes": 2924,
-      "sha256": "6b685363f89a76604d088b416f34b90f163565a819947961cab29c3aff835bee"
+      "bytes": 5228,
+      "sha256": "bd77c706f95b86da83309765a9517fd5ebc1fcdd098a802160da552c06dbdeac"
     },
     {
       "path": "fixtures/scenarios.json",
