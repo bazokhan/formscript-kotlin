@@ -3,6 +3,7 @@ package io.trugraph.formscript
 import io.trugraph.formscript.engine.Assignment
 import io.trugraph.formscript.engine.Engine
 import io.trugraph.formscript.engine.EngineOptions
+import io.trugraph.formscript.engine.serialisedValue
 import io.trugraph.formscript.engine.snapshotValue
 import io.trugraph.formscript.runtime.Value
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -129,7 +130,10 @@ class GeneratedOracleTest {
         Value.Unknown -> null
         Value.Inapplicable -> "inapplicable"
         Value.Failure -> "error"
-        else -> snapshotValue(value)
+        // The fixture states the value in the form a document carries it
+        // (Spec-4.36), which is the serialised form, not the value a host reads
+        // (FORM-70: a number is a number to a host and canonical text on the wire).
+        else -> serialisedValue(snapshotValue(value))
     }
 
     private fun plainOf(json: Json?): Any? = when (json) {
