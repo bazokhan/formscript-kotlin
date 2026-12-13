@@ -88,11 +88,19 @@ pinned.
 | §6.3 Status namespaces | in: `$source.status` and `$action.status`, read from the host |
 | §8.10 Snapshots | in: the export of every field, relation and repeat, and the restore, which is a transaction |
 | §6.56 Type names | in: the nine names `typeOf` returns, and the error value propagated rather than named |
+| §11 Actions, sources, the boundary | **not implemented**: this runtime has no action or source execution, so there is no request here, no submission identity on the wire and no version precondition. The boundary is the TypeScript runtime's (`packages/formscript-runtime` there), and the offline queue of §11.3 is not here either |
+| §9.16 the transaction journal | not implemented yet: the transaction engine is here, and the journal is the next thing built on it |
 
 This implementation claims no conformance level of its own. The TypeScript
 implementation declares level 4 with the platforms `node` and `jvm`, and this
 runtime is the `jvm` of that declaration: the comparison that backs the claim
 runs here, against the corpus the other implementation publishes.
+
+What that claim covers is the data plane: field values, validity states,
+validation error codes and output documents (Spec-15.6). It does not cover the
+boundary of §11, and it never did: a submission identity, a version precondition
+or a queued replay is a property of a runtime that sends requests, and this one
+does not. A reader should not infer from this repository that it does.
 
 The suite runs the specification's own rows:
 
