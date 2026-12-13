@@ -2,7 +2,7 @@
   "description": "The transaction journal of one script of transactions, with the actor the host named for each, published by the first implementation. A second implementation records the same script and has to produce the same entries, in the same order, with the same hashes (Spec-9.16, Spec-9.17).",
   "specRevision": 29,
   "now": "2026-03-04T05:06:07.890Z",
-  "document": "form journal version = \"1.0\" {\n  field name { type = string }\n  field age { type = integer, value = 30 }\n  field hasNickname { type = boolean }\n  field nickname { type = string, when = hasNickname }\n  repeat household {\n    max = 3\n    field member { type = string }\n  }\n  output { name: string, age: integer, hasNickname: boolean, nickname: string, household: array }\n}",
+  "document": "form journal version = \"1.0\" {\n  field name { type = string }\n  field age { type = integer, value = 30 }\n  field hasNickname { type = boolean }\n  field nickname { type = string, when = hasNickname }\n  field nicknameMirror { type = string, value = nickname }\n  repeat household {\n    max = 3\n    field member { type = string }\n  }\n  output { name: string, age: integer, hasNickname: boolean, nickname: string, household: array }\n}",
   "script": [
     "clerk@example.org",
     "clerk@example.org",
@@ -14,7 +14,7 @@
   "journal": {
     "version": "1.0",
     "profile": "core-2026.1",
-    "initial": "80985981eb1df946785e4eb010abedd3628e65c0afd9ee50441739d80027a5db",
+    "initial": "d9d8cc67dc4ae1b12cc7c2f8027cc2a7923b9720e34cb0369532795ef1883a2e",
     "entries": [
       {
         "sequence": 1,
@@ -31,10 +31,10 @@
         "changed": [
           "value:name"
         ],
-        "before": "80985981eb1df946785e4eb010abedd3628e65c0afd9ee50441739d80027a5db",
-        "after": "51182aa4b8b3db0af66713fc3ed6ef5c5871252d237a1d440f8977a9a78e647d",
+        "before": "d9d8cc67dc4ae1b12cc7c2f8027cc2a7923b9720e34cb0369532795ef1883a2e",
+        "after": "c16d0c417b89e5448e9c1c09235aeb23c1ab5026ca7ef33898039fbafbe8089e",
         "previous": null,
-        "hash": "ff6cc4f041d596652477b3c1ea1f0b1e68fbf470f0eebbbe8336da731d8d42ae"
+        "hash": "2027b61599b31c7e40a68ddcc62b43812197a59b84a48a556c68a5fd724d103f"
       },
       {
         "sequence": 2,
@@ -49,10 +49,10 @@
           "value:household.member",
           "applicability:household.member"
         ],
-        "before": "51182aa4b8b3db0af66713fc3ed6ef5c5871252d237a1d440f8977a9a78e647d",
-        "after": "12f481b559872ec7651813697e98141d0d783c13c4277f9d5a458351d85dfc2b",
-        "previous": "ff6cc4f041d596652477b3c1ea1f0b1e68fbf470f0eebbbe8336da731d8d42ae",
-        "hash": "041d86ce5e591f8b0c9a4c5f4d0a0877e4413edd89b4a23b708e3ddfbb8d0085"
+        "before": "c16d0c417b89e5448e9c1c09235aeb23c1ab5026ca7ef33898039fbafbe8089e",
+        "after": "7359c81369e4bc35705dbc015179e41ef2bcf34252e11377b214063d69482496",
+        "previous": "2027b61599b31c7e40a68ddcc62b43812197a59b84a48a556c68a5fd724d103f",
+        "hash": "fbe46ba23974cb229a223602a88b5890af4d79331180d990b9968267848ad660"
       },
       {
         "sequence": 3,
@@ -69,10 +69,10 @@
         "changed": [
           "value:household.member"
         ],
-        "before": "12f481b559872ec7651813697e98141d0d783c13c4277f9d5a458351d85dfc2b",
-        "after": "6c0a9e6fd2fff07ccb7e4ba3d3182ea4e43738f318011dcdb25902229b1a76ab",
-        "previous": "041d86ce5e591f8b0c9a4c5f4d0a0877e4413edd89b4a23b708e3ddfbb8d0085",
-        "hash": "2f5e812eae870a575d1f5c497e56db35d22883a5c69d5476ad05856743af5ac1"
+        "before": "7359c81369e4bc35705dbc015179e41ef2bcf34252e11377b214063d69482496",
+        "after": "b4aa2ba6153991c1a1ff20fbeb04c9ad5836245652659ddf4ca018a0c234359f",
+        "previous": "fbe46ba23974cb229a223602a88b5890af4d79331180d990b9968267848ad660",
+        "hash": "f2427a6d477649221e6840cdeec9aaea4628ea1ed1f065855f47ec73ccd775c2"
       },
       {
         "sequence": 4,
@@ -89,10 +89,10 @@
         "changed": [
           "value:hasNickname"
         ],
-        "before": "6c0a9e6fd2fff07ccb7e4ba3d3182ea4e43738f318011dcdb25902229b1a76ab",
-        "after": "8c7262ae84f4b239bce5e735dc8f7e4600884abe52a41342a4b02a7896e21f41",
-        "previous": "2f5e812eae870a575d1f5c497e56db35d22883a5c69d5476ad05856743af5ac1",
-        "hash": "2138a0d58fe3fabbc53ee695c7d05f0010831950d21eb06a55b7c5ae8547c5e9"
+        "before": "b4aa2ba6153991c1a1ff20fbeb04c9ad5836245652659ddf4ca018a0c234359f",
+        "after": "b590e8700aa7c03ca9702a2ca523ca1ed387277881a47fc79f1a11ad830ec6db",
+        "previous": "f2427a6d477649221e6840cdeec9aaea4628ea1ed1f065855f47ec73ccd775c2",
+        "hash": "c92729be86cf3cc3dfc4d9831197dc8571659e1f0a13b5a9ea97736db92b9279"
       },
       {
         "sequence": 5,
@@ -109,10 +109,10 @@
         "changed": [
           "value:nickname"
         ],
-        "before": "8c7262ae84f4b239bce5e735dc8f7e4600884abe52a41342a4b02a7896e21f41",
-        "after": "2f25fdbd2148367427db4c1ef1718a436c585fd6274f7b87b8238c9eb51e5b61",
-        "previous": "2138a0d58fe3fabbc53ee695c7d05f0010831950d21eb06a55b7c5ae8547c5e9",
-        "hash": "b05a6afa6dc47112f33386e69d8e35366164dec56ec9371c22fa7a8954d6d5f4"
+        "before": "b590e8700aa7c03ca9702a2ca523ca1ed387277881a47fc79f1a11ad830ec6db",
+        "after": "a9998add3037694bfb176d0735c7318cd373096277dcdb98927c470db6edef37",
+        "previous": "c92729be86cf3cc3dfc4d9831197dc8571659e1f0a13b5a9ea97736db92b9279",
+        "hash": "190ab845c6ba0a262f21d1858bf50052c15e392264d6fb537103db2091c24fa6"
       },
       {
         "sequence": 6,
@@ -129,10 +129,10 @@
         "changed": [
           "value:hasNickname"
         ],
-        "before": "2f25fdbd2148367427db4c1ef1718a436c585fd6274f7b87b8238c9eb51e5b61",
-        "after": "ddeb264316532dc8c04204555e46cbf68e85fae3b71b63dca1f93a92580dac30",
-        "previous": "b05a6afa6dc47112f33386e69d8e35366164dec56ec9371c22fa7a8954d6d5f4",
-        "hash": "60b2876c4821b51a988d6ecbc6b256815da1a47b1c06dcc88f1358709c490057"
+        "before": "a9998add3037694bfb176d0735c7318cd373096277dcdb98927c470db6edef37",
+        "after": "7b37baaa44686b52fe95137ed78d9bb99e9fd2d589ad62aff186ea89b21896c5",
+        "previous": "190ab845c6ba0a262f21d1858bf50052c15e392264d6fb537103db2091c24fa6",
+        "hash": "a1885ac20bc5e8ed9e69eb26da21a00d71b6e79eb123c385a8019a39f0c0baa6"
       }
     ]
   }
