@@ -4,7 +4,9 @@ import io.trugraph.formscript.engine.Assignment
 import io.trugraph.formscript.engine.Content
 import io.trugraph.formscript.engine.Engine
 import io.trugraph.formscript.engine.RepeatMutation
+import io.trugraph.formscript.engine.serialisedValue
 import io.trugraph.formscript.runtime.Value
+import java.math.BigDecimal
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -156,7 +158,7 @@ class SnapshotTest {
     }
 
     @Test
-    fun `writes a number in its canonical decimal form`() {
+    fun `gives a host a number, and writes it in its canonical decimal form`() {
         val source = """
             form demo version = "1.0" {
               field amount { type = number }
@@ -166,7 +168,13 @@ class SnapshotTest {
         val engine = engineOf(source)
         engine.applyInput(listOf(Assignment(listOf("amount"), Value.Text("5.0"))))
         val snapshot = engine.exportSnapshot()
-        assertEquals("5", snapshot.fields.first { it.path == "amount" }.value)
+        val value = snapshot.fields.first { it.path == "amount" }.value
+        // A host reads a value of the declared type, exact and not rounded
+        // (FORM-70), and the canonical decimal text belongs to the document
+        // (Spec-4.36). The two are asserted apart so neither can drift into the
+        // other.
+        assertEquals(0, (value as BigDecimal).compareTo(BigDecimal("5")))
+        assertEquals("5", serialisedValue(value))
     }
 
     @Test

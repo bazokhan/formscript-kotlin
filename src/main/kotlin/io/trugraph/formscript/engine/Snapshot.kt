@@ -42,15 +42,18 @@ data class FormSnapshot(
 )
 
 /**
- * The JSON form of a value (Spec-4.36, Spec-8.26).
+ * The value a host reads (Spec-5.8, Spec-8.25).
  *
- * A number is written in its canonical decimal form, a date in its ISO 8601
- * form, and an absence as `null`.
+ * A value of the field's declared type: an `integer` or a `number` is a
+ * `BigDecimal`, exact and not rounded, and the canonical decimal text of
+ * Spec-4.36 belongs to the serialisation, which is [serialisedValue]. The two are
+ * kept apart because a host that reads a value and does arithmetic on it must not
+ * have to parse, and a wire form that is text must not leak into the data plane.
  */
 fun snapshotValue(value: Value): Any? = when (value) {
     is Value.Text -> value.value
-    is Value.Whole -> canonicalDecimal(value.value.toBigDecimal())
-    is Value.Fraction -> canonicalDecimal(value.value)
+    is Value.Whole -> value.value.toBigDecimal()
+    is Value.Fraction -> value.value
     is Value.Flag -> value.value
     is Value.Items -> value.items.map { if (it === Value.Inapplicable) null else snapshotValue(it) }
     is Value.Record -> buildMap {
@@ -79,8 +82,12 @@ fun snapshotValue(value: Value): Any? = when (value) {
 fun restoreValue(value: Any?, type: TypeReference?): Value {
     if (value == null) return Value.Unknown
     val name = (type as? ScalarType)?.name
-    if ((name == "number" || name == "integer") && value is String) {
-        val number = value.toBigDecimalOrNull() ?: return Value.Unknown
+    if ((name == "number" || name == "integer") && (value is String || value is BigDecimal)) {
+        val number = when (value) {
+            is BigDecimal -> value
+            is String -> value.toBigDecimalOrNull() ?: return Value.Unknown
+            else -> return Value.Unknown
+        }
         if (name == "integer") {
             val whole = runCatching { number.toBigIntegerExact() }.getOrNull() ?: return Value.Unknown
             return Value.Whole(whole)
@@ -94,6 +101,24 @@ fun restoreValue(value: Any?, type: TypeReference?): Value {
         return Value.Text(value)
     }
     return valueFromJson(value)
+}
+
+/**
+ * The form a value takes in a document (Spec-4.36, Spec-8.26).
+ *
+ * A number is written in its canonical decimal form, a date in its ISO 8601 form,
+ * and an absence as `null`. This is the wire form and only the wire form: the
+ * value a host reads is [snapshotValue].
+ */
+fun serialisedValue(value: Any?): Any? = when (value) {
+    is BigDecimal -> canonicalDecimal(value)
+    is List<*> -> value.map { serialisedValue(it) }
+    is Map<*, *> -> {
+        val out = LinkedHashMap<String, Any?>()
+        for ((key, item) in value) out[key as String] = serialisedValue(item)
+        out
+    }
+    else -> value
 }
 
 /** The data-plane value of a JSON value. */
