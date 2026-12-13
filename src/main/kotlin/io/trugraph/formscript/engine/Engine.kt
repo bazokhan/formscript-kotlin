@@ -1,5 +1,6 @@
 package io.trugraph.formscript.engine
 
+import io.trugraph.formscript.analysis.Calendar
 import io.trugraph.formscript.analysis.BuiltinContext
 import io.trugraph.formscript.analysis.Diagnostic
 import io.trugraph.formscript.analysis.Evaluator
@@ -56,6 +57,13 @@ data class EngineOptions(
     val sourceStatus: (String) -> SourceStatus? = { null },
     /** The value a source produced, supplied by the host (Spec-4.26, Spec-11.7). */
     val sourceValue: (String) -> Value? = { null },
+    /**
+     * Who is acting, asked once per transaction and recorded in the journal.
+     * The engine never invents an actor: a host that names none gets `null`.
+     */
+    val actor: (() -> String?)? = null,
+    /** Record a transaction journal (Spec-9.16). Off unless the host asks for it. */
+    val journal: Boolean = false,
 )
 
 /** The result of a transaction. */
@@ -105,6 +113,8 @@ class Engine(
     /** The timestamp of the current transaction (Spec-9.8). */
     private var currentNow: Instant = Instant.EPOCH
     private var formOutput: Map<String, Any?>? = null
+    /** The transaction journal, when the host asked for one (Spec-9.16). */
+    private var journal: TransactionJournal? = null
 
   /** The judgement of every field, in document order (Spec-10.5). */
   private var fieldJudgements: List<FormFieldValidation> = emptyList()
@@ -121,6 +131,11 @@ class Engine(
 
     init {
         initialize()
+        // The journal starts from the state the document is in once it is built;
+        // the transaction that built it is not a host action and is not recorded.
+        if (options.journal) {
+            journal = TransactionJournal(model.version, model.profile, stateDigest(exportSnapshot()))
+        }
     }
 
     /** The value of a field, as an expression sees it. */
@@ -133,6 +148,12 @@ class Engine(
 
     /** The output document of the last committed transaction. */
     fun output(): Map<String, Any?>? = formOutput
+
+    /** The journal entries, oldest first; empty when the host asked for none. */
+    fun journalEntries(): List<JournalEntry> = journal?.entries ?: emptyList()
+
+    /** The journal as a document a host can store, export or hand to an auditor. */
+    fun exportJournal(): JournalDocument? = journal?.export()
 
     /**
      * The value a field instance holds, as an expression sees it (Spec-5.8).
@@ -275,13 +296,29 @@ class Engine(
 
         if (holdersChanged) graph = buildDependencyGraph(model, state.holderEntries())
 
-        return runTransaction(timestamp, changed, diagnostics, notices)
+        return runTransaction(
+            timestamp,
+            changed,
+            diagnostics,
+            notices,
+            JournalRecord(
+                JournalOperation.INPUT,
+                assignments.map { JournalAssignment(it.path.joinToString("."), snapshotValue(it.value)) },
+                null,
+            ),
+        )
     }
 
     /** Validates and projects the form for submission (Spec-10.13). */
     fun submit(): TransactionResult {
         currentNow = options.now()
-        return runTransaction(currentNow, emptyList(), emptyList(), emptyList())
+        return runTransaction(
+            currentNow,
+            emptyList(),
+            emptyList(),
+            emptyList(),
+            JournalRecord(JournalOperation.SUBMIT, emptyList(), null),
+        )
     }
 
     /** Changes the shape of a repeat and runs a transaction (Spec-9.12). */
@@ -352,7 +389,18 @@ class Engine(
         changed += collectionNodeId(key)
         changed += countNodeId(key)
         changed += structuralChangeNodes(entity)
-        return runTransaction(timestamp, changed, emptyList(), emptyList())
+        val detail = when (mutation) {
+            RepeatMutation.Add -> "add"
+            is RepeatMutation.Remove -> "remove"
+            is RepeatMutation.Swap -> "swap"
+        }
+        return runTransaction(
+            timestamp,
+            changed,
+            emptyList(),
+            emptyList(),
+            JournalRecord(JournalOperation.REPEAT, emptyList(), detail),
+        )
     }
 
     /**
@@ -496,7 +544,13 @@ class Engine(
         }
         graph = buildDependencyGraph(model, state.holderEntries())
 
-        return runTransaction(timestamp, changed, emptyList(), emptyList())
+        return runTransaction(
+            timestamp,
+            changed,
+            emptyList(),
+            emptyList(),
+            JournalRecord(JournalOperation.RESTORE, emptyList(), "${snapshot.fields.size} fields"),
+        )
     }
 
     /** Grows the cells of the entities inside a repeat (Spec-9.12). */
@@ -532,6 +586,7 @@ class Engine(
         changed: List<String>,
         diagnostics: List<Diagnostic>,
         notices: List<String>,
+        record: JournalRecord? = null,
     ): TransactionResult {
         val allDiagnostics = diagnostics.toMutableList()
 
@@ -571,6 +626,23 @@ class Engine(
         // Step 8: commit.
         formValidity = validity
         formOutput = output
+
+        // The history of the form, when the host asked for one (Spec-9.16). A
+        // transaction that was refused records nothing: the form did not change.
+        val journalNow = journal
+        if (journalNow != null && record != null) {
+            journalNow.append(
+                JournalAppend(
+                    operation = record.operation,
+                    actor = options.actor?.invoke(),
+                    at = Calendar.instantText(timestamp),
+                    assignments = record.assignments,
+                    detail = record.detail,
+                    changed = changed,
+                    after = stateDigest(exportSnapshot()),
+                ),
+            )
+        }
 
         return TransactionResult(
             committed = true,

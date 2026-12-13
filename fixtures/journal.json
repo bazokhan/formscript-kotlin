@@ -2,7 +2,7 @@
   "description": "The transaction journal of one script of transactions, with the actor the host named for each, published by the first implementation. A second implementation records the same script and has to produce the same entries, in the same order, with the same hashes (Spec-9.16, Spec-9.17).",
   "specRevision": 29,
   "now": "2026-03-04T05:06:07.890Z",
-  "document": "form journal version = \"1.0\" {\n  field name { type = string }\n  field age { type = integer, value = 30 }\n  repeat household {\n    max = 3\n    field member { type = string }\n  }\n  output { name: string, age: integer, household: repeat }\n}",
+  "document": "form journal version = \"1.0\" {\n  field name { type = string }\n  field age { type = integer, value = 30 }\n  repeat household {\n    max = 3\n    field member { type = string }\n  }\n  output { name: string, age: integer, household: array }\n}",
   "script": [
     "clerk@example.org",
     "clerk@example.org",
