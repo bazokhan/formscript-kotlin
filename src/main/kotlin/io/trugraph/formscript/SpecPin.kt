@@ -13,7 +13,7 @@ object SpecPin {
     const val SPEC_SHA256: String = "dd01ba38c07e63ffc268791556e24807625081289b3cff61a7d6885dae6423dd"
 
     /** The SHA-256 of the fixture manifest, which in turn names the specification file. */
-    const val FIXTURES_MANIFEST_SHA256: String = "2b63083df18b53a8d22472676ac649e026d8e567e358c0d342bfe9b27e44584a"
+    const val FIXTURES_MANIFEST_SHA256: String = "7e4ba4fdaa678b49a2b54b9d3635c639591491b5bccea52cfa41bb6779913e2d"
 
     const val FORMSCRIPT_REPOSITORY: String = "bazokhan/formscript"
 

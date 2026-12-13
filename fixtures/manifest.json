@@ -29,6 +29,11 @@
       "sha256": "a68b8238af6748d421370135fb2e0310b66af1a3a975e53c2a42eb3e0c9666b4"
     },
     {
+      "path": "fixtures/journal.json",
+      "bytes": 2925,
+      "sha256": "5d5c361feb666ce0225dfa524b7bed6e515cf858020948c9fe342f687dc8f406"
+    },
+    {
       "path": "fixtures/scenarios.json",
       "bytes": 43292,
       "sha256": "01b7bba9986717d666795bd4d87dab77e2e149f24acebf6b9fa84c2d0151004d"
