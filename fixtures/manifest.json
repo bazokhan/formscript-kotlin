@@ -1,37 +1,42 @@
 {
   "description": "The fixtures a second implementation is judged by, and the revision of the specification they were taken from. A second implementation pins this revision; when the specification moves on, the pin has to move with it.",
-  "specRevision": 28,
-  "specSha256": "055571bdffbb90df9640b90c48c7f9cad81dd946ddc4b959089c2e1cb605b370",
+  "specRevision": 29,
+  "specSha256": "dd01ba38c07e63ffc268791556e24807625081289b3cff61a7d6885dae6423dd",
   "files": [
     {
       "path": "fixtures/conformance.json",
       "bytes": 30557,
-      "sha256": "2ef06001bcc99239a480306712334939c0595b7e283dad31040ff0e812f6be50"
+      "sha256": "6f48853ef98ce4f39f6f85475460f3141d54102d567c64c25e6d3d3f4507385e"
     },
     {
       "path": "fixtures/corpus-forms.json",
       "bytes": 925453,
-      "sha256": "2ab2730a0e05875b03b2c6f85e9764d104108f314f264cb871c94049677fb99e"
+      "sha256": "0ba02c6c9bfdd2fc700868b44573387cfa2a83ce2f328ac47ad30d73fe4e9adc"
     },
     {
       "path": "fixtures/corpus.json",
       "bytes": 2290480,
-      "sha256": "999f316749cd464dfb98164a6b44052338dfd5deff6c5fad520ec3c6c8039d78"
+      "sha256": "c4b679b43144e00e142654941516fe9d66fe5c1121b379ed379c9fbab702afc9"
+    },
+    {
+      "path": "fixtures/generated-oracle.json",
+      "bytes": 38596,
+      "sha256": "46e3b754f9aad613444970ff2804b2d2152d9fe7fed2b5f53a2869e1c2d76fc0"
     },
     {
       "path": "fixtures/includes.json",
       "bytes": 7238,
-      "sha256": "90550d3f012df8d4ebf95afcaa3ecc356d5c1975c1b8b2aca0f1cbbc6a0b02b7"
+      "sha256": "a68b8238af6748d421370135fb2e0310b66af1a3a975e53c2a42eb3e0c9666b4"
     },
     {
       "path": "fixtures/scenarios.json",
       "bytes": 43292,
-      "sha256": "83b899ee1ed31b8707f974a819e84a7799f544259537a040ed639b0de97aecd3"
+      "sha256": "01b7bba9986717d666795bd4d87dab77e2e149f24acebf6b9fa84c2d0151004d"
     },
     {
       "path": "fixtures/spec-oracle.json",
       "bytes": 234323,
-      "sha256": "a51df8025b706d7fc86638569d79448ff5012b960f96a42229c165b9250b87d4"
+      "sha256": "f2ace6721509ddd115c05af7e606206ed72c2e3e1c480321c939f691240219e5"
     }
   ]
 }
